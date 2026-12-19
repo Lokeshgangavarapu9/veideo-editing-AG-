@@ -1,15 +1,17 @@
 # Large local AI models & Python runtime libs (>100 MB exceeds GitHub limit)
 02_references/tts_models/
 
-# Large local audio library binaries (BGM/SFX)
-02_references/audio_library/
+# Large local audio library binaries (BGM/SFX) — keep tiny LIBRARY_MANIFEST.json tracked
+02_references/audio_library/*
+!02_references/audio_library/LIBRARY_MANIFEST.json
 
 # Temporary downloaded reference clips
 02_references/clips/
 
-# Node dependencies & generated heavy media/frame sequences
+# Node dependencies & generated heavy media/frame sequences — keep CLIPS.json tracked
 **/node_modules/
-04_projects/*/assets/clips/
+04_projects/*/assets/clips/*
+!04_projects/*/assets/clips/CLIPS.json
 04_projects/*/assets/audio/
 
 # Final rendered MP4 exports (keep SHORT_INFO.md, VIDEO_INFO.md, and thumbnails)

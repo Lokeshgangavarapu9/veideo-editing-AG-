@@ -1,0 +1,122 @@
+{
+  "manifest_version": "1.0.0",
+  "updated": "2026-12-19",
+  "repository": "https://github.com/Lokeshgangavarapu9/veideo-editing-AG-",
+  "storage_cap_gb": 10.0,
+  "cli_tools": [
+    {
+      "name": "ffmpeg",
+      "required": true,
+      "check_cmd": ["ffmpeg", "-version"],
+      "provision": "Install FFmpeg (winget install Gyan.FFmpeg) and ensure ffmpeg is on PATH.",
+      "on_missing": "FAIL — cannot encode, crop, mux, or run freezedetect/loudness QC."
+    },
+    {
+      "name": "ffprobe",
+      "required": true,
+      "check_cmd": ["ffprobe", "-version"],
+      "provision": "Bundled with FFmpeg.",
+      "on_missing": "FAIL — cannot verify BT.709 metadata, fps, or audio durations."
+    },
+    {
+      "name": "node",
+      "required": true,
+      "check_cmd": ["node", "--version"],
+      "provision": "Install Node.js LTS (winget install OpenJS.NodeJS.LTS).",
+      "on_missing": "FAIL — required for HyperFrames/JS tooling and MCP helpers."
+    },
+    {
+      "name": "yt-dlp",
+      "required": false,
+      "check_cmd": ["yt-dlp", "--version"],
+      "provision": "pip install yt-dlp (or winget install yt-dlp.yt-dlp).",
+      "on_missing": "WARN — cannot download bounded primary-source demo clips or reference samples."
+    }
+  ],
+  "python_packages": [
+    {
+      "import_name": "playwright",
+      "pip_name": "playwright",
+      "required": true,
+      "provision": "py -3.11 -m pip install playwright && py -3.11 -m playwright install chromium",
+      "on_missing": "FAIL — cannot capture deterministic HTML/GSAP PNG frames."
+    },
+    {
+      "import_name": "PIL",
+      "pip_name": "Pillow",
+      "required": true,
+      "provision": "py -3.11 -m pip install Pillow",
+      "on_missing": "FAIL — cannot normalize screenshots, boost dark ink, or build contact sheets."
+    },
+    {
+      "import_name": "numpy",
+      "pip_name": "numpy",
+      "required": true,
+      "provision": "py -3.11 -m pip install numpy",
+      "on_missing": "FAIL — required for Kokoro TTS audio synthesis and image/audio checks."
+    }
+  ],
+  "local_excluded_assets": [
+    {
+      "id": "kokoro_onnx_model",
+      "path": "02_references/tts_models/kokoro/kokoro-v1.0.fp16.onnx",
+      "type": "file",
+      "required": true,
+      "git_tracked": false,
+      "expected_bytes": 163527961,
+      "license": "Apache-2.0 (hexgrad/Kokoro-82M)",
+      "provision": "Download kokoro-v1.0.fp16.onnx (~156 MB) into 02_references/tts_models/kokoro/ (excluded from Git due to GitHub 100 MB file limit).",
+      "on_missing": "FAIL — cannot synthesize Elora narration via tts_kokoro.py. Do not silently substitute a male or robotic TTS."
+    },
+    {
+      "id": "kokoro_voices_bin",
+      "path": "02_references/tts_models/kokoro/voices-v1.0.bin",
+      "type": "file",
+      "required": true,
+      "git_tracked": false,
+      "expected_bytes": 28214398,
+      "license": "Apache-2.0 (hexgrad/Kokoro-82M)",
+      "provision": "Download voices-v1.0.bin (~27 MB) containing af_heart / af_bella / af_nova embeddings into 02_references/tts_models/kokoro/.",
+      "on_missing": "FAIL — Kokoro voice embeddings missing."
+    },
+    {
+      "id": "audio_bgm_approved",
+      "path": "02_references/audio_library/bgm",
+      "type": "dir_with_files",
+      "required": true,
+      "git_tracked": false,
+      "required_files": [
+        "duru-bed-rhythm-perspective.mp3",
+        "duru-bed-brainmap-leftpanel.mp3",
+        "duru-bed-frame-gap.mp3"
+      ],
+      "banned_files": [
+        "duru-ai-ep2-music.mp3",
+        "duru-reacts.mp3"
+      ],
+      "license": "Royalty-free local creator BGM library (verify license terms before redistribution)",
+      "provision": "Copy local BGM library into 02_references/audio_library/bgm/ (excluded from Git to keep repo lightweight).",
+      "on_missing": "FAIL — approved sleek BGM beds missing; do not fall back to banned tracks."
+    },
+    {
+      "id": "audio_sfx_index",
+      "path": "02_references/audio_library/sfx_index.json",
+      "type": "file",
+      "required": true,
+      "git_tracked": false,
+      "license": "Local SFX library metadata",
+      "provision": "Copy local SFX pack + sfx_index.json + sfx_catalogue.md into 02_references/audio_library/.",
+      "on_missing": "FAIL — cannot resolve SFX sync offsets for mix_audio.py."
+    },
+    {
+      "id": "audio_sfx_dir",
+      "path": "02_references/audio_library/sfx",
+      "type": "dir_non_empty",
+      "required": true,
+      "git_tracked": false,
+      "license": "Royalty-free local SFX library",
+      "provision": "Copy local SFX WAV files into 02_references/audio_library/sfx/.",
+      "on_missing": "FAIL — local SFX WAV assets missing."
+    }
+  ]
+}

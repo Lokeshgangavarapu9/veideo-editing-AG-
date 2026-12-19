@@ -1,0 +1,358 @@
+{
+  "version": "1.0.0",
+  "note": "Tiny text manifest safe to commit to Git while heavy audio binaries remain in .gitignore.",
+  "bgm_count": 43,
+  "bgm_tracks": [
+    {
+      "file": "bgm/duru-ai-ep2-music.mp3",
+      "size_bytes": 4802394,
+      "duration_s": 120.0,
+      "sha256": "46221c92b657736567a58aa359ef42cc69a430d767406793772424cad6d60f4c",
+      "status": "banned",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-arcade-vibe.mp3",
+      "size_bytes": 2506753,
+      "duration_s": 62.6,
+      "sha256": "0972b796997616edeb780d1f84efca4847330d237092181aa84d1f3a5be9e850",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-bed-bgm-free.mp3",
+      "size_bytes": 8856044,
+      "duration_s": 221.33,
+      "sha256": "f89f7ea7dc285ab4090e06689bc8a2cac370c6b743a11a09e57b48b49cc8764b",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-bed-brainmap-leftpanel.mp3",
+      "size_bytes": 5548844,
+      "duration_s": 138.67,
+      "sha256": "e33494c325f2e0d35372c229d8189a7c48d5a2a9d68e41bfb0affe8521248683",
+      "status": "approved_default",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-bed-clap-face.mp3",
+      "size_bytes": 18093164,
+      "duration_s": 452.27,
+      "sha256": "c72935170cb4ce97c9ecac89efb656ca220c93b67ba4c543d5d71fac9ab012ce",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-bed-colorkit-template.mp3",
+      "size_bytes": 5826284,
+      "duration_s": 145.6,
+      "sha256": "64db62bfe0f27860beac734dfd36df724146650680d76042435b35297541ca0f",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-bed-frame-gap.mp3",
+      "size_bytes": 7873964,
+      "duration_s": 196.8,
+      "sha256": "b298f275961700d8332cac66fb528b9de75c216c1dbc8878793dfc17adee1efe",
+      "status": "approved_default",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-bed-galaxy-spin.mp3",
+      "size_bytes": 4561964,
+      "duration_s": 114.0,
+      "sha256": "7601f7d5b050cb167c3025fbbd0f91c1e90a76803f26fd1c5b50915822025cd2",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-bed-rhythm-perspective.mp3",
+      "size_bytes": 7149164,
+      "duration_s": 178.67,
+      "sha256": "1703aeb9fded2c8cac470da2847400651ede69795f9f7457a6337214967cb5cb",
+      "status": "approved_default",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-bed-tspin-fake.mp3",
+      "size_bytes": 6295724,
+      "duration_s": 157.33,
+      "sha256": "2008031905861bf56b96b2c3393edb2690d53653db3431157e91060c65cf56e5",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-danmaku-short.mp3",
+      "size_bytes": 642284,
+      "duration_s": 16.0,
+      "sha256": "d47860f408139c817396c2f1b586044b374229f18a926a1bd1dced81abc2e97b",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-denparcade.mp3",
+      "size_bytes": 3415814,
+      "duration_s": 85.33,
+      "sha256": "47489e85086da31f33ff61e02d7425f31a05f488e1b4cc89222016832afbab6f",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-reacts.mp3",
+      "size_bytes": 5890604,
+      "duration_s": 147.2,
+      "sha256": "7f8604c0ea5fa9626f200932701cbb5aa11015c4415322d3e0090fe9c530a709",
+      "status": "banned",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-rhythm-fever.mp3",
+      "size_bytes": 3554786,
+      "duration_s": 88.8,
+      "sha256": "814ade89b46869daa4fae7e791600fc04c2a06e76b7f676f57683147c8d3dc24",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-rondo.mp3",
+      "size_bytes": 2575716,
+      "duration_s": 64.32,
+      "sha256": "bbf0f55e202c2ed3ce95f25d33fb1580e98545b75e657f7ab85c769ac83b8f41",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-roomscene-lofi.mp3",
+      "size_bytes": 4162916,
+      "duration_s": 104.0,
+      "sha256": "9b883265d8dbca53bedb3e2dcf07f26af19997a79828d1cc1713426af255a45e",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-winter-arcade.mp3",
+      "size_bytes": 2485855,
+      "duration_s": 62.08,
+      "sha256": "47318f8cc3e6f6ffd882bd86ca7e5a7b51dc5007ff99122c6ef024c21451677d",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-01-melty-afternoon.mp3",
+      "size_bytes": 4262682,
+      "duration_s": 106.5,
+      "sha256": "26a7fba61cbac1dd827c1651769d594d285cbd87f3dddef32ea0fe8d527c4169",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-02-nosebubble-polka.mp3",
+      "size_bytes": 5433884,
+      "duration_s": 135.78,
+      "sha256": "e95329c19e8156e6eb65f41f453109baa79d5d5f8dd1fb21289263f247f6c9fb",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-03-mismatched-socks-march.mp3",
+      "size_bytes": 9156782,
+      "duration_s": 228.86,
+      "sha256": "f610ecb1d1df1ab73d637581d08867ad72a1b8d0dce611b4390dea2f5e21cd91",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-04-pillow-waltz.mp3",
+      "size_bytes": 9369872,
+      "duration_s": 234.19,
+      "sha256": "da85efd6ec992a341afc751895017c51273587744831361cad65157ba48d9ac8",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-05-droopy-socks-blues.mp3",
+      "size_bytes": 8941734,
+      "duration_s": 223.46,
+      "sha256": "3d7a2b5405e2a81e0710c9578cf15ed7f23010978891545cf00b5409f0139299",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-06-sleepy-bossa.mp3",
+      "size_bytes": 8350352,
+      "duration_s": 208.69,
+      "sha256": "c0ecaab11649f670a3eebd4fa30840b12f159e2442db3c05a57cd9d1aa2e4329",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-07-blanket-habanera.mp3",
+      "size_bytes": 8696924,
+      "duration_s": 217.36,
+      "sha256": "d91e8d766bd62816fa56c0002ecdd87ec84de32655a4b2ff92013700479ed970",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-08-tummyrumble-calypso.mp3",
+      "size_bytes": 10291492,
+      "duration_s": 257.21,
+      "sha256": "0bf897d09f63aae29fc3156beafbac5b048dc73ed9516586b6455fd3ac91d580",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-09-tossandturn-ska.mp3",
+      "size_bytes": 8608606,
+      "duration_s": 215.15,
+      "sha256": "8d64bc3610446418be57213a8ae4be708e7b6208462ec8cde022c98602a069e5",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-10-five-beats-on-a-cloud.mp3",
+      "size_bytes": 10218537,
+      "duration_s": 255.4,
+      "sha256": "d18b190d81a20f2d5de3b2c13a55ecc4669e692c6677e1835e1d6013e7e5f988",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-11-warm-milk-nocturne.mp3",
+      "size_bytes": 9121253,
+      "duration_s": 227.96,
+      "sha256": "04737a8f4326332fae76b437a80a0ffc3342a91521af0a8ac6039f2e9dab595c",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-12-hophop-slip-jig.mp3",
+      "size_bytes": 10411485,
+      "duration_s": 260.22,
+      "sha256": "d6ed85254002a369c12a2a394dd3af11fd3c054195135f63844e87741e64292c",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-13-crumbly-charleston.mp3",
+      "size_bytes": 7700451,
+      "duration_s": 192.45,
+      "sha256": "97b43bbe1f7a67d7d71b80f68c60f5583d08d777e78311b5a006b1e451afa62a",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-14-yawning-minuet.mp3",
+      "size_bytes": 10502681,
+      "duration_s": 262.49,
+      "sha256": "3c3a03336b891d853a03ac2e2a864dfe53b11300edca248aaac8a7f3373353a9",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-15-snail-march.mp3",
+      "size_bytes": 10926033,
+      "duration_s": 273.09,
+      "sha256": "ece8c86b5bf0d43fdb3af1f5e26034838295386be38fcfd94b865662c99e63ff",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/duru-zoneout-16-shootingstar-whistle.mp3",
+      "size_bytes": 11205415,
+      "duration_s": 280.07,
+      "sha256": "d663a288a100549993894cc47b88577a138d1d4c375dfab25c5bec426306715b",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/hyak-ep1-rhythm.mp3",
+      "size_bytes": 6402132,
+      "duration_s": 160.0,
+      "sha256": "843ddc7ba6f90c0121334f4749b565b8f3f2dac0bec4ec8df10dabd62006b6d1",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/hyak-ep2-korobeiniki-tetris.mp3",
+      "size_bytes": 6402132,
+      "duration_s": 160.0,
+      "sha256": "8cf7d5f319a3c0d2864760856710e8eab89dde4f92bc4c9c4dfdec1287714b87",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/hyak-ep3-suika.mp3",
+      "size_bytes": 6402132,
+      "duration_s": 160.0,
+      "sha256": "fb684210e4dbe26b80928d07c02a6948699eb669397c760b68a7618c5165aadd",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/hyak-ep4-blackhole.mp3",
+      "size_bytes": 6338394,
+      "duration_s": 158.4,
+      "sha256": "ac50a39d42691f6c4f8433ac5496ea2ce5ea406570faa067ef578b39dda68743",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/hyak-ep5-2048.mp3",
+      "size_bytes": 6402132,
+      "duration_s": 160.0,
+      "sha256": "f390687d18894e43c7171b99025f6b41b4bb04b578b5fbae8b5f3f4f61c44f27",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/hyak-ep6-galaxy.mp3",
+      "size_bytes": 6402132,
+      "duration_s": 160.0,
+      "sha256": "e7f5a16ea93b6bae64658b01f05a8705b1083ad83df22029e20619d94de21fe0",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/hyak-ep7-danmaku.mp3",
+      "size_bytes": 6402132,
+      "duration_s": 160.0,
+      "sha256": "1f814abaf5ab48f22fdcd2898bd6fb72a2330c89ba9120027117f402ff066482",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/korobeiniki-arcade-fullver.mp3",
+      "size_bytes": 6402132,
+      "duration_s": 160.0,
+      "sha256": "8cf7d5f319a3c0d2864760856710e8eab89dde4f92bc4c9c4dfdec1287714b87",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/korobeiniki-boombap-loop.mp3",
+      "size_bytes": 1922655,
+      "duration_s": 48.0,
+      "sha256": "356743c8c983d358b515c862508e7e99ac0730a0214ea51d50c4b8499cf1ad50",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    },
+    {
+      "file": "bgm/mountainking-arcade-loop.mp3",
+      "size_bytes": 1622769,
+      "duration_s": 40.5,
+      "sha256": "e39115c8f39c83d191a98ddfe9962da34bc58feb02732f5dd830a6855b8c66a0",
+      "status": "available",
+      "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+    }
+  ],
+  "sfx_library": {
+    "index_file": "sfx_index.json",
+    "index_size_bytes": 659894,
+    "index_sha256": "7747ecd61c071c1307d81072aa4e4361cf8bef5f3b9b3b10c4cf026432493981",
+    "wav_count": 320,
+    "license": "CC0 / local library (see 02_references/AUDIO_CLIPS_REFERENCE.md)"
+  }
+}

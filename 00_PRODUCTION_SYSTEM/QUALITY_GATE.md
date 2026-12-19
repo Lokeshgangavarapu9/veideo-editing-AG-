@@ -1,30 +1,24 @@
-# Quality Gate
+# Quality Gate (Hard Checks Before Export)
 
-Run this checklist before placing any final asset in `05_exports/` and before running the Stage 5 audit in `06_learn_audits/`.
+Run this gate against `00_PRODUCTION_SYSTEM/MASTER_PRODUCTION_STANDARD.md` and the per-video approved `BRIEF.md` before finalizing any export in `05_exports/`.
 
-## Editorial & Brand Standards (Elora Channel)
-- [ ] A Gate 1-approved research packet exists in `02_references/research/`; all claims and primary-source URLs match it.
-- [ ] **Warm Textured Editorial Full-Screen Canvas:** Uses warm skin-cream (`#F7EDE2`), soft blush-pink (`#FCEEE8`), warm peach (`#FAF0E6`), or soft warm stone (`#EDE7DF`) with subtle floating ambient depth & paper grain — **NO** flat sterile pure `#FFFFFF` blank voids, **NO** pitch-black/obsidian themes, and **NO** black-and-white template grades.
-- [ ] **Zero Screen-in-Screen Boxes:** Visuals fill the full screen with smooth pans/zooms — **NO** small floating inner screens, floating HUD pills, fake terminals, or raw Three.js primitives.
-- [ ] **Multi-Clip Official Demo B-Roll (`35%–55%` of Demo-Rich Reels):** Uses **`3–6` muted official primary-source demo clips (`15–25s` total; `3–5s` average, `6–7s` max per continuous cut; `1.5–2.5s` visual teaser in the `0:00–0:03` hook when available)** tightly cropped to the action (no 16:9 desktop sidebars, smooth 60 fps zero-lag sequences, credited in `SHORT_INFO.md`) — **NEVER** embeds a third-party commentary YouTuber's face or video clip.
-- [ ] **Elora Female Voice:** Narrated by female Kokoro-82M ONNX (`af_heart` / `af_bella` / `af_nova`, `--speed 1.05`) with accurate name/term pronunciation.
-- [ ] Hook contains a specific subject/event, not a generic title card.
-- [ ] AI plates (Nano Banana Pro) are bright, full-bleed, conceptual only, and `0–3` max.
-- [ ] **Mobile-Readable Text & Razor-Sharp Highlight Ink:** Article/blog/tweet screenshots are captured at mobile width (`390–430px` at `3×` DPR) or zoomed `1.8×–2.5×` onto ONLY 2–3 lines (`>= 36–48px` letter height), gray web text is contrast-boosted to crisp dark `#111111` ink, `.marker-sweep` uses `mix-blend-mode: multiply` (zero milky veil over letters), and every highlighted frame is verified on a `>= 540px` close-up crop.
-- [ ] **Pro Word-Synced Captions:** Uses dynamic 2–4 word phrase/word-synced captions timed to Elora's speech with active-word highlight/pop (NO static 4-second ALL-CAPS stamps, NO duplicate text repeating the hero title, NO collisions with safe zones).
-- [ ] Ending delivers a clear payoff, not just a generic follow prompt.
+## 1. Story, Evidence & Rights Checks
+- [ ] Approved Gate 1 research packet exists in `02_references/research/`; all claims and source URLs match it.
+- [ ] **Hook Visual Promise (`0:00–0:02`):** Opens on the most visually surprising, unmistakably relevant subject, action, or contradiction—not a generic title card or unrelated clip.
+- [ ] **Beat-to-Proof Fit:** Every visual proves or advances the exact line being spoken (no decorative detours or back-to-back identical charts without new story turns).
+- [ ] **Rights & Source Hygiene:** Every external asset has a logged `rights_status` (`press_kit_permitted`, `open_license_mit_cc`, `original_capture`, `permission_verified`, or `editorial_screenshot_fallback`), credited in `SHORT_INFO.md`. **Zero** third-party commentary YouTuber faces, voices, or clips.
+- [ ] **Selective AI Restraint:** Photorealistic AI visuals are `0–3` max and used only where no real visual exists and the beat genuinely needs one.
+- [ ] **1-Second Mobile Readability:** Screenshots/diagrams highlight one clear fact (`>= 36–48px` on `1080×1920`, crisp dark `#111111` ink, `mix-blend-mode: multiply` highlights, `>= 40px` word-edge margin).
+- [ ] **Payoff Ending:** Lands a genuine implication or sharp question, not a hollow summary card.
 
-## Visual Effects & Audio Checks (TOP PRIORITY)
-- [ ] **Punchy Visual Effects on Every Beat:** Uses real GSAP / `hyperframes-registry` motion effects (whip-slide transitions, zoom-in punches, spring card pops, animated highlighter draws, kinetic counters, twist drops) — **NO** flat opacity fades or static slideshow cuts.
-- [ ] **Clearly Audible Paired Effects Sounds (SFX):** Crisp local SFX (`whoosh-fast-medium`, `swipe-fast-firm`, `move-zoom-in`, `zip-in-medium`, `impact-light-hard`, `impact-medium-firm`, `writing-highlighter`, `reverse-whoosh-short-strong`, `bass-808-short`) mixed at **`-14 dB` to `-19 dB`** with exact `sync` offset alignment (`start = hit_time - sync`) so every effect is clearly heard on phone speakers (**FAIL** if SFX are buried at `-25 dB` to `-28 dB` or rely on faint `*-soft` clicks).
-- [ ] Voice is crisp and intelligible on phone speakers.
-- [ ] **Adaptive Modern BGM:** Music adapts to story beats (curiosity → proof drive → twist silence/drop → payoff lift; never a flat sleepy loop or quirky arcade loop).
-- [ ] Loudness target is `~ -14.0 LUFS` integrated; true peak `<= -1.0 dBTP`.
+## 2. Motion, Captions, Voice & Audio Checks
+- [ ] **Brand Framing & Clean Canvas:** Warm editorial palette (`#F6F1EA` / `#F3ECE4`), zero pink haze over video, zero flat `#FFFFFF` flashes, zero small `980×800px` floating boxes with dead space, zero raw Three.js primitives.
+- [ ] **Motivated Motion:** Camera moves (push, pan, track, ramp) follow the focal subject and settle cleanly; direct cuts and intentional stillness are allowed—no artificial effect spam.
+- [ ] **Dynamic Captions & Safe Zones:** Word/phrase-synced captions stay inside `top >= 18.5%`, `bottom >= 24.5%`, `sides >= 9%`, with zero overlap at peak scale and zero duplication of visible hero titles.
+- [ ] **Voice Performance (Elora):** Full voiceover listened to and verified for natural cadence, emphasis, pauses, and pronunciation (not a blind fixed-speed pass).
+- [ ] **Intentional Sound Mix:** Sleek modern BGM (BANNED: `duru-ai-ep2-music.mp3`, `duru-reacts.mp3`), selective purposeful SFX (`sfx: null` allowed; `>= 80 ms` spacing; sync-offset aligned), clear voice intelligibility, `~ -14.0 LUFS` integrated, `<= -1.0 dBTP`.
 
-## Technical & Packaging Checks
-- [ ] Correct aspect ratio (`9:16` Shorts / `16:9` Videos), resolution (`1080×1920`), and `60 fps`.
-- [ ] `yuv420p`, TV range, and explicit BT.709 color metadata.
-- [ ] Zero black or frozen frames; zero accidental browser chrome or UI bleed.
-- [ ] Export bundle in `05_exports/shorts/YYYY-MM-DD/` contains `<slug>.mp4`, `thumbnail.png`, and `SHORT_INFO.md` (with every primary source URL).
-- [ ] `auto_cleanup.py --keep 5` executed and temp 60s reference clips deleted (`<10 GB` cap verified).
-- [ ] Stage 5 side-by-side audit created in `06_learn_audits/` and repeatable rules promoted to `01_channel_brand/LEARNING_MEMORY.md`.
+## 3. Whole-Video Proxy & Technical Delivery Checks
+- [ ] **Pre-Render Proxy Inspected:** Whole-video low-res proxy watched at normal speed + dense contact sheet (`1–2s` intervals + every scene boundary + final `1.5s` payoff frame of every video clip) verified before final render.
+- [ ] **Final MP4 Inspected:** Exact final MP4 verified for `1080×1920` (Shorts) / `1920×1080` (Long), `60 fps` (or `30 fps` documentary), `yuv420p` TV range + explicit BT.709 tags, `AAC 48 kHz` stereo, and `0` unintended `freezedetect=n=-60dB:d=0.4` holds.
+- [ ] **Export Bundle & Storage Hygiene:** `05_exports/shorts/YYYY-MM-DD/` contains `<slug>.mp4`, `thumbnail.png` (`>= 40px` word-edge margins), and `SHORT_INFO.md`; temp clips deleted and `auto_cleanup.py --keep 5` + `04_projects/` pruned to 5 (`< 10 GB` total).

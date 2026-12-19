@@ -14,6 +14,7 @@
 [creator-ai-hybrid]
 https://www.youtube.com/@VarunMayya/shorts
 https://www.youtube.com/@vaibhavsisinty/shorts
+https://www.youtube.com/@manavgolecha/shorts
 
 [new-trend]
 # Paste any new trending style link here — Antigravity will auto-discover its rules!

@@ -1,0 +1,56 @@
+{
+  "$schema_note": "Portable studio configuration — resolves binaries via env vars or PATH (no hard-coded user paths).",
+  "binaries": {
+    "ffmpeg_env": "STUDIO_FFMPEG_EXE",
+    "ffprobe_env": "STUDIO_FFPROBE_EXE",
+    "ffmpeg_fallback_globs": [
+      "C:/Users/*/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg*/**/bin/ffmpeg.exe",
+      "C:/ffmpeg/bin/ffmpeg.exe"
+    ],
+    "ffprobe_fallback_globs": [
+      "C:/Users/*/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg*/**/bin/ffprobe.exe",
+      "C:/ffmpeg/bin/ffprobe.exe"
+    ]
+  },
+  "render_profiles": {
+    "draft": {
+      "width": 540,
+      "height": 960,
+      "device_scale_factor": 0.5,
+      "fps": 30,
+      "crf": 23,
+      "preset": "veryfast",
+      "workers": 4
+    },
+    "final": {
+      "width": 1080,
+      "height": 1920,
+      "device_scale_factor": 1.0,
+      "fps": 60,
+      "crf": 19,
+      "preset": "slow",
+      "workers": 6
+    }
+  },
+  "qa_thresholds": {
+    "max_black_events": 0,
+    "max_freeze_events": 0,
+    "freeze_noise_db": -60,
+    "freeze_duration_s": 0.4,
+    "motion_sample_fps": 10,
+    "motion_sample_width": 90,
+    "motion_sample_height": 160,
+    "near_static_diff_threshold": 0.3,
+    "low_motion_diff_threshold": 0.8,
+    "max_near_static_pct": 20.0,
+    "max_low_motion_pct": 45.0,
+    "max_longest_low_motion_run_s": 2.5,
+    "min_first_1s_mean_diff": 1.0,
+    "lufs_min": -15.5,
+    "lufs_max": -13.0,
+    "true_peak_max_dbtp": -0.9,
+    "recommended_lra_min_lu": 2.5,
+    "require_bt709_on_final": true,
+    "require_yuv420p": true
+  }
+}

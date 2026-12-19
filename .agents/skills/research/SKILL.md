@@ -58,22 +58,20 @@ For external tooling, skills or implementation ideas, research official GitHub r
   4. **DO NOT embed the reference YouTuber's face or video clip inside our final Short** — this protects the channel from copyright claims and reused-content warnings while keeping the video 100% original.
 - Playlist/channel URL: inspect accessible catalogue metadata, then read transcripts of at most three representative videos to extract principles and primary sources.
 - Never download full playlists/channels, bypass access controls, use private data, or claim to have watched inaccessible material.
-- **Visual Sourcing Hierarchy (Real-First, Selective Photorealistic AI Only Where Needed):**
-  1. **Real-time primary media FIRST:** Pull `chrome-devtools` MCP mobile-width (`390–430px`) screenshots from official blogs, X/Twitter posts, GitHub repos, and papers + `3–6` muted official primary-source demo clips (`15–25s` total / `35%–55%` of reel) from official YouTube/X/launch videos (**ZERO** third-party commentary YouTuber faces/voices/clips).
-  2. **Photorealistic AI images/video ONLY as a selective fallback (`0–3` max):** Use AI-generated visuals **only** when no real image/demo exists AND that specific beat genuinely needs a visual to land. Every AI visual must look **photorealistic and natural** (never glossy/plastic AI slop) — **NEVER** flood the whole reel with AI visuals, and do not force an image onto every beat (clean Mode C kinetic stats/typography on `#F6F1EA` carries proof/payoff beats).
-- **Golden Master 3-Mode Vertical Framing (`#F6F1EA`):** Plan every scene across **Mode A** (100% Full-Bleed Follow-Cam Hook & Visual Showcase), **Mode B** (55/45 Full-Width Split-Stage with colored accent divider & progressive step pills), and **Mode C** (Full-Canvas Kinetic Editorial stats & 3-row summary card) — zero pink haze over video, zero small floating square boxes.
+- **Visual Sourcing Hierarchy (Real-First, Story-Dependent Clip Share, Selective Photorealistic AI Only Where Needed):**
+  1. **Real-time primary media FIRST:** Pull `chrome-devtools` MCP mobile-width (`390–430px`) screenshots (or clean labelled diagrams if dense) from official blogs, X/Twitter posts, GitHub repos, and papers + **story-dependent (`0–6`, no forced universal minimum)** muted official primary-source demo clips only where they genuinely prove the beat (**ZERO** third-party commentary YouTuber faces/voices/clips). Log explicit `rights_status` for every external asset (`press_kit_permitted`, `open_license_mit_cc`, `original_capture`, `permission_verified`, or `editorial_screenshot_fallback`)—never assume short duration or muting guarantees rights.
+  2. **Photorealistic AI images/video ONLY as a selective fallback (`0–3` max):** Use AI-generated visuals **only** when no real image/demo exists AND that specific beat genuinely needs a visual to land. Every AI visual must look **photorealistic and natural** (never glossy/plastic AI slop) — **NEVER** flood the whole reel with AI visuals, and treat clean `#F6F1EA` `typography_or_data` as a first-class visual choice.
+- **Editorial Mode & Flexible 3-Mode Framing (`#F6F1EA`):** Pick **one primary editorial mode** per video (`live-product-demo`, `documentary-editorial`, `kinetic-data-explainer`, `creator-led-commentary`, or `cinematic-conceptual`) and choose Mode A / B / C per beat as a flexible toolkit (never force A→B→A→C on every topic; zero pink haze, zero floating square boxes).
 
 ### 4. Plan the reel inside research
 
 The packet must contain:
 
-- original one-sentence thesis and audience promise;
-- complete **Elora** script (~105–125 words, ~44–50s, pronunciation-audited) + 8–14 timed story beats (exact timecode, spoken line, visual/clip position, caption, BGM/SFX);
-- verified claims with primary source URLs and confidence labels;
-- a real-first source-media + selective photorealistic AI (`0–3` max) asset plan;
-- Golden Master 3-Mode layout, typography, and colour rationale;
-- narration/voice (`af_heart`), sleek BGM, and crisp `-14` to `-19 dB` SFX rationale;
-- unified full-timeline keyframe check plan (NO separate 10–12s proof video);
+- one primary editorial mode, original one-sentence thesis, and hook curiosity gap;
+- directed **Elora** script (with per-sentence prosody/pause/pronunciation notes, auditioning 2–3 hook candidates on the first 5s) + **Beat Contracts** (`spoken_line`, `viewer_takeaway`, `claim_id`, `asset_id` + `rights_status`, `visual_purpose` including `typography_or_data`, `camera_motion`, `caption_mode`, `audio_state` + `sfx` or `null`, and `transition_reason`);
+- Primary-Source Claim Ledger & Asset/Rights Ledger (3–5 authoritative sources);
+- sleek BGM + selective purposeful SFX rationale (`sfx: null` and stillness are valid);
+- fail-closed Gate 2 whole-video low-res proxy + dense `1–2s` / scene-boundary contact sheet plan;
 - storage estimate and cleanup list;
 - explicit assumptions and open questions.
 

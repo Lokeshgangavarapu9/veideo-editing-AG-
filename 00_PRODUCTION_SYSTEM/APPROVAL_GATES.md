@@ -1,39 +1,35 @@
-# Approval Gates (Autonomous 3-Agent Closed Loop)
+# Approval Gates (3-Agent Closed Loop — Fail-Closed)
 
-Never skip Gate 1, Gate 2, or Gate 3—and **do NOT pause for manual user approval** unless the user explicitly asks for `"manual gates"` or the **2-retry circuit breaker** triggers. Both Gate 1 and Gate 2 are enforced automatically by **`.agents/skills/gate-reviewer-agent/SKILL.md`**.
-
----
-
-## How Autonomous Gating Works (Zero Friction, Low Token Cost)
-1. **Builder Agent** completes the stage artifact (Gate 1 research packet OR Gate 2 unified full-timeline 6–8 keyframes + `AUDIO_PLAN.json`).
-2. **Builder Agent spawns `.agents/skills/gate-reviewer-agent/SKILL.md`** as an independent reviewer subagent, passing ONLY the compact required files (`LEARNING_MEMORY.md` + Gate 1 packet or Gate 2 full-timeline keyframes/metadata).
-3. **Verdict Routing:**
-   - `VERDICT: APPROVE` → Builder advances **immediately and automatically** to the next stage.
-   - `VERDICT: REJECT (Retry 1/2 or 2/2)` → Builder fixes ONLY the listed surgical items and re-submits.
-   - `VERDICT: ESCALATE_TO_USER` (failed twice or missing external resource) → Pause and ask the user concisely.
+Never skip Gate 1, Gate 2, or Gate 3. Gate 1 and Gate 2 are enforced by **`.agents/skills/gate-reviewer-agent/SKILL.md`**. Autonomous `APPROVE` unblocks the next production stage, while **final creative release always belongs to the user** (and typing `"manual gates"` pauses for user sign-off at Gate 1 and/or Gate 2).
 
 ---
 
-## Gate 1 — Stage 3 Research Packet & Second-by-Second Timeline (Auto-Reviewed by `gate-reviewer-agent`)
-Before generating any voice, AI images, or video:
-1. Complete **Stage 0** (memory + audio reference check), **Stage 1** (`reference-dna-extractor` on `@vaibhavsisinty/shorts` & `@VarunMayya/shorts`), and **Stage 2** (token-efficient MCP research following primary websites/papers/repos/official launch videos).
-2. Save `02_references/research/<YYYY-MM-DD>-<slug>/README.md` from `RESEARCH_PACKET_TEMPLATE.md` containing:
-   - One-sentence thesis & tight **Elora** script (`~105–125` words, `~44–50s`, pronunciation-audited);
-   - **3-Part Reference DNA Card** (warm textured canvas, adaptive modern BGM + `-14` to `-19 dB` synced SFX, Pro Word-Synced Captions);
-   - **Second-by-second timeline** with **`3–6` muted official demo clips (`15–25s` total / `35%–55%` of reel; `3–5s` avg, `6–7s` max per cut; `1.5–2.5s` real-demo hook teaser at `0:00–0:03`)** + mobile-width (`390–430px`) zoomed text captures;
-   - Explicit confirmation that every item in `LEARNING_MEMORY.md` (`## Previous Reel Mistakes`) is blocked.
-3. **Submit to `.agents/skills/gate-reviewer-agent/SKILL.md` (Gate 1).** Advance automatically to Stage 4 upon `VERDICT: APPROVE`.
+## How Gating Works (Compact, Fail-Closed)
+1. **Builder Agent** completes the stage artifact and spawns `.agents/skills/gate-reviewer-agent/SKILL.md` with ONLY the required compact inputs.
+2. **Verdict Routing:**
+   - `VERDICT: APPROVE` → Advance to the next stage automatically (unless `"manual gates"` was requested).
+   - `VERDICT: REJECT (Retry 1/2 or 2/2)` → Fix ONLY the listed surgical items and re-submit.
+   - `VERDICT: ESCALATE_TO_USER` (still failing on Retry 2/2, missing asset, or rights/creative blocker) → Pause and present a crisp 2-line escalation to the user.
 
 ---
 
-## Gate 2 — Stage 4 Unified Full-Timeline Keyframe Check (Auto-Reviewed by `gate-reviewer-agent`)
-After Gate 1 `APPROVE`, create `04_projects/<YYYY-MM-DD>-<slug>/BRIEF.md` and build **ONE unified full-length `index.html` (`0:00–45–50s`)** — **DO NOT render a separate 10–12s proof video** (splitting into two videos breaks mid-reel visual flow):
-- Must include relevant hook motion (`0:00–0:06`), **True 9:16 Vertical Framing** (**Mode A** 100% Full-Bleed Follow-Cam, **Mode B** 55/45 Full-Width Edge-to-Edge Split-Stage, or **Mode C** Full-Canvas Kinetic Editorial — **NO** small `980×800px` floating square boxes with 40% dead beige space, **NO** pink haze or blurry feather masks over video), **Elora female Kokoro voice (`af_heart`)**, sleek BGM (**NO** `duru-ai-ep2-music.mp3` or `duru-reacts.mp3`), crisp audible SFX (`-14` to `-19 dB`), and zero `freezedetect` holds.
-- **Submit 6–8 keyframes across the full timeline (`0:00`, `0:10`, `0:20`, `0:25`, `0:35`, `0:43`) + `AUDIO_PLAN.json` + QC summary to `.agents/skills/gate-reviewer-agent/SKILL.md` (Gate 2).** Advance automatically to the single final 60 fps render upon `VERDICT: APPROVE`.
+## Gate 1 — Stage 3 Research Packet & Story Beat Contracts
+Before generating voice, images, or video, submit `01_channel_brand/LEARNING_MEMORY.md` + `02_references/research/<YYYY-MM-DD>-<slug>/README.md` to `gate-reviewer-agent`:
+- Validates: (1) active `LEARNING_MEMORY.md` defects prevented, (2) one clear primary editorial mode + strong hook-to-payoff story arc, (3) Beat Contracts proving every visual serves the spoken line (`typography_or_data` & `sfx: null` allowed), (4) primary-source claim verification + explicit `rights_status` per asset (zero third-party commentary YouTubers, selective `0–3` AI cap), and (5) voice prosody & pronunciation notes.
+- **Does NOT reject** for arbitrary clip counts, missing Mode A/B/C rotation, or omitted SFX on quiet beats.
 
 ---
 
-## Gate 3 — Stage 5–6 Independent Post-Export Critic & Learning Loop (`reel-critic-agent`)
-Immediately after exporting to `05_exports/` and running `auto_cleanup.py --keep 5`:
-- Spawn **`.agents/skills/reel-critic-agent/SKILL.md`** as an independent Critic subagent to watch the entire finished `.mp4` side-by-side against `@vaibhavsisinty/shorts` and `@VarunMayya/shorts`.
-- Must catch `>= 3` concrete timestamped flaws and automatically update `06_learn_audits/`, `01_channel_brand/LEARNING_MEMORY.md` (`## Previous Reel Mistakes — DO NOT REPEAT IN NEXT CHAT`), `02_references/AUDIO_CLIPS_REFERENCE.md`, and `01_channel_brand/LESSONS_LEARNED.md`.
+## Gate 2 — Stage 4 Whole-Video Proxy & Dense Contact Sheet Check (FAIL-CLOSED)
+After building the unified `index.html` and voiceover/audio mix, **never approve from 6–8 cherry-picked keyframes alone**:
+1. Render a fast **whole-video low-res proxy MP4** (e.g., `540×960` at `30 fps` with full audio mix) + a **dense contact sheet** sampling **every `1–2s` AND every scene boundary** (plus close-up crops of highlighted text and the final `1.5s` of every embedded video clip).
+2. Submit `LEARNING_MEMORY.md`, `BRIEF.md` + `AUDIO_PLAN.json`, the **whole-video proxy / dense contact sheet**, and technical QC output (`freezedetect`, loudness) to `gate-reviewer-agent`.
+3. **Fail-Closed Rule:** If only 6–8 sparse frames are supplied without full-timeline proxy/boundary coverage, `gate-reviewer-agent` MUST return `VERDICT: REJECT`.
+4. Upon `VERDICT: APPROVE`, render the single lossless 60 fps final MP4, run full `ffprobe`/loudness/`freezedetect` QC, and watch the exact final MP4 before handing off to Gate 3.
+
+---
+
+## Gate 3 — Stage 5–6 Evidence-Based Post-Export Critic (`reel-critic-agent`)
+After exporting to `05_exports/` and running `auto_cleanup.py --keep 5`:
+- Spawn `.agents/skills/reel-critic-agent/SKILL.md` to inspect the **entire finished `.mp4`** against `BRIEF.md` and relevant craft benchmarks (`@vaibhavsisinty/shorts`, `@VarunMayya/shorts`, `@manavgolecha/shorts`).
+- **No Forced Defect Quota:** Report **material, timestamped issues only** by severity (`CRITICAL / MAJOR / MINOR`; `"No material defect found"` is valid). Every finding must state **root cause, evidence, minimal fix, and regression test**. Promote lessons to `LEARNING_MEMORY.md` (`## Current rules`) only when repeatable and validated.

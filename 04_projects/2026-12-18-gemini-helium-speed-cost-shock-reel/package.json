@@ -1,0 +1,10 @@
+{
+  "name": "2026-12-18-gemini-helium-speed-cost-shock-reel",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "commonjs",
+  "dependencies": {
+    "gsap": "^3.15.1"
+  }
+}

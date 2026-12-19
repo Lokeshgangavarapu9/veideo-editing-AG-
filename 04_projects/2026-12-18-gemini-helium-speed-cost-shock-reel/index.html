@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Gemini Helium: The Speed &amp; Cost Shock — Video 06 (Elora)</title>
+  <style>
+    :root {
+      --cream: #F7EDE2;
+      --blush: #FCEEE8;
+      --peach: #FAF0E6;
+      --ink: #1F1B18;
+      --muted: #5C504A;
+      --amber-hl: rgba(251, 191, 36, 0.52);
+      --sky-hl: rgba(125, 211, 252, 0.54);
+      --coral-hl: rgba(251, 146, 160, 0.52);
+      --mint-hl: rgba(134, 239, 172, 0.54);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #warm-canvas {
+      position: fixed;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: linear-gradient(155deg, #F7EDE2 0%, #FCEEE8 48%, #FAF0E6 100%);
+    }
+
+    .ambient-glow {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    #glow-blush {
+      width: 980px;
+      height: 980px;
+      top: -120px;
+      left: -180px;
+      background: radial-gradient(circle, rgba(253, 200, 185, 0.72) 0%, rgba(253, 200, 185, 0) 68%);
+    }
+
+    #glow-peach {
+      width: 1060px;
+      height: 1060px;
+      bottom: 140px;
+      right: -240px;
+      background: radial-gradient(circle, rgba(254, 215, 170, 0.65) 0%, rgba(254, 215, 170, 0) 68%);
+    }
+
+    #glow-sky {
+      width: 820px;
+      height: 820px;
+      top: 560px;
+      left: 160px;
+      background: radial-gradient(circle, rgba(186, 230, 253, 0.42) 0%, rgba(186, 230, 253, 0) 68%);
+    }
+
+    #dot-grid {
+      position: fixed;
+      inset: -120px;
+      pointer-events: none;
+      opacity: 0.40;
+      background-image: radial-gradient(rgba(140, 108, 92, 0.24) 1.6px, transparent 1.6px);
+      background-size: 38px 38px;
+    }
+
+    #paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image: url("assets/img/paper_grain.png");
+      background-repeat: repeat;
+    }
+
+    .full-scene {
+      position: fixed;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .multiply-scene {
+      mix-blend-mode: multiply;
+    }
+
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 170px;
+      padding-bottom: 430px;
+      gap: 32px;
+    }
+
+    .doc-wrap {
+      position: relative;
+      width: 944px;
+      transform-origin: center center;
+    }
+    .doc-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .marker-sweep {
+      position: absolute;
+      border-radius: 6px;
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    /* Editorial Stat & Kicker Blocks (no dark cards, no pill clutter) */
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .stat-kicker {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #B91C1C;
+    }
+    .stat-kicker.sky { color: #0369A1; }
+    .stat-kicker.mint { color: #047857; }
+    .stat-num {
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+    .stat-sub {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .thread-note {
+      width: 900px;
+      text-align: left;
+      padding-left: 20px;
+      border-left: 6px solid #0284C7;
+    }
+    .thread-note .tn-label {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: #0369A1;
+      margin-bottom: 6px;
+    }
+    .thread-note .tn-text {
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    /* S4: Official 60fps Parking Bench Speed Race */
+    .clip-edge {
+      width: 1080px;
+      height: 620px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 8%, black 92%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, black 8%, black 92%, transparent 100%);
+    }
+    .clip-edge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    /* S5: GraphWalks Punch Header */
+    .gw-banner {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 24px;
+    }
+    .gw-big {
+      font-size: 86px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .gw-delta {
+      font-size: 40px;
+      font-weight: 900;
+      background: var(--amber-hl);
+      padding: 6px 18px;
+      border-radius: 10px;
+      color: var(--ink);
+    }
+
+    /* S6b: Warm Payoff Close */
+    .end-hero {
+      padding: 0 92px;
+      text-align: center;
+    }
+    .end-kicker {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0369A1;
+      margin-bottom: 16px;
+    }
+    .end-title {
+      font-size: 74px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .end-sub {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    /* Pro Word-Synced Dynamic Captions */
+    #pro-cap-wrap {
+      position: fixed;
+      left: 97px;
+      right: 97px;
+      top: 1215px;
+      height: 215px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .pro-cap {
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .pro-cap span.active {
+      display: inline-block;
+      padding: 2px 15px;
+      border-radius: 10px;
+      font-weight: 900;
+    }
+    .pro-cap span.active.coral { background: var(--coral-hl); }
+    .pro-cap span.active.amber { background: var(--amber-hl); }
+    .pro-cap span.active.sky { background: var(--sky-hl); }
+    .pro-cap span.active.mint { background: var(--mint-hl); }
+  </style>
+</head>
+<body>
+
+  <div id="warm-canvas"></div>
+  <div id="glow-blush" class="ambient-glow"></div>
+  <div id="glow-peach" class="ambient-glow"></div>
+  <div id="glow-sky" class="ambient-glow"></div>
+  <div id="dot-grid"></div>
+  <div id="paper-grain"></div>
+
+  <!-- S1 (0.000 -> 5.340s): Official Blog Header + 5 Weeks Replacement Counter -->
+  <div id="s1" class="full-scene stage-col multiply-scene">
+    <div id="doc-s1" class="doc-wrap">
+      <img src="assets/img/real/hero_header_clean.png" alt="" />
+      <div id="hl-helium" class="marker-sweep" style="left: 0.5%; width: 64.5%; top: 0.5%; height: 22.0%; background: var(--amber-hl);"></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-kicker">REPLACED GEMINI HYDROGEN IN</div>
+      <div id="weeks-val" class="stat-num">0 WEEKS</div>
+      <div class="stat-sub">Exact same price · Dec 18, 2026</div>
+    </div>
+  </div>
+
+  <!-- S2 (5.340 -> 13.112s): Exact $1.50 / $7.50 Pricing & 1M Context -->
+  <div id="s2" class="full-scene stage-col multiply-scene">
+    <div id="doc-s2" class="doc-wrap">
+      <img src="assets/img/real/pricing_para_clean.png" alt="" />
+      <div id="hl-price" class="marker-sweep" style="left: 16.5%; width: 44.5%; top: 29.0%; height: 20.5%; background: var(--amber-hl);"></div>
+      <div id="hl-ctx" class="marker-sweep" style="left: 70.5%; width: 29.0%; top: 29.0%; height: 20.5%; background: var(--sky-hl);"></div>
+    </div>
+    <div id="tn-rollout" class="thread-note" style="opacity:0;">
+      <div class="tn-label">LIVE TODAY · API, ANTIGRAVITY &amp; GEMINI APP</div>
+      <div class="tn-text"><span style="background:var(--amber-hl);padding:1px 10px;border-radius:6px;">$1.50</span> input · <span style="background:var(--amber-hl);padding:1px 10px;border-radius:6px;">$7.50</span> output · 1M context</div>
+    </div>
+  </div>
+
+  <!-- S3a (13.112 -> 17.500s): 40%+ Fewer Output Tokens & 20-30% Lower Coding Cost -->
+  <div id="s3a" class="full-scene stage-col multiply-scene">
+    <div id="doc-s3a" class="doc-wrap">
+      <img src="assets/img/real/eff_para_clean.png" alt="" />
+      <div id="hl-tok" class="marker-sweep" style="left: 44.5%; width: 32.0%; top: 34.0%; height: 8.5%; background: var(--coral-hl);"></div>
+      <div id="hl-cost" class="marker-sweep" style="left: 33.5%; width: 13.0%; top: 43.0%; height: 8.5%; background: var(--mint-hl);"></div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-kicker mint">DEFAULT THINKING EFFICIENCY</div>
+      <div id="tok-val" class="stat-num" style="font-size: 86px;">-0% TOKENS</div>
+    </div>
+  </div>
+
+  <!-- S3b (17.500 -> 21.278s): Official DeepMind SWE-sweep Cost vs Score Curve -->
+  <div id="s3b" class="full-scene stage-col multiply-scene">
+    <div class="thread-note" style="border-color:#047857;">
+      <div class="tn-label" style="color:#047857;">DEEPMIND · COST PER TASK VS. SCORE</div>
+      <div class="tn-text">Higher coding intelligence at <span style="background:var(--mint-hl);padding:1px 10px;border-radius:6px;">20–30% lower cost</span></div>
+    </div>
+    <div id="doc-s3b" class="doc-wrap" style="width: 936px;">
+      <img src="assets/img/real/swe_sweep_clean.png" alt="" />
+    </div>
+  </div>
+
+  <!-- S4 (21.278 -> 27.034s): Official 60fps Parking Bench Speed Race + 40% Fewer Reverts -->
+  <div id="s4" class="full-scene stage-col">
+    <div class="clip-edge">
+      <img id="clip-pb" src="assets/clips/seq/frame_0001.jpg" alt="" />
+    </div>
+    <div class="stat-row">
+      <div class="stat-kicker sky">LIVE CODING · GOOGLE PARKING BENCH</div>
+      <div class="stat-num" style="font-size: 74px;">2x FASTER · -40% REVERTS</div>
+      <div class="stat-sub">54% fewer repeat file reads</div>
+    </div>
+  </div>
+
+  <!-- S5 (27.034 -> 35.192s): 0.30s Breath Punch -> GraphWalks +28.3 Pts Jump -->
+  <div id="s5" class="full-scene stage-col multiply-scene">
+    <div class="gw-banner">
+      <div id="gw-val" class="gw-big">58.5%</div>
+      <div class="gw-delta">+28.3 PTS</div>
+    </div>
+    <div id="doc-s5" class="doc-wrap" style="width: 944px;">
+      <img src="assets/img/real/evals_table_clean.png" alt="" />
+      <div id="hl-gw" class="marker-sweep" style="left: 12.0%; width: 56.0%; top: 81.8%; height: 6.2%; background: var(--amber-hl);"></div>
+    </div>
+  </div>
+
+  <!-- S6a (35.192 -> 40.372s): Agent Arena 43% Less Time & $1.25 vs $2.42 -->
+  <div id="s6a" class="full-scene stage-col multiply-scene">
+    <div id="doc-s6a" class="doc-wrap">
+      <img src="assets/img/real/arena_para_clean.png" alt="" />
+      <div id="hl-arena-t" class="marker-sweep" style="left: 7.5%; width: 22.5%; top: 82.0%; height: 7.0%; background: var(--mint-hl);"></div>
+      <div id="hl-arena-c" class="marker-sweep" style="left: 61.0%; width: 25.5%; top: 90.8%; height: 7.5%; background: var(--amber-hl);"></div>
+    </div>
+    <div id="arena-stat" class="stat-row">
+      <div class="stat-kicker">AGENT ARENA INDEX · 1,284</div>
+      <div class="stat-num" style="font-size: 80px;">$1.25 vs. $2.42</div>
+    </div>
+  </div>
+
+  <!-- S6b (40.372 -> 44.300s): Warm Payoff Close -->
+  <div id="s6b" class="full-scene stage-col">
+    <img style="position:absolute;top:240px;width:940px;opacity:0.10;mix-blend-mode:multiply;" src="assets/img/real/evals_table_clean.png" alt="" />
+    <div class="end-hero">
+      <div class="end-kicker">GEMINI HELIUM · DEC 18, 2026</div>
+      <div class="end-title">
+        2x FASTER<br/>
+        <span style="background:var(--mint-hl);padding:2px 18px;border-radius:10px;">HALF RIVAL COST</span>
+      </div>
+      <div class="end-sub">43% less time · $1.25 / task</div>
+    </div>
+  </div>
+
+  <!-- Pro Word-Synced Dynamic Captions -->
+  <div id="pro-cap-wrap">
+    <div id="pro-cap" class="pro-cap"><span class="active coral">Google</span> just replaced</div>
+  </div>
+
+  <script src="node_modules/gsap/dist/gsap.min.js"></script>
+  <script>
+    let CHUNKS = [];
+    let masterTL = null;
+    const TOTAL_CLIP_FRAMES = 220;
+
+    function buildTimeline() {
+      const tl = gsap.timeline({ paused: true });
+      ['#s2', '#s3a', '#s3b', '#s4', '#s5', '#s6a', '#s6b'].forEach(id => {
+        tl.set(id, { opacity: 0, x: 0, y: 0, scale: 1 }, 0);
+      });
+
+      tl.to('#glow-blush', { x: 220, y: 170, scale: 1.14, duration: 22.15, ease: 'sine.inOut' }, 0)
+        .to('#glow-blush', { x: 30, y: -30, scale: 1.02, duration: 22.15, ease: 'sine.inOut' }, 22.15);
+      tl.to('#glow-peach', { x: -200, y: -150, scale: 1.12, duration: 22.15, ease: 'sine.inOut' }, 0)
+        .to('#glow-peach', { x: 0, y: 50, scale: 1.00, duration: 22.15, ease: 'sine.inOut' }, 22.15);
+      tl.to('#glow-sky', { x: 110, y: -110, duration: 22.15, ease: 'sine.inOut' }, 0)
+        .to('#glow-sky', { x: -50, y: 60, duration: 22.15, ease: 'sine.inOut' }, 22.15);
+      tl.to('#dot-grid', { x: -42, y: -84, duration: 44.30, ease: 'none' }, 0);
+
+      function whipIn(id, s, dur = 0.28, dx = 1080, dy = 0) {
+        tl.set(id, { opacity: 1, x: dx, y: dy, scale: 0.96 }, s);
+        tl.to(id, { x: 0, y: 0, scale: 1, duration: dur, ease: 'power4.out' }, s);
+      }
+
+      function whipOut(id, e, dur = 0.24, dx = -1080, dy = 0) {
+        tl.to(id, { x: dx, y: dy, opacity: 0, duration: dur, ease: 'power3.in' }, Math.max(0, e - dur));
+      }
+
+      // S1: 0.000 -> 5.340 (Spring pop-in + kinetic 0->5WEEKS land pop + whip-out)
+      tl.set('#s1', { opacity: 1, x: 0, y: 0 }, 0);
+      tl.fromTo('#doc-s1', { scale: 0.86, y: 34, opacity: 0 }, { scale: 1.00, y: 0, opacity: 1, duration: 0.36, ease: 'back.out(1.6)' }, 0);
+      tl.to('#doc-s1', { scale: 1.05, y: -8, duration: 4.95, ease: 'none' }, 0.36);
+      tl.fromTo('#s1 .stat-row', { scale: 0.82, y: 40, opacity: 0 }, { scale: 1.00, y: 0, opacity: 1, duration: 0.35, ease: 'back.out(1.7)' }, 0.08);
+      tl.to('#hl-helium', { scaleX: 1, duration: 0.44, ease: 'power2.out' }, 0.90);
+      tl.fromTo('#weeks-val', { scale: 1.0 }, { scale: 1.12, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out' }, 3.24);
+      whipOut('#s1', 5.340, 0.24, -1080, 0);
+
+      // S2: 5.340 -> 13.112 (Whip-slide in + highlighter draws + spring rollout card + whip-out)
+      whipIn('#s2', 5.260, 0.30, 1080, 0);
+      tl.fromTo('#doc-s2', { scale: 0.98, y: 16 }, { scale: 1.06, y: -10, duration: 7.50, ease: 'none' }, 5.56);
+      tl.to('#hl-price', { scaleX: 1, duration: 0.46, ease: 'power2.out' }, 7.05);
+      tl.fromTo('#tn-rollout', { opacity: 0, y: 44, scale: 0.90 }, { opacity: 1, y: 0, scale: 1.00, duration: 0.36, ease: 'back.out(1.6)' }, 8.37);
+      tl.to('#hl-ctx', { scaleX: 1, duration: 0.42, ease: 'power2.out' }, 11.15);
+      whipOut('#s2', 13.112, 0.24, -1080, 0);
+
+      // S3a: 13.112 -> 17.500 (Swipe-up slide in + marker sweeps + -40%+ land pop)
+      whipIn('#s3a', 13.060, 0.28, 0, 900);
+      tl.fromTo('#doc-s3a', { scale: 1.00, y: 20 }, { scale: 1.07, y: -10, duration: 4.10, ease: 'none' }, 13.34);
+      tl.to('#hl-tok', { scaleX: 1, duration: 0.44, ease: 'power2.out' }, 15.05);
+      tl.to('#hl-cost', { scaleX: 1, duration: 0.38, ease: 'power2.out' }, 16.05);
+      tl.fromTo('#tok-val', { scale: 1.0 }, { scale: 1.10, duration: 0.12, yoyo: true, repeat: 1, ease: 'power2.out' }, 16.29);
+      tl.to('#s3a', { scale: 0.92, opacity: 0, duration: 0.20, ease: 'power2.in' }, 17.30);
+
+      // S3b: 17.500 -> 21.278 (Zoom-in chart reveal + spring note)
+      tl.set('#s3b', { opacity: 1, scale: 0.84 }, 17.38);
+      tl.to('#s3b', { opacity: 1, scale: 1.00, duration: 0.42, ease: 'power3.out' }, 17.38);
+      tl.fromTo('#doc-s3b', { scale: 0.97, x: 14 }, { scale: 1.07, x: -12, duration: 3.60, ease: 'none' }, 17.65);
+      whipOut('#s3b', 21.278, 0.24, -1080, 0);
+
+      // S4: 21.278 -> 27.034 (Whip-in 60fps Parking Bench Race + stat slam + pre-twist tension zoom)
+      whipIn('#s4', 21.200, 0.30, 1080, 0);
+      tl.fromTo('#s4 .stat-row', { scale: 0.76, y: 42, opacity: 0 }, { scale: 1.00, y: 0, opacity: 1, duration: 0.34, ease: 'back.out(1.8)' }, 21.95);
+      tl.to('#s4', { scale: 1.08, duration: 0.50, ease: 'power2.in' }, 26.52);
+      tl.to('#s4', { opacity: 0, duration: 0.08, ease: 'none' }, 26.96);
+
+      // S5: 27.034 -> 35.192 (0.30s breath hold -> 808 Bass Zoom-Punch onto GraphWalks +28.3 pts!)
+      tl.set('#s5', { opacity: 1, scale: 1.16, x: 0, y: 0 }, 27.034);
+      tl.to('#s5', { scale: 1.00, duration: 0.30, ease: 'power4.out' }, 27.334);
+      tl.fromTo('#doc-s5', { scale: 0.96, y: 18 }, { scale: 1.04, y: -14, duration: 7.60, ease: 'power1.out' }, 27.45);
+      tl.fromTo('.gw-delta', { scale: 0.85 }, { scale: 1.14, duration: 0.14, yoyo: true, repeat: 1, ease: 'back.out(1.8)' }, 29.14);
+      tl.to('#hl-gw', { scaleX: 1, duration: 0.48, ease: 'power2.out' }, 31.80);
+      whipOut('#s5', 35.192, 0.24, -1080, 0);
+
+      // S6a: 35.192 -> 40.372 (Whip-slide in + Agent Arena sweeps + $1.25 slam)
+      whipIn('#s6a', 35.110, 0.30, 1080, 0);
+      tl.fromTo('#doc-s6a', { scale: 0.98, y: 14 }, { scale: 1.05, y: -8, duration: 4.90, ease: 'none' }, 35.40);
+      tl.to('#hl-arena-t', { scaleX: 1, duration: 0.44, ease: 'power2.out' }, 36.80);
+      tl.to('#hl-arena-c', { scaleX: 1, duration: 0.44, ease: 'power2.out' }, 39.85);
+      tl.fromTo('#arena-stat', { scale: 0.82 }, { scale: 1.10, duration: 0.14, yoyo: true, repeat: 1, ease: 'back.out(1.8)' }, 39.84);
+      tl.to('#s6a', { scale: 0.92, opacity: 0, duration: 0.18, ease: 'power2.in' }, 40.19);
+
+      // S6b: 40.372 -> 44.300 (Sub-Drop Payoff Scale-Up Reveal)
+      tl.set('#s6b', { opacity: 1, scale: 0.82 }, 40.36);
+      tl.to('#s6b', { scale: 1.00, duration: 0.38, ease: 'back.out(1.6)' }, 40.36);
+      tl.fromTo('#s6b .end-title', { y: 24 }, { y: 0, duration: 0.45, ease: 'power3.out' }, 40.36);
+
+      return tl;
+    }
+
+    function updateDynamic(t) {
+      let idx = 0;
+      for (let i = 0; i < CHUNKS.length; i++) {
+        if (t >= CHUNKS[i].s && t < CHUNKS[i].e) { idx = i; break; }
+        if (t >= CHUNKS[i].s) idx = i;
+      }
+      const c = CHUNKS[idx];
+      const el = document.getElementById('pro-cap');
+      if (el.dataset.idx !== String(idx)) {
+        el.dataset.idx = String(idx);
+        el.innerHTML = c.html;
+      }
+      const age = Math.max(0, t - c.s);
+      const popScale = age < 0.12 ? 0.93 + 0.07 * Math.sin((age / 0.12) * Math.PI * 0.5) : 1.0;
+      el.style.transform = `scale(${popScale.toFixed(4)})`;
+
+      // S1: 0 -> 5 WEEKS
+      const wv = document.getElementById('weeks-val');
+      if (wv) {
+        const p = Math.min(1, Math.max(0, (t - 2.15) / 1.10));
+        wv.textContent = Math.round((1 - Math.pow(1 - p, 2.2)) * 5) + ' WEEKS';
+      }
+
+      // S3a: -0% -> -40%+ TOKENS
+      const tv = document.getElementById('tok-val');
+      if (tv) {
+        const p2 = Math.min(1, Math.max(0, (t - 15.05) / 1.25));
+        const val = Math.round((1 - Math.pow(1 - p2, 2.2)) * 40);
+        tv.textContent = '-' + val + (val >= 40 ? '%+ TOKENS' : '% TOKENS');
+      }
+
+      // S4: Parking Bench 60fps sequence playback (21.278 -> 27.034)
+      const clip = document.getElementById('clip-pb');
+      if (clip && t >= 21.20 && t <= 27.15) {
+        const f = Math.min(TOTAL_CLIP_FRAMES, Math.max(1, Math.floor((t - 21.278) * 38) + 1));
+        const padded = String(f).padStart(4, '0');
+        const target = `assets/clips/seq/frame_${padded}.jpg`;
+        if (!clip.getAttribute('src').endsWith(target)) {
+          clip.setAttribute('src', target);
+        }
+      }
+
+      // S5: GraphWalks 58.5% -> 86.8%
+      const gw = document.getElementById('gw-val');
+      if (gw) {
+        const p3 = Math.min(1, Math.max(0, (t - 27.35) / 1.80));
+        const val = 58.5 + (86.8 - 58.5) * (1 - Math.pow(1 - p3, 2.4));
+        gw.textContent = val.toFixed(1) + '%';
+      }
+    }
+
+    window.renderAt = function(t) {
+      if (masterTL) masterTL.seek(t, false);
+      updateDynamic(t);
+      return true;
+    };
+
+    async function init() {
+      const resp = await fetch('TIMINGS.json');
+      const data = await resp.json();
+      CHUNKS = data.chunks;
+      masterTL = buildTimeline();
+      window.renderAt(0);
+      window.__sceneReady = true;
+    }
+
+    init();
+  </script>
+</body>
+</html>

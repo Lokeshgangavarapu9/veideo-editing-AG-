@@ -1,0 +1,32 @@
+{
+  "duration": 51.150,
+  "voiceover": "assets/audio/vo_full.wav",
+  "bgm": {
+    "file": "../../02_references/audio_library/bgm/duru-reacts.mp3",
+    "start": 4.700,
+    "base_db": -22.5,
+    "duck_ratio": 5.0,
+    "duck_threshold": 0.018,
+    "fade_in": 0.45,
+    "fade_out": 0.90
+  },
+  "silence_dip": {
+    "start": 36.3571,
+    "end": 36.6371
+  },
+  "sfx": [
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/pops/pop-small-in.wav", "time": 0.030, "gain_db": -22.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/interface/click-hover-soft.wav", "time": 1.950, "gain_db": -26.0 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/interface/click-hover-soft.wav", "time": 2.130, "gain_db": -26.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/interface/click-hover-soft.wav", "time": 2.310, "gain_db": -26.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/interface/click-hover-soft.wav", "time": 2.490, "gain_db": -25.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/writing-and-drawing/writing-highlighter.wav", "time": 5.950, "gain_db": -23.0 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/swishes-and-zips/swish-soft.wav", "time": 13.620, "gain_db": -23.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/interface/click-hover-soft.wav", "time": 18.860, "gain_db": -26.0 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/interface/click-hover-soft.wav", "time": 19.040, "gain_db": -26.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/interface/click-hover-soft.wav", "time": 19.220, "gain_db": -26.0 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/pops/pop-medium-in.wav", "time": 25.000, "gain_db": -23.0 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/pops/pop-medium-in.wav", "time": 31.800, "gain_db": -22.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/notifications/notification-alert-soft.wav", "time": 36.645, "gain_db": -21.0 }
+  ]
+}

@@ -1,0 +1,19 @@
+# Reference Video Links
+# Paste YouTube, Shorts, or Reel links below grouped by genre.
+# Antigravity will only sample a 60-second slice (720p) to extract the Style Bible fast.
+
+[educational-vox]
+# Example: https://www.youtube.com/watch?v=...
+
+[facts-3d]
+# Example: https://www.youtube.com/shorts/...
+
+[storytelling-zelva]
+# Example: https://www.youtube.com/shorts/...
+
+[creator-ai-hybrid]
+https://www.youtube.com/@VarunMayya/shorts
+https://www.youtube.com/@vaibhavsisinty/shorts
+
+[new-trend]
+# Paste any new trending style link here — Antigravity will auto-discover its rules!

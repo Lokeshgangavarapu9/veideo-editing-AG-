@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Uncensored Abliterated AI Explained — Reel #04</title>
+  <style>
+    :root {
+      --bg: #0B0F17;
+      --cyan: #38BDF8;
+      --amber: #F59E0B;
+      --emerald: #10B981;
+      --red: #EF4444;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #38BDF8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #stage-bg {
+      position: fixed;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      z-index: 1;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #131B2E 0%, #0B0F17 65%, #06090F 100%);
+    }
+
+    .bg-layer {
+      position: absolute;
+      inset: -40px;
+      width: 1160px;
+      height: 2000px;
+      opacity: 0;
+      will-change: transform, opacity;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bg-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #ambient-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.20;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(ellipse 80% 65% at 50% 45%, black 30%, transparent 90%);
+    }
+
+    #light-leak {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 26%, rgba(56, 189, 248, 0.14), transparent 45%),
+        radial-gradient(circle at 82% 68%, rgba(239, 68, 68, 0.11), transparent 48%);
+    }
+
+    #studio-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(6, 9, 15, 0.90) 0%, rgba(11, 15, 23, 0.22) 22%, rgba(11, 15, 23, 0.20) 62%, rgba(6, 9, 15, 0.93) 100%),
+        radial-gradient(ellipse 90% 72% at 50% 46%, rgba(11, 15, 23, 0) 44%, rgba(6, 9, 15, 0.74) 100%);
+    }
+
+    #film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 7;
+      pointer-events: none;
+      opacity: 0.24;
+      background-image: url("assets/img/grain.png");
+      background-repeat: repeat;
+    }
+
+    /* Strict Safe Zone: top 18.5% (355px), bottom 24.5% (470px), sides 9% (97px) */
+    #safe-zone {
+      position: fixed;
+      top: 355px;
+      bottom: 470px;
+      left: 97px;
+      right: 97px;
+      z-index: 20;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #hud-lane {
+      width: 100%;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    #hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      background: rgba(11, 15, 23, 0.92);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    #hud-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      flex-shrink: 0;
+    }
+
+    #hud-text {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* Visual Stage bounded cleanly inside safe zone */
+    #stage-lane {
+      position: relative;
+      width: 886px;
+      height: 730px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scene-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .glass-frame {
+      width: 860px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: rgba(12, 17, 29, 0.92);
+      border: 1.5px solid rgba(248, 250, 252, 0.18);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.74), 0 0 0 1px rgba(56, 189, 248, 0.14);
+      position: relative;
+    }
+
+    .glass-frame.video-16x9 {
+      height: 484px;
+    }
+
+    .glass-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .frame-chrome {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(11, 15, 23, 0.90);
+      border: 1px solid rgba(248, 250, 252, 0.18);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      z-index: 4;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+    }
+
+    .news-card {
+      width: 850px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1.5px solid rgba(248, 250, 252, 0.18);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.78);
+      padding: 16px;
+      position: relative;
+    }
+
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .shot-img-wrap {
+      width: 100%;
+      height: 490px;
+      overflow: hidden;
+      border-radius: 12px;
+      position: relative;
+      background: #0B0F17;
+    }
+
+    .shot-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .highlight-sweep {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      height: 58px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.34), rgba(56, 189, 248, 0.24));
+      border-left: 4px solid var(--amber);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    .duo-row {
+      display: flex;
+      gap: 20px;
+      width: 860px;
+    }
+
+    .stat-pill {
+      flex: 1;
+      padding: 20px 24px;
+      border-radius: 20px;
+      background: rgba(11, 15, 23, 0.92);
+      border: 1.5px solid rgba(56, 189, 248, 0.38);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .stat-pill.amber { border-color: rgba(245, 158, 11, 0.50); }
+    .stat-pill.emerald { border-color: rgba(16, 185, 129, 0.50); }
+    .stat-pill.red { border-color: rgba(239, 68, 68, 0.55); }
+
+    .stat-kicker {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .big-trigger {
+      width: 840px;
+      padding: 36px 46px;
+      border-radius: 28px;
+      background: rgba(11, 15, 23, 0.94);
+      border: 2px solid rgba(245, 158, 11, 0.65);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.80), 0 0 42px rgba(245, 158, 11, 0.20);
+      text-align: center;
+    }
+
+    .big-trigger .kicker {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .big-trigger .word {
+      font-size: 74px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.04;
+    }
+
+    .big-trigger .sub {
+      margin-top: 14px;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Vector subtraction math card */
+    .math-card {
+      width: 840px;
+      padding: 34px 36px;
+      border-radius: 26px;
+      background: rgba(11, 15, 23, 0.92);
+      border: 1.5px solid rgba(56, 189, 248, 0.48);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.78);
+      text-align: center;
+    }
+
+    .math-eq {
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--cyan);
+      margin: 14px 0;
+      letter-spacing: 0.02em;
+    }
+
+    .math-eq span.red { color: var(--red); }
+
+    /* Trap warning card */
+    .warn-card {
+      width: 840px;
+      padding: 32px 36px;
+      border-radius: 26px;
+      background: rgba(15, 10, 14, 0.93);
+      border: 2px solid rgba(239, 68, 68, 0.60);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.80), 0 0 36px rgba(239, 68, 68, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .warn-num {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.65);
+      color: var(--red);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .warn-title {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--text);
+    }
+
+    .warn-desc {
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: #CBD5E1;
+    }
+
+    #dip-cursor {
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 72px;
+      font-weight: 800;
+      color: var(--red);
+      text-shadow: 0 0 28px rgba(239, 68, 68, 0.85);
+    }
+
+    #caption-lane {
+      width: 100%;
+      height: 195px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    #caption-box {
+      max-width: 870px;
+      padding: 18px 30px;
+      border-radius: 20px;
+      background: rgba(8, 11, 18, 0.92);
+      border: 1px solid rgba(248, 250, 252, 0.16);
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .cap-line {
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .cap-line span.hl { color: var(--amber); }
+    .cap-line span.cyan { color: var(--cyan); }
+    .cap-line span.red { color: var(--red); }
+  </style>
+</head>
+<body>
+
+  <!-- FULL-BLEED AI BACKDROP PLATES -->
+  <div id="stage-bg">
+    <div id="bg-ai-hook" class="bg-layer">
+      <img src="assets/img/ai/ai_hook_censored.png" alt="" />
+    </div>
+    <div id="bg-ai-cut" class="bg-layer">
+      <img src="assets/img/ai/ai_abliteration_cut.png" alt="" />
+    </div>
+    <div id="bg-ai-offline" class="bg-layer">
+      <img src="assets/img/ai/ai_offline_brake.png" alt="" />
+    </div>
+  </div>
+
+  <div id="ambient-grid"></div>
+  <div id="light-leak"></div>
+  <div id="studio-vignette"></div>
+  <div id="film-grain"></div>
+
+  <div id="safe-zone">
+    <!-- LANE 1: HUD PILL -->
+    <div id="hud-lane">
+      <div id="hud-badge">
+        <span id="hud-dot"></span>
+        <span id="hud-text">GUARDRAILS VS OPEN WEIGHTS</span>
+      </div>
+    </div>
+
+    <!-- LANE 2: VISUAL STAGE -->
+    <div id="stage-lane">
+
+      <!-- Shot 1: Split Guardrail Hook -->
+      <div id="card-s01" class="scene-card">
+        <div class="duo-row">
+          <div class="stat-pill red" style="text-align:center;">
+            <span class="stat-kicker">CLOUD MODELS</span>
+            <span class="stat-val" style="color:var(--red);">CAN BAN YOU</span>
+          </div>
+          <div class="stat-pill" style="text-align:center;">
+            <span class="stat-kicker">LOCAL WEIGHTS</span>
+            <span class="stat-val" style="color:var(--cyan);">ZERO REFUSALS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shot 2: Hugging Face 10,579 Abliterated Models -->
+      <div id="card-s02" class="scene-card">
+        <div class="news-card">
+          <div class="news-meta" style="color: var(--cyan);">
+            <span>HUGGINGFACE.CO</span>
+            <span>QUERY: ABLITERATED · 10,579 MODELS</span>
+          </div>
+          <div class="shot-img-wrap" style="height: 440px;">
+            <img src="assets/img/real/hf-abliterated.png" alt="Hugging Face abliterated models" />
+            <div id="hl-hf" class="highlight-sweep" style="top: 86px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shot 3: Moving Clip - Vaibhav Hook -->
+      <div id="card-s03" class="scene-card">
+        <div class="glass-frame video-16x9">
+          <div class="frame-chrome"><span class="live-dot"></span> REAL TEST · VAIBHAV SISINTY</div>
+          <img id="v-s03" src="assets/clips/seq/clip_hook/0001.jpg" alt="" />
+        </div>
+      </div>
+
+      <!-- Shot 4: Moving Clip - Anthropic Ban Policy -->
+      <div id="card-s04" class="scene-card">
+        <div class="glass-frame video-16x9" style="border-color: rgba(239,68,68,0.55);">
+          <div class="frame-chrome" style="border-color: rgba(239,68,68,0.55);"><span class="live-dot"></span> ANTHROPIC SAFEGUARDS POLICY</div>
+          <img id="v-s04" src="assets/clips/seq/clip_policy/0001.jpg" alt="" />
+        </div>
+      </div>
+
+      <!-- Shot 5: Moving Clip - Smart TV ADB Demo -->
+      <div id="card-s05" class="scene-card">
+        <div class="glass-frame video-16x9" style="border-color: rgba(56,189,248,0.55);">
+          <div class="frame-chrome"><span class="live-dot" style="background:var(--cyan);box-shadow:0 0 10px var(--cyan);"></span> ADB DEBLOAT · SMART TV ADS</div>
+          <img id="v-s05" src="assets/clips/seq/clip_adb/0001.jpg" alt="" />
+        </div>
+      </div>
+
+      <!-- Shot 6: StayingAhead Hermes Agent Playbook -->
+      <div id="card-s06" class="scene-card">
+        <div class="news-card">
+          <div class="news-meta">
+            <span>STAYINGAHEAD.COM PLAYBOOK</span>
+            <span>HERMES AGENT · TELEGRAM</span>
+          </div>
+          <div class="shot-img-wrap" style="height: 360px;">
+            <img src="assets/img/real/stayingahead-playbook.png" style="object-position: center 42%;" alt="" />
+          </div>
+        </div>
+        <div class="duo-row">
+          <div class="stat-pill amber"><span class="stat-kicker">TELEGRAM REQUESTS</span><span class="stat-val" style="color:var(--amber);">1,209</span></div>
+          <div class="stat-pill"><span class="stat-kicker">WEEKLY API COST</span><span class="stat-val" style="color:var(--cyan);">$31 / WK</span></div>
+        </div>
+      </div>
+
+      <!-- Shot 7: ArXiv 2406.11717 Paper -->
+      <div id="card-s07" class="scene-card">
+        <div class="news-card" style="background: rgba(248, 250, 252, 0.96); color: #0B0F17;">
+          <div class="news-meta" style="color: #B91C1C;">
+            <span>ARXIV:2406.11717</span>
+            <span>ARDITI ET AL. · NEEL NANDA</span>
+          </div>
+          <div class="shot-img-wrap" style="height: 440px; background: #fff;">
+            <img src="assets/img/real/arxiv-refusal-direction.png" style="object-position: center 20%;" alt="ArXiv paper" />
+            <div id="hl-arxiv" class="highlight-sweep" style="top: 155px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shot 8: Refusal Vector Detected (over full-bleed AI cut plate) -->
+      <div id="card-s08" class="scene-card">
+        <div class="stat-pill red" style="width: 820px; flex: 0 0 auto; text-align:center;">
+          <span class="stat-kicker">RESIDUAL STREAM DISCOVERY</span>
+          <span class="stat-val" style="font-size:40px; color:var(--red);">1 SINGLE REFUSAL DIRECTION</span>
+        </div>
+      </div>
+
+      <!-- Shot 9: Vector Ablation Math Diagram -->
+      <div id="card-s09" class="scene-card">
+        <div class="math-card">
+          <div class="stat-kicker" style="color:var(--amber);">ORTHOGONAL PROJECTION · ZERO RETRAINING</div>
+          <div class="math-eq">W' = W &minus; <span class="red">r &middot; r&#x1D40;</span>W</div>
+          <p style="font-size:22px; color:#CBD5E1; font-weight:600;">Delete only the <span style="color:var(--red); font-weight:800;">refusal vector r</span> &rarr; all knowledge stays intact</p>
+        </div>
+      </div>
+
+      <!-- Shot 10: Hugging Face Weights Zoom -->
+      <div id="card-s10" class="scene-card">
+        <div class="news-card">
+          <div class="news-meta" style="color: var(--cyan);">
+            <span>OPEN-WEIGHT GGUF CHECKPOINTS</span>
+            <span>NO GPU CLUSTER NEEDED</span>
+          </div>
+          <div class="shot-img-wrap" style="height: 430px;">
+            <img src="assets/img/real/hf-abliterated.png" style="object-position: center 64%;" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Shot 11: Moving Clip - Legal to Download -->
+      <div id="card-s11" class="scene-card">
+        <div class="glass-frame video-16x9" style="border-color: rgba(16,185,129,0.55);">
+          <div class="frame-chrome"><span class="live-dot" style="background:var(--emerald);box-shadow:0 0 10px var(--emerald);"></span> OPEN-WEIGHT DOWNLOADS</div>
+          <img id="v-s11" src="assets/clips/seq/clip_legal/0001.jpg" alt="" />
+        </div>
+      </div>
+
+      <!-- Shot 12: LM Studio App -->
+      <div id="card-s12" class="scene-card">
+        <div class="news-card">
+          <div class="news-meta" style="color: var(--cyan);">
+            <span>LMSTUDIO.AI</span>
+            <span>LOCAL GGUF DESKTOP RUNNER</span>
+          </div>
+          <div class="shot-img-wrap" style="height: 440px;">
+            <img src="assets/img/real/lmstudio-app.png" style="object-position: center 12%;" alt="LM Studio" />
+            <div id="hl-lm" class="highlight-sweep" style="top: 130px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shot 13: Air-gapped Offline Badges -->
+      <div id="card-s13" class="scene-card">
+        <div class="duo-row">
+          <div class="stat-pill" style="text-align:center;"><span class="stat-kicker">INTERNET</span><span class="stat-val" style="color:var(--cyan);">ZERO · OFFLINE</span></div>
+          <div class="stat-pill emerald" style="text-align:center;"><span class="stat-kicker">CLOUD API COST</span><span class="stat-val" style="color:var(--emerald);">$0 FOREVER</span></div>
+        </div>
+      </div>
+
+      <!-- Shot 14: Silence Dip -> THE CATCH -->
+      <div id="card-s14" class="scene-card">
+        <div id="dip-cursor">&gt;_</div>
+        <div id="catch-card" class="big-trigger" style="opacity:0; border-color: rgba(239,68,68,0.72); box-shadow: 0 24px 64px rgba(0,0,0,0.85), 0 0 50px rgba(239,68,68,0.28);">
+          <div class="kicker" style="color:var(--red);">DON'T IGNORE THE RISKS</div>
+          <div class="word" style="color:var(--text);">3 REAL TRAPS</div>
+        </div>
+      </div>
+
+      <!-- Shot 15: Trap 1 Lower Accuracy -->
+      <div id="card-s15" class="scene-card">
+        <div class="warn-card">
+          <span class="warn-num">TRAP 01 · BENCHMARK LOSS</span>
+          <div class="warn-title">Accuracy Slightly Drops</div>
+          <div class="warn-desc">Removing refusal directions nudges neighboring weights, trading a tiny bit of reasoning quality.</div>
+        </div>
+      </div>
+
+      <!-- Shot 16: Trap 2 Stops Pushing Back -->
+      <div id="card-s16" class="scene-card">
+        <div class="warn-card">
+          <span class="warn-num">TRAP 02 · NO GUARDRAILS</span>
+          <div class="warn-title">Stops Pushing Back</div>
+          <div class="warn-desc">Without safety friction, it happily validates terrible logic, insecure code, and bad business calls.</div>
+        </div>
+      </div>
+
+      <!-- Shot 17: Trap 3 Poisoned Weights / Malware -->
+      <div id="card-s17" class="scene-card">
+        <div class="warn-card">
+          <span class="warn-num">TRAP 03 · SUPPLY CHAIN</span>
+          <div class="warn-title">Unverified Files Hide Risk</div>
+          <div class="warn-desc">Random fine-tunes aren't audited — always stick to verified GGUF repos, hashes, and isolated runners.</div>
+        </div>
+      </div>
+
+      <!-- Shot 18: CTA -->
+      <div id="card-s18" class="scene-card">
+        <div class="big-trigger" style="border-color: rgba(56,189,248,0.65); box-shadow: 0 24px 64px rgba(0,0,0,0.80), 0 0 42px rgba(56,189,248,0.24);">
+          <div class="kicker" style="color:var(--cyan);">CLOUD GUARDRAILS VS LOCAL POWER</div>
+          <div class="word" style="font-size:64px;">WOULD YOU RUN ONE?</div>
+          <div class="sub">Follow for daily AI breakdowns &rarr;</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LANE 3: CAPTIONS -->
+    <div id="caption-lane">
+      <div id="caption-box">
+        <div id="cap1" class="cap-line">Standard AIs can</div>
+        <div id="cap2" class="cap-line"><span class="red">ban your account.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="node_modules/gsap/dist/gsap.min.js"></script>
+  <script>
+    let SHOTS = [];
+
+    const SEQ_MAP = [
+      { id: 'v-s03', dir: 'clip_hook', maxF: 252, start: 5.0425, end: 8.832, rate: 1.0 },
+      { id: 'v-s04', dir: 'clip_policy', maxF: 271, start: 8.832, end: 11.682, rate: 1.0 },
+      { id: 'v-s05', dir: 'clip_adb', maxF: 288, start: 11.682, end: 14.912, rate: 1.0 },
+      { id: 'v-s11', dir: 'clip_legal', maxF: 271, start: 29.1656, end: 32.326, rate: 1.0 }
+    ];
+
+    function setSeqFrame(el, dir, frameNum) {
+      const padded = String(frameNum).padStart(4, '0');
+      const nextSrc = `assets/clips/seq/${dir}/${padded}.jpg`;
+      if (el.dataset.curSrc === nextSrc) return Promise.resolve();
+      el.dataset.curSrc = nextSrc;
+      el.src = nextSrc;
+      return el.decode ? el.decode().catch(() => {}) : Promise.resolve();
+    }
+
+    let masterTL = null;
+
+    function buildTimeline() {
+      const tl = gsap.timeline({ paused: true });
+
+      function showCard(sel, s, e, enterY = 24) {
+        const dur = Math.max(0.2, e - s);
+        tl.set(sel, { opacity: 0, y: enterY, scale: 0.96 }, s);
+        tl.to(sel, { opacity: 1, y: 0, scale: 1, duration: Math.min(0.18, dur * 0.25), ease: 'power3.out' }, s);
+        tl.to(sel, { opacity: 0, y: -12, scale: 0.985, duration: Math.min(0.14, dur * 0.2), ease: 'power2.in' }, Math.max(s, e - 0.14));
+      }
+
+      function showBg(sel, s, e, scaleFrom = 1.0, scaleTo = 1.07) {
+        tl.set(sel, { opacity: 0, scale: scaleFrom }, s);
+        tl.to(sel, { opacity: 1, duration: 0.18, ease: 'power2.out' }, s);
+        tl.to(sel, { scale: scaleTo, duration: Math.max(0.2, e - s), ease: 'none' }, s);
+        tl.to(sel, { opacity: 0, duration: 0.18, ease: 'power2.in' }, Math.max(s, e - 0.18));
+      }
+
+      // Background AI plates
+      showBg('#bg-ai-hook', 0.000, 17.0792, 1.02, 1.08);
+      showBg('#bg-ai-cut', 17.0792, 29.1656, 1.00, 1.08);
+      showBg('#bg-ai-offline', 29.1656, 38.0958, 1.01, 1.07);
+      // 38.0958 -> 38.3957: hard silence dip obsidian dark
+      showBg('#bg-ai-offline', 38.3957, 48.4714, 1.04, 1.09);
+      showBg('#bg-ai-cut', 48.4714, 53.950, 1.05, 1.00);
+
+      // Foreground shots
+      showCard('#card-s01', 0.000, 2.460, 20);
+      showCard('#card-s02', 2.460, 5.0425, 22);
+      tl.to('#hl-hf', { scaleX: 1, duration: 0.55, ease: 'power2.out' }, 2.75);
+
+      showCard('#card-s03', 5.0425, 8.832, 22);
+      showCard('#card-s04', 8.832, 11.682, 22);
+      showCard('#card-s05', 11.682, 14.912, 22);
+      showCard('#card-s06', 14.912, 17.0792, 22);
+
+      showCard('#card-s07', 17.0792, 20.600, 22);
+      tl.to('#hl-arxiv', { scaleX: 1, duration: 0.65, ease: 'power2.out' }, 17.45);
+
+      showCard('#card-s08', 20.600, 24.109, 24);
+      showCard('#card-s09', 24.109, 26.800, 24);
+      showCard('#card-s10', 26.800, 29.1656, 22);
+      showCard('#card-s11', 29.1656, 32.326, 22);
+
+      showCard('#card-s12', 32.326, 35.100, 22);
+      tl.to('#hl-lm', { scaleX: 1, duration: 0.55, ease: 'power2.out' }, 32.65);
+
+      showCard('#card-s13', 35.100, 38.0958, 22);
+
+      // Shot 14: 0.30s silence dip cursor -> slam reveal at 38.3957s
+      tl.set('#card-s14', { opacity: 1, y: 0, scale: 1 }, 38.0958);
+      tl.set('#dip-cursor', { opacity: 1, display: 'block' }, 38.0958);
+      tl.set('#catch-card', { opacity: 0, scale: 0.90, display: 'none' }, 38.0958);
+      tl.set('#dip-cursor', { opacity: 0, display: 'none' }, 38.3957);
+      tl.set('#catch-card', { display: 'block' }, 38.3957);
+      tl.to('#catch-card', { opacity: 1, scale: 1, duration: 0.16, ease: 'back.out(1.6)' }, 38.3957);
+      tl.to('#card-s14', { opacity: 0, duration: 0.12 }, 39.486);
+
+      showCard('#card-s15', 39.606, 42.716, 24);
+      showCard('#card-s16', 42.716, 45.516, 24);
+      showCard('#card-s17', 45.516, 48.4714, 24);
+      showCard('#card-s18', 48.4714, 53.950, 22);
+
+      window.__timelines = { main: tl };
+      return tl;
+    }
+
+    function updateHudAndCaptions(t) {
+      let cur = SHOTS[0];
+      for (let i = 0; i < SHOTS.length; i++) {
+        if (t >= SHOTS[i].start && t < SHOTS[i].end) {
+          cur = SHOTS[i];
+          break;
+        }
+      }
+      if (t >= SHOTS[SHOTS.length - 1].start) cur = SHOTS[SHOTS.length - 1];
+
+      const hudBadge = document.getElementById('hud-badge');
+      const hudDot = document.getElementById('hud-dot');
+      const hudText = document.getElementById('hud-text');
+      const capBox = document.getElementById('caption-box');
+      const cap1 = document.getElementById('cap1');
+      const cap2 = document.getElementById('cap2');
+
+      let accent = '#38BDF8';
+      if (cur.id >= 14 && cur.id <= 17) accent = '#EF4444';
+      else if (cur.id === 1 || cur.id === 4) accent = '#EF4444';
+      else if (cur.id === 2 || cur.id === 6 || cur.id === 7 || cur.id === 18) accent = '#F59E0B';
+      else if (cur.id === 11) accent = '#10B981';
+
+      hudBadge.style.borderColor = accent + '77';
+      hudDot.style.background = accent;
+      hudDot.style.boxShadow = `0 0 12px ${accent}`;
+      hudText.textContent = cur.hud;
+
+      // Hide captions briefly during the 0.30s silence dip (38.096 -> 38.396) for maximum impact
+      if (t >= 38.0958 && t < 38.3957) {
+        capBox.style.opacity = '0';
+      } else {
+        capBox.style.opacity = '1';
+        cap1.innerHTML = cur.cap1;
+        cap2.innerHTML = cur.cap2;
+      }
+    }
+
+    window.renderAt = async function(t) {
+      if (masterTL) masterTL.seek(t, false);
+      updateHudAndCaptions(t);
+
+      const decodes = [];
+      for (const m of SEQ_MAP) {
+        if (t >= m.start - 0.05 && t <= m.end + 0.05) {
+          const el = document.getElementById(m.id);
+          if (el) {
+            const localT = Math.max(0, t - m.start) * m.rate;
+            const fIdx = Math.min(m.maxF, Math.max(1, Math.floor(localT * 60) + 1));
+            decodes.push(setSeqFrame(el, m.dir, fIdx));
+          }
+        }
+      }
+      if (decodes.length) await Promise.all(decodes);
+      return true;
+    };
+
+    async function init() {
+      const resp = await fetch('TIMINGS.json');
+      const data = await resp.json();
+      SHOTS = data.shots;
+
+      masterTL = buildTimeline();
+      await window.renderAt(0);
+      window.__sceneReady = true;
+    }
+
+    init();
+  </script>
+</body>
+</html>

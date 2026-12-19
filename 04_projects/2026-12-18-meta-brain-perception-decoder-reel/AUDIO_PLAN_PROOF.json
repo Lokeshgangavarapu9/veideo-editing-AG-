@@ -1,0 +1,17 @@
+{
+  "duration": 12.000,
+  "voiceover": "assets/audio/vo_proof_12s.wav",
+  "bgm": {
+    "file": "../../02_references/audio_library/bgm/duru-roomscene-lofi.mp3",
+    "start": 4.65,
+    "base_db": -24.5,
+    "duck_ratio": 5.5,
+    "duck_threshold": 0.018,
+    "fade_in": 0.80,
+    "fade_out": 0.50
+  },
+  "sfx": [
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/appear-and-vanish/appear-materialise.wav", "time": 0.030, "gain_db": -21.0 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/swishes-and-zips/swish-soft.wav", "time": 4.680, "gain_db": -20.5 }
+  ]
+}

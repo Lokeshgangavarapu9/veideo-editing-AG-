@@ -1,0 +1,45 @@
+{
+  "total_dur": 51.150,
+  "fps": 60,
+  "dip": { "start": 36.3571, "end": 36.6371 },
+  "chunks": [
+    { "s": 0.000, "e": 1.050, "html": "<span class='active coral'>Four</span> cross-cut" },
+    { "s": 1.050, "e": 1.910, "html": "<span class='active coral'>shredded</span> documents—" },
+    { "s": 1.910, "e": 3.150, "html": "pieced <span class='active amber'>back together</span>" },
+    { "s": 3.150, "e": 3.880, "html": "by AI in" },
+    { "s": 3.880, "e": 4.780, "html": "just <span class='active sky'>20 minutes.</span>" },
+
+    { "s": 4.780, "e": 5.870, "html": "That <span class='active amber'>viral</span> test" },
+    { "s": 5.870, "e": 7.450, "html": "is powered by" },
+    { "s": 7.450, "e": 9.350, "html": "OpenAI’s <span class='active mint'>GPT-6.3 Astra—</span>" },
+    { "s": 9.350, "e": 11.150, "html": "the <span class='active sky'>first model</span>" },
+    { "s": 11.150, "e": 13.607, "html": "perceiving <span class='active sky'>motion &amp; sound.</span>" },
+
+    { "s": 13.607, "e": 15.100, "html": "Researcher <span class='active amber'>Thijs</span>" },
+    { "s": 15.100, "e": 16.950, "html": "fed Astra <span class='active coral'>zero context</span>" },
+    { "s": 16.950, "e": 18.847, "html": "on four <span class='active coral'>P-4 files.</span>" },
+    { "s": 18.847, "e": 20.550, "html": "Just <span class='active sky'>one scan—</span>" },
+    { "s": 20.550, "e": 22.219, "html": "recovered in <span class='active mint'>20 minutes.</span>" },
+
+    { "s": 22.219, "e": 23.850, "html": "Next, creator <span class='active sky'>Timbi</span>" },
+    { "s": 23.850, "e": 25.300, "html": "hid <span class='active amber'>dice</span> under a cup—" },
+    { "s": 25.300, "e": 27.150, "html": "claiming Astra <span class='active sky'>simulated bounces</span>" },
+    { "s": 27.150, "e": 28.944, "html": "from <span class='active amber'>phone video</span> alone." },
+
+    { "s": 28.944, "e": 30.800, "html": "Then <span class='active sky'>ClosedMind</span> played" },
+    { "s": 30.800, "e": 33.284, "html": "just <span class='active amber'>11 seconds</span> of audio—" },
+    { "s": 33.284, "e": 34.900, "html": "and Astra <span class='active coral'>pinpointed</span>" },
+    { "s": 34.900, "e": 36.357, "html": "the <span class='active coral'>broken axle part.</span>" },
+
+    { "s": 36.357, "e": 36.637, "html": "<span class='active coral'>Wait—</span>" },
+
+    { "s": 36.637, "e": 38.050, "html": "Here is <span class='active coral'>the catch:</span>" },
+    { "s": 38.050, "e": 40.300, "html": "viewers noticed <span class='active coral'>cup geometry</span>" },
+    { "s": 40.300, "e": 42.387, "html": "didn’t even <span class='active coral'>match—</span>" },
+    { "s": 42.387, "e": 45.250, "html": "viral demos need <span class='active amber'>verification.</span>" },
+
+    { "s": 45.250, "e": 47.450, "html": "Still, AI <span class='active sky'>watching physics</span>" },
+    { "s": 47.450, "e": 49.130, "html": "and listening <span class='active mint'>changes everything.</span>" },
+    { "s": 49.130, "e": 51.150, "html": "Which test would <span class='active amber'>you verify?</span>" }
+  ]
+}

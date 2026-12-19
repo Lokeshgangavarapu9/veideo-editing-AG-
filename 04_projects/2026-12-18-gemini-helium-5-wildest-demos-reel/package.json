@@ -1,0 +1,9 @@
+{
+  "name": "2026-12-18-gemini-helium-5-wildest-demos-reel",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "commonjs",
+  "dependencies": {
+    "gsap": "^3.15.1"
+  }
+}

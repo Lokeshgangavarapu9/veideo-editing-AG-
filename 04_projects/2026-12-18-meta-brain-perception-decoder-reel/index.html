@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Meta Brain Perception Decoder — Video 05 (Elora)</title>
+  <style>
+    :root {
+      --cream: #F7EDE2;
+      --blush: #FCEEE8;
+      --peach: #FAF0E6;
+      --ink: #1F1B18;
+      --muted: #5C504A;
+      --amber-hl: rgba(251, 191, 36, 0.48);
+      --sky-hl: rgba(125, 211, 252, 0.50);
+      --coral-hl: rgba(251, 146, 160, 0.48);
+      --mint-hl: rgba(134, 239, 172, 0.50);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Warm, alive drifting editorial backdrop (root DOM order, zero stacking isolation!) */
+    #warm-canvas {
+      position: fixed;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: linear-gradient(155deg, #F7EDE2 0%, #FCEEE8 48%, #FAF0E6 100%);
+    }
+
+    .ambient-glow {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    #glow-blush {
+      width: 980px;
+      height: 980px;
+      top: -120px;
+      left: -180px;
+      background: radial-gradient(circle, rgba(253, 200, 185, 0.72) 0%, rgba(253, 200, 185, 0) 68%);
+    }
+
+    #glow-peach {
+      width: 1060px;
+      height: 1060px;
+      bottom: 140px;
+      right: -240px;
+      background: radial-gradient(circle, rgba(254, 215, 170, 0.65) 0%, rgba(254, 215, 170, 0) 68%);
+    }
+
+    #glow-sky {
+      width: 820px;
+      height: 820px;
+      top: 560px;
+      left: 160px;
+      background: radial-gradient(circle, rgba(186, 230, 253, 0.42) 0%, rgba(186, 230, 253, 0) 68%);
+    }
+
+    #dot-grid {
+      position: fixed;
+      inset: -120px;
+      pointer-events: none;
+      opacity: 0.40;
+      background-image: radial-gradient(rgba(140, 108, 92, 0.24) 1.6px, transparent 1.6px);
+      background-size: 38px 38px;
+    }
+
+    #paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image: url("assets/img/paper_grain.png");
+      background-repeat: repeat;
+    }
+
+    .full-scene {
+      position: fixed;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .multiply-scene {
+      mix-blend-mode: multiply;
+    }
+
+    /* S1: MRI lifted -150px */
+    #s1 img {
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      display: block;
+      margin-top: -150px;
+      transform-origin: center 42%;
+    }
+
+    /* S2: @JeanRemiKing light X post */
+    #s2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 220px;
+    }
+    .doc-wrap {
+      position: relative;
+      width: 960px;
+      transform-origin: center center;
+    }
+    .doc-wrap img { width: 100%; height: auto; display: block; }
+
+    /* S3: Paper Page 1 (Fig 1 cropped out) */
+    #s3 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 240px;
+    }
+    .paper-zoom-wrap {
+      position: relative;
+      width: 970px;
+      transform-origin: center center;
+    }
+    .paper-zoom-wrap img { width: 100%; height: auto; display: block; }
+
+    .marker-sweep {
+      position: absolute;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.56);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    /* Shared centered stage for hero stats / quotes */
+    .stage-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 220px;
+    }
+
+    .watermark-paper {
+      position: absolute;
+      top: 330px;
+      left: 55px;
+      width: 970px;
+      opacity: 0.08;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .stat-hero {
+      position: relative;
+      text-align: center;
+      padding: 0 96px;
+    }
+    .stat-eyebrow {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0369A1;
+      margin-bottom: 14px;
+    }
+    .stat-big {
+      font-size: 168px;
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .stat-unit {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 8px 24px;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--sky-hl);
+      border-radius: 8px;
+    }
+    .stat-sub {
+      margin-top: 22px;
+      font-size: 29px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* S6: Wide horizontal pan across Figure 1 pipeline */
+    #s6 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 230px;
+    }
+    #pipe-pan {
+      height: 440px;
+      width: auto;
+      display: block;
+    }
+
+    /* S7: Audio Spectrogram comparison */
+    #s7 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 210px;
+    }
+    #img-s7 {
+      width: 900px;
+      height: auto;
+      display: block;
+    }
+
+    /* S8: Friends bill dialogue left column */
+    #s8 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 210px;
+    }
+    #img-s8 {
+      height: 700px;
+      width: auto;
+      display: block;
+    }
+
+    /* S9: Benchmark radar ID */
+    #s9 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 210px;
+    }
+    #img-s9 {
+      width: 860px;
+      height: auto;
+      display: block;
+    }
+
+    /* S10: Cortical hemispheres RGB map */
+    #s10 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 220px;
+    }
+    #img-s10 {
+      width: 1020px;
+      height: auto;
+      display: block;
+    }
+
+    /* S12: Cross-participant bar chart */
+    #s12 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 210px;
+    }
+    #img-s12 {
+      width: 920px;
+      height: auto;
+      display: block;
+    }
+
+    /* S13: Verbatim Paper p.11 Ethical considerations editorial excerpt */
+    .quote-wrap {
+      padding: 0 110px;
+      text-align: left;
+    }
+    .quote-meta {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #B91C1C;
+      margin-bottom: 20px;
+    }
+    .quote-body {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 42px;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+    .quote-body span.hl-coral {
+      background: var(--coral-hl);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    /* Clean unboxed editorial captions inside Reels safe zone */
+    #editorial-cap-wrap {
+      position: fixed;
+      left: 97px;
+      right: 97px;
+      top: 1215px;
+      height: 215px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .cap-line {
+      font-size: 49px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    mark {
+      background: var(--amber-hl);
+      color: var(--ink);
+      padding: 2px 14px;
+      border-radius: 8px;
+    }
+    mark.sky { background: var(--sky-hl); }
+    mark.coral { background: var(--coral-hl); }
+    mark.mint { background: var(--mint-hl); }
+  </style>
+</head>
+<body>
+
+  <!-- Warm, alive floating backdrop -->
+  <div id="warm-canvas"></div>
+  <div id="glow-blush" class="ambient-glow"></div>
+  <div id="glow-peach" class="ambient-glow"></div>
+  <div id="glow-sky" class="ambient-glow"></div>
+  <div id="dot-grid"></div>
+  <div id="paper-grain"></div>
+
+  <!-- S1 (0.000 -> 4.683): Hook MRI Plate (-150px) -->
+  <div id="s1" class="full-scene multiply-scene">
+    <img id="img-s1" src="assets/img/ai/plate_01_mri_clean.png" alt="" />
+  </div>
+
+  <!-- S2 (4.683 -> 6.600): @JeanRemiKing Light Post -->
+  <div id="s2" class="full-scene multiply-scene">
+    <div id="doc-s2" class="doc-wrap">
+      <img src="assets/img/real/x_post_clean.png" alt="" />
+      <div id="hl-s2" class="marker-sweep" style="left: 13.5%; width: 53.5%; top: 27.6%; height: 8.2%;"></div>
+    </div>
+  </div>
+
+  <!-- S3 (6.600 -> 8.896): Paper Page 1 (Fig 1 removed) -->
+  <div id="s3" class="full-scene multiply-scene">
+    <div id="doc-s3" class="paper-zoom-wrap">
+      <img src="assets/img/real/paper_p1_top.png" alt="" />
+      <div id="hl-s3a" class="marker-sweep" style="left: 3.1%; width: 93.0%; top: 6.4%; height: 6.1%;"></div>
+      <div id="hl-s3b" class="marker-sweep" style="left: 3.1%; width: 71.8%; top: 12.6%; height: 6.1%;"></div>
+    </div>
+  </div>
+
+  <!-- S4 (8.896 -> 14.226): 63+ Hours Dataset -->
+  <div id="s4" class="full-scene stage-center">
+    <img class="watermark-paper" src="assets/img/real/paper_p1_top.png" alt="" />
+    <div class="stat-hero">
+      <div class="stat-eyebrow">COURTOIS NEUROMOD · fMRI DATASET</div>
+      <div id="count-hrs" class="stat-big">0+</div>
+      <div class="stat-unit">HOURS PER VOLUNTEER</div>
+      <div class="stat-sub">Tuning a neural decoder on whole-cortex activity</div>
+    </div>
+  </div>
+
+  <!-- S5 (14.226 -> 18.109): 113,000 Brain Hours (Universal Brain Model) -->
+  <div id="s5" class="full-scene stage-center">
+    <img class="watermark-paper" src="assets/img/real/paper_p1_top.png" alt="" />
+    <div class="stat-hero">
+      <div class="stat-eyebrow" style="color:#B45309;">UNIVERSAL BRAIN MODEL · FOUNDATION</div>
+      <div id="count-ubm" class="stat-big" style="font-size:144px;">0</div>
+      <div class="stat-unit" style="background:var(--amber-hl);">HOURS OF BRAIN ACTIVITY</div>
+      <div class="stat-sub">Pretrained before fine-tuning video, sound &amp; speech</div>
+    </div>
+  </div>
+
+  <!-- S6 (18.109 -> 21.129): Continuous 30s Pipeline Pan -->
+  <div id="s6" class="full-scene multiply-scene">
+    <img id="pipe-pan" src="assets/img/real/fig1_pipeline.png" alt="" />
+  </div>
+
+  <!-- S7 (21.129 -> 24.989): True vs Decoded Audio Spectrograms -->
+  <div id="s7" class="full-scene multiply-scene">
+    <img id="img-s7" src="assets/img/real/fig1_audio_panel.png" alt="" />
+  </div>
+
+  <!-- S8 (24.989 -> 31.591): Friends Bill Dialogue Left Column -->
+  <div id="s8" class="full-scene multiply-scene">
+    <img id="img-s8" src="assets/img/real/fig1_bill_left.png" alt="" />
+  </div>
+
+  <!-- S9 (31.591 -> 35.271): Benchmark Radar (16 of 17 metrics) -->
+  <div id="s9" class="full-scene multiply-scene">
+    <img id="img-s9" src="assets/img/real/fig3_radar_id.png" alt="" />
+  </div>
+
+  <!-- S10 (35.271 -> 39.341): Overlapping Cortex Hemispheres (Video / Audio / Language) -->
+  <div id="s10" class="full-scene multiply-scene">
+    <img id="img-s10" src="assets/img/real/fig2g_cortex_brains.png" alt="" />
+  </div>
+
+  <!-- S11 (39.3411 -> 39.6411): 0.30s Silence Beat (serene warm dot breath) -->
+  <div id="s11" class="full-scene stage-center">
+    <div style="width:22px;height:22px;border-radius:50%;background:#1F1B18;opacity:0.45;"></div>
+  </div>
+
+  <!-- S12 (39.6411 -> 42.141): Cross-participant drop chart -->
+  <div id="s12" class="full-scene multiply-scene">
+    <img id="img-s12" src="assets/img/real/fig5b_cross_person.png" alt="" />
+  </div>
+
+  <!-- S13 (42.141 -> 47.296): Ethical Considerations Quote (Careil et al., 2026, p. 11) -->
+  <div id="s13" class="full-scene stage-center">
+    <div class="quote-wrap">
+      <div class="quote-meta">CAREIL ET AL. · ETHICAL CONSIDERATIONS (P. 11)</div>
+      <div class="quote-body">
+        “Signals must be collected for <span class="hl-coral">hours in a multi-ton scanner</span> with the person’s consent and <span class="hl-coral">active cooperation</span>… conveying only the <span class="hl-coral">gist</span> of what they watch.”
+      </div>
+    </div>
+  </div>
+
+  <!-- S14 (47.296 -> 53.200): Medical Coma Payoff -->
+  <div id="s14" class="full-scene stage-center">
+    <img style="position:absolute;top:290px;width:960px;opacity:0.15;mix-blend-mode:multiply;" src="assets/img/real/fig2g_cortex_brains.png" alt="" />
+    <div class="stat-hero">
+      <div class="stat-eyebrow" style="color:#047857;">CLINICAL OUTLOOK · META FAIR</div>
+      <div style="font-size:74px;font-weight:900;line-height:1.08;letter-spacing:-0.025em;color:var(--ink);">
+        GIVING A VOICE TO<br/><span style="background:var(--mint-hl);padding:2px 16px;border-radius:10px;">COMA PATIENTS</span>
+      </div>
+      <div class="stat-sub">Measuring what non-communicating patients still perceive</div>
+    </div>
+  </div>
+
+  <!-- Unboxed safe-zone captions -->
+  <div id="editorial-cap-wrap">
+    <div id="cap1" class="cap-line">MOVIE SCENE</div>
+    <div id="cap2" class="cap-line"><mark class="sky">RECONSTRUCTED</mark></div>
+  </div>
+
+  <script src="node_modules/gsap/dist/gsap.min.js"></script>
+  <script>
+    let CAPS = [];
+    let masterTL = null;
+
+    function buildTimeline() {
+      const tl = gsap.timeline({ paused: true });
+
+      // Smooth warm ambient glow drift & dot-grid parallax across all 53.20s
+      tl.to('#glow-blush', { x: 220, y: 180, scale: 1.15, duration: 26.6, ease: 'sine.inOut' }, 0)
+        .to('#glow-blush', { x: 40, y: -40, scale: 1.02, duration: 26.6, ease: 'sine.inOut' }, 26.6);
+      tl.to('#glow-peach', { x: -210, y: -150, scale: 1.12, duration: 26.6, ease: 'sine.inOut' }, 0)
+        .to('#glow-peach', { x: 0, y: 60, scale: 1.00, duration: 26.6, ease: 'sine.inOut' }, 26.6);
+      tl.to('#glow-sky', { x: 110, y: -120, duration: 26.6, ease: 'sine.inOut' }, 0)
+        .to('#glow-sky', { x: -60, y: 70, duration: 26.6, ease: 'sine.inOut' }, 26.6);
+      tl.to('#dot-grid', { x: -48, y: -96, duration: 53.2, ease: 'none' }, 0);
+
+      function show(id, s, e, fadeIn = 0.18, fadeOut = 0.16) {
+        tl.set(id, { opacity: 0 }, Math.max(0, s - 0.04));
+        tl.to(id, { opacity: 1, duration: fadeIn, ease: 'power2.out' }, s);
+        if (e < 53.2) {
+          tl.to(id, { opacity: 0, duration: fadeOut, ease: 'power2.in' }, Math.max(s, e - fadeOut));
+        }
+      }
+
+      // S1: 0.000 -> 4.683
+      tl.set('#s1', { opacity: 1 }, 0);
+      tl.fromTo('#img-s1', { scale: 1.00, y: 0 }, { scale: 1.06, y: -14, duration: 4.683, ease: 'none' }, 0);
+      tl.to('#s1', { opacity: 0, duration: 0.16, ease: 'power2.in' }, 4.52);
+
+      // S2: 4.683 -> 6.600
+      show('#s2', 4.683, 6.600);
+      tl.fromTo('#doc-s2', { scale: 1.03, y: 24 }, { scale: 1.09, y: -10, duration: 1.92, ease: 'power1.out' }, 4.683);
+      tl.to('#hl-s2', { scaleX: 1, duration: 0.52, ease: 'power2.out' }, 4.92);
+
+      // S3: 6.600 -> 8.896
+      show('#s3', 6.600, 8.896);
+      tl.fromTo('#doc-s3', { scale: 0.99, y: 18 }, { scale: 1.05, y: -10, duration: 2.30, ease: 'none' }, 6.60);
+      tl.to('#hl-s3a', { scaleX: 1, duration: 0.45, ease: 'power2.out' }, 6.82);
+      tl.to('#hl-s3b', { scaleX: 1, duration: 0.45, ease: 'power2.out' }, 7.16);
+
+      // S4: 8.896 -> 14.226
+      show('#s4', 8.896, 14.226);
+
+      // S5: 14.226 -> 18.109
+      show('#s5', 14.226, 18.109);
+
+      // S6: 18.109 -> 21.129 (wide horizontal pipeline pan)
+      show('#s6', 18.109, 21.129);
+      tl.fromTo('#pipe-pan', { x: 520 }, { x: -520, duration: 3.02, ease: 'power1.inOut' }, 18.109);
+
+      // S7: 21.129 -> 24.989 (spectrograms)
+      show('#s7', 21.129, 24.989);
+      tl.fromTo('#img-s7', { scale: 1.00, y: 16 }, { scale: 1.08, y: -14, duration: 3.86, ease: 'none' }, 21.129);
+
+      // S8: 24.989 -> 31.591 (bill scene True -> Decoded smooth pan)
+      show('#s8', 24.989, 31.591);
+      tl.fromTo('#img-s8', { scale: 1.02, y: 36 }, { scale: 1.10, y: -26, duration: 6.60, ease: 'power1.inOut' }, 24.989);
+
+      // S9: 31.591 -> 35.271 (benchmark radar)
+      show('#s9', 31.591, 35.271);
+      tl.fromTo('#img-s9', { scale: 0.98 }, { scale: 1.08, duration: 3.68, ease: 'none' }, 31.591);
+
+      // S10: 35.271 -> 39.3411 (cortex hemispheres)
+      show('#s10', 35.271, 39.3411);
+      tl.fromTo('#img-s10', { scale: 0.98, y: 12 }, { scale: 1.06, y: -10, duration: 4.07, ease: 'none' }, 35.271);
+
+      // S11: 39.3411 -> 39.6411 (0.30s silence breath)
+      tl.set('#s11', { opacity: 1 }, 39.3411);
+      tl.set('#s11', { opacity: 0 }, 39.6411);
+
+      // S12: 39.6411 -> 42.141 (cross-person drop bar chart)
+      show('#s12', 39.6411, 42.141, 0.14, 0.14);
+      tl.fromTo('#img-s12', { scale: 0.98 }, { scale: 1.06, duration: 2.50, ease: 'none' }, 39.6411);
+
+      // S13: 42.141 -> 47.296 (Ethical considerations p.11 quote)
+      show('#s13', 42.141, 47.296);
+
+      // S14: 47.296 -> 53.200 (Clinical Coma Outlook)
+      show('#s14', 47.296, 53.200, 0.22, 0.0);
+
+      return tl;
+    }
+
+    function updateDynamic(t) {
+      let cur = CAPS[0];
+      for (let i = 0; i < CAPS.length; i++) {
+        if (t >= CAPS[i].s && t < CAPS[i].e) { cur = CAPS[i]; break; }
+      }
+      if (t >= CAPS[CAPS.length - 1].s) cur = CAPS[CAPS.length - 1];
+
+      const wrap = document.getElementById('editorial-cap-wrap');
+      if (!cur.l1 && !cur.l2) {
+        wrap.style.opacity = '0';
+      } else {
+        wrap.style.opacity = '1';
+        document.getElementById('cap1').innerHTML = cur.l1;
+        document.getElementById('cap2').innerHTML = cur.l2;
+      }
+
+      const cntHrs = document.getElementById('count-hrs');
+      if (cntHrs) {
+        const p = Math.min(1, Math.max(0, (t - 8.95) / 2.2));
+        cntHrs.textContent = Math.round((1 - Math.pow(1 - p, 3)) * 63) + '+';
+      }
+
+      const cntUbm = document.getElementById('count-ubm');
+      if (cntUbm) {
+        const p2 = Math.min(1, Math.max(0, (t - 14.30) / 2.1));
+        const val = Math.round((1 - Math.pow(1 - p2, 3)) * 113) * 1000;
+        cntUbm.textContent = val.toLocaleString('en-US');
+      }
+    }
+
+    window.renderAt = function(t) {
+      if (masterTL) masterTL.seek(t, false);
+      updateDynamic(t);
+      return true;
+    };
+
+    async function init() {
+      const resp = await fetch('TIMINGS.json');
+      const data = await resp.json();
+      CAPS = data.captions;
+      masterTL = buildTimeline();
+      window.renderAt(0);
+      window.__sceneReady = true;
+    }
+
+    init();
+  </script>
+</body>
+</html>

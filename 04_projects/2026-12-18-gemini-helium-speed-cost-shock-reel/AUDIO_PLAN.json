@@ -1,0 +1,53 @@
+{
+  "duration": 44.300,
+  "voiceover": "assets/audio/vo_full.wav",
+  "bgm": {
+    "file": "../../02_references/audio_library/bgm/duru-bed-rhythm-perspective.mp3",
+    "start": 5.290,
+    "base_db": -22.0,
+    "duck_ratio": 5.0,
+    "duck_threshold": 0.018,
+    "fade_in": 0.45,
+    "fade_out": 0.85
+  },
+  "silence_dip": {
+    "start": 27.0344,
+    "end": 27.3344
+  },
+  "sfx": [
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/pops/pop-large-in.wav", "time": 0.020, "gain_db": -15.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/writing-and-drawing/writing-highlighter.wav", "time": 0.900, "gain_db": -16.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/data/data-countup-medium.wav", "time": 2.150, "gain_db": -17.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/data/data-number-land.wav", "time": 3.239, "gain_db": -15.5 },
+
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/whooshes/whoosh-fast-medium.wav", "time": 5.244, "gain_db": -15.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/writing-and-drawing/writing-highlighter.wav", "time": 7.050, "gain_db": -16.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/swishes-and-zips/zip-in-medium.wav", "time": 8.367, "gain_db": -15.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/writing-and-drawing/writing-highlighter.wav", "time": 11.150, "gain_db": -16.5 },
+
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/swipes/swipe-fast-firm.wav", "time": 13.112, "gain_db": -15.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/writing-and-drawing/writing-highlighter.wav", "time": 15.050, "gain_db": -16.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/data/data-decrease-medium.wav", "time": 15.100, "gain_db": -17.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/data/data-number-land.wav", "time": 16.289, "gain_db": -15.5 },
+
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/bounce-spin-zoom/move-zoom-in.wav", "time": 17.011, "gain_db": -15.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/data/data-chart-reveal.wav", "time": 17.493, "gain_db": -16.5 },
+
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/whooshes/whoosh-fast-medium.wav", "time": 21.182, "gain_db": -15.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/impacts/impact-medium-firm.wav", "time": 21.988, "gain_db": -15.0 },
+
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/reverse-whooshes/reverse-whoosh-short-strong.wav", "time": 26.520, "gain_db": -15.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/booms-and-bass/bass-808-short.wav", "time": 27.335, "gain_db": -14.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/data/data-countup-long.wav", "time": 27.360, "gain_db": -17.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/data/data-number-land.wav", "time": 29.139, "gain_db": -15.0 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/writing-and-drawing/writing-highlighter.wav", "time": 31.800, "gain_db": -16.5 },
+
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/whooshes/whoosh-fast-medium.wav", "time": 35.096, "gain_db": -15.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/writing-and-drawing/writing-highlighter.wav", "time": 36.800, "gain_db": -16.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/writing-and-drawing/writing-highlighter.wav", "time": 39.850, "gain_db": -16.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/impacts/impact-medium-firm.wav", "time": 39.838, "gain_db": -15.0 },
+
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/booms-and-bass/bass-sub-drop-short.wav", "time": 40.351, "gain_db": -15.0 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/pops/pop-large-in.wav", "time": 40.361, "gain_db": -15.5 }
+  ]
+}

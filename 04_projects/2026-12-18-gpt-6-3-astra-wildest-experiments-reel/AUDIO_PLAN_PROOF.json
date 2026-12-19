@@ -1,0 +1,22 @@
+{
+  "duration": 12.000,
+  "voiceover": "assets/audio/vo_proof_12s.wav",
+  "bgm": {
+    "file": "../../02_references/audio_library/bgm/duru-reacts.mp3",
+    "start": 4.700,
+    "base_db": -22.5,
+    "duck_ratio": 5.0,
+    "duck_threshold": 0.018,
+    "fade_in": 0.45,
+    "fade_out": 0.45
+  },
+  "sfx": [
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/pops/pop-small-in.wav", "time": 0.030, "gain_db": -22.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/interface/click-hover-soft.wav", "time": 2.000, "gain_db": -26.0 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/interface/click-hover-soft.wav", "time": 2.180, "gain_db": -26.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/interface/click-hover-soft.wav", "time": 2.360, "gain_db": -26.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/interface/click-hover-soft.wav", "time": 2.540, "gain_db": -25.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/writing-and-drawing/writing-highlighter.wav", "time": 5.950, "gain_db": -23.0 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/swishes-and-zips/swish-soft.wav", "time": 10.280, "gain_db": -24.0 }
+  ]
+}

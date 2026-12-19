@@ -1,0 +1,35 @@
+{
+  "total_dur": 45.000,
+  "fps": 60,
+  "dip": { "start": 25.1021, "end": 25.4021 },
+  "chunks": [
+    { "s": 0.000, "e": 2.070, "html": "<span class='active sky'>Gemini Helium</span>" },
+    { "s": 2.070, "e": 3.940, "html": "default <span class='active amber'>agent brain</span>" },
+    { "s": 3.940, "e": 7.347, "html": "blocked <span class='active mint'>98.7%</span> of attacks." },
+
+    { "s": 7.347, "e": 8.907, "html": "Inside the <span class='active sky'>Gemini app,</span>" },
+    { "s": 8.907, "e": 11.757, "html": "turns an old <span class='active amber'>PDF portfolio</span>" },
+    { "s": 11.757, "e": 14.209, "html": "into <span class='active mint'>editable Slides.</span>" },
+
+    { "s": 14.209, "e": 16.649, "html": "Pulls <span class='active coral'>vet records</span> from Gmail," },
+    { "s": 16.649, "e": 18.379, "html": "compares <span class='active sky'>insurance plans,</span>" },
+    { "s": 18.379, "e": 19.541, "html": "fills <span class='active mint'>the form.</span>" },
+
+    { "s": 19.541, "e": 21.800, "html": "In <span class='active amber'>Canvas,</span> it designs" },
+    { "s": 21.800, "e": 23.581, "html": "custom <span class='active sky'>3D ornaments</span>" },
+    { "s": 23.581, "e": 25.102, "html": "ready to <span class='active mint'>3D print.</span>" },
+
+    { "s": 25.102, "e": 25.402, "html": "<span class='active mint'>98.7%</span>" },
+
+    { "s": 25.402, "e": 26.982, "html": "Why Google <span class='active sky'>trusts it:</span>" },
+    { "s": 26.982, "e": 29.632, "html": "on <span class='active amber'>Gray Swan</span> prompt tests," },
+    { "s": 29.632, "e": 32.352, "html": "only <span class='active mint'>1.3%</span> worked—" },
+    { "s": 32.352, "e": 33.407, "html": "<span class='active coral'>best in class.</span>" },
+
+    { "s": 33.407, "e": 36.407, "html": "<span class='active mint'>5× more secure</span> code" },
+    { "s": 36.407, "e": 39.774, "html": "under <span class='active amber'>1 in 1,000</span> runs." },
+
+    { "s": 39.774, "e": 42.004, "html": "Fast, useful, <span class='active mint'>locked down.</span>" },
+    { "s": 42.004, "e": 45.000, "html": "Trust it with <span class='active coral'>your inbox?</span>" }
+  ]
+}

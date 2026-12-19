@@ -1,0 +1,29 @@
+# Large local AI models & Python runtime libs (>100 MB exceeds GitHub limit)
+02_references/tts_models/
+
+# Large local audio library binaries (BGM/SFX)
+02_references/audio_library/
+
+# Temporary downloaded reference clips
+02_references/clips/
+
+# Node dependencies & generated heavy media/frame sequences
+**/node_modules/
+04_projects/*/assets/clips/
+04_projects/*/assets/audio/
+
+# Final rendered MP4 exports (keep SHORT_INFO.md, VIDEO_INFO.md, and thumbnails)
+05_exports/**/*.mp4
+
+# Scratch / OS / cache files
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+_thumb_tmp.html
+.DS_Store
+Thumbs.db
+.env
+Microsoft/
+New folder/

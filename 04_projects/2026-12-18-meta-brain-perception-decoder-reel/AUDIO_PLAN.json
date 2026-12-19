@@ -1,0 +1,24 @@
+{
+  "duration": 53.200,
+  "voiceover": "assets/audio/vo_full.wav",
+  "bgm": {
+    "file": "../../02_references/audio_library/bgm/duru-roomscene-lofi.mp3",
+    "start": 4.650,
+    "base_db": -24.0,
+    "duck_ratio": 5.5,
+    "duck_threshold": 0.018,
+    "fade_in": 0.85,
+    "fade_out": 1.15
+  },
+  "silence_dip": {
+    "start": 39.3411,
+    "end": 39.6411
+  },
+  "sfx": [
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/appear-and-vanish/appear-materialise.wav", "time": 0.030, "gain_db": -21.0 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/swishes-and-zips/swish-soft.wav", "time": 4.683, "gain_db": -20.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/interface/click-hover-soft.wav", "time": 8.900, "gain_db": -22.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/swishes-and-zips/swish-soft.wav", "time": 24.990, "gain_db": -20.5 },
+    { "file": "../../02_references/audio_library/sfx/sfx-kit/interface/click-latch-soft.wav", "time": 39.650, "gain_db": -21.5 }
+  ]
+}

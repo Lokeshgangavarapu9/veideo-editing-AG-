@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Gate 2 Proof (0–12s) — Warm Alive Editorial Canvas (Elora)</title>
+  <style>
+    :root {
+      --cream: #F7EDE2;
+      --blush: #FCEEE8;
+      --peach: #FAF0E6;
+      --ink: #1F1B18;
+      --muted: #5C504A;
+      --amber-hl: rgba(251, 191, 36, 0.48);
+      --sky-hl: rgba(125, 211, 252, 0.50);
+      --coral-hl: rgba(251, 146, 160, 0.48);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Warm, alive editorial backdrop — zero isolation trapping */
+    #warm-canvas {
+      position: fixed;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: linear-gradient(155deg, #F7EDE2 0%, #FCEEE8 48%, #FAF0E6 100%);
+    }
+
+    .ambient-glow {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    #glow-blush {
+      width: 980px;
+      height: 980px;
+      top: -120px;
+      left: -180px;
+      background: radial-gradient(circle, rgba(253, 200, 185, 0.72) 0%, rgba(253, 200, 185, 0) 68%);
+    }
+
+    #glow-peach {
+      width: 1060px;
+      height: 1060px;
+      bottom: 140px;
+      right: -240px;
+      background: radial-gradient(circle, rgba(254, 215, 170, 0.65) 0%, rgba(254, 215, 170, 0) 68%);
+    }
+
+    #glow-sky {
+      width: 820px;
+      height: 820px;
+      top: 560px;
+      left: 160px;
+      background: radial-gradient(circle, rgba(186, 230, 253, 0.42) 0%, rgba(186, 230, 253, 0) 68%);
+    }
+
+    #dot-grid {
+      position: fixed;
+      inset: -120px;
+      pointer-events: none;
+      opacity: 0.40;
+      background-image: radial-gradient(rgba(140, 108, 92, 0.24) 1.6px, transparent 1.6px);
+      background-size: 38px 38px;
+    }
+
+    #paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image: url("assets/img/paper_grain.png");
+      background-repeat: repeat;
+    }
+
+    /* Full-screen scenes with mix-blend-mode: multiply directly on root layer (zero stacking isolation!) */
+    .full-scene {
+      position: fixed;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .multiply-scene {
+      mix-blend-mode: multiply;
+    }
+
+    /* Shot 1: MRI lifted -150px so scanner clears caption cleanly */
+    #s1 img {
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      display: block;
+      margin-top: -150px;
+      transform-origin: center 42%;
+    }
+
+    /* Shot 2: Tighter X post fitting cleanly within 1080px with generous margin */
+    #s2 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 220px;
+    }
+    .doc-wrap {
+      position: relative;
+      width: 960px;
+      transform-origin: center center;
+    }
+    .doc-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Shot 3: Paper Page 1 (Fig 1 removed, footer removed), zoomed nicely within safe horizontal bounds */
+    #s3 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 240px;
+    }
+    .paper-zoom-wrap {
+      position: relative;
+      width: 970px;
+      transform-origin: center center;
+    }
+    .paper-zoom-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Highlighter marker sweeps locked in exact % coordinates relative to source document */
+    .marker-sweep {
+      position: absolute;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.56);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    /* Shot 4: Hero Scale Reveal */
+    #s4 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 210px;
+    }
+    .watermark-paper {
+      position: absolute;
+      top: 330px;
+      left: 55px;
+      width: 970px;
+      opacity: 0.08;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+    .stat-hero {
+      position: relative;
+      text-align: center;
+      padding: 0 96px;
+    }
+    .stat-eyebrow {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0369A1;
+      margin-bottom: 14px;
+    }
+    .stat-big {
+      font-size: 176px;
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .stat-unit {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 8px 24px;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      background: var(--sky-hl);
+      border-radius: 8px;
+    }
+    .stat-sub {
+      margin-top: 22px;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Clean unboxed editorial captions inside Reels safe zone */
+    #editorial-cap-wrap {
+      position: fixed;
+      left: 97px;
+      right: 97px;
+      top: 1215px;
+      height: 215px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .cap-line {
+      font-size: 51px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    mark {
+      background: var(--amber-hl);
+      color: var(--ink);
+      padding: 2px 15px;
+      border-radius: 8px;
+    }
+    mark.sky { background: var(--sky-hl); }
+    mark.coral { background: var(--coral-hl); }
+  </style>
+</head>
+<body>
+
+  <!-- Warm, alive drifting editorial canvas (root DOM order, zero stacking isolation!) -->
+  <div id="warm-canvas"></div>
+  <div id="glow-blush" class="ambient-glow"></div>
+  <div id="glow-peach" class="ambient-glow"></div>
+  <div id="glow-sky" class="ambient-glow"></div>
+  <div id="dot-grid"></div>
+  <div id="paper-grain"></div>
+
+  <!-- Shot 1 (0.000 -> 4.683s): Lifted MRI plate (-150px) seamlessly multiplied onto warm canvas -->
+  <div id="s1" class="full-scene multiply-scene">
+    <img id="img-s1" src="assets/img/ai/plate_01_mri_clean.png" alt="MRI to film brain perception" />
+  </div>
+
+  <!-- Shot 2 (4.683 -> 6.600s): Zoomed closer on @JeanRemiKing light post without clipping edges -->
+  <div id="s2" class="full-scene multiply-scene">
+    <div id="doc-s2" class="doc-wrap">
+      <img src="assets/img/real/x_post_clean.png" alt="Jean-Remi King announcement" />
+      <div id="hl-s2" class="marker-sweep" style="left: 13.5%; width: 53.5%; top: 27.6%; height: 8.2%;"></div>
+    </div>
+  </div>
+
+  <!-- Shot 3 (6.600 -> 8.896s): Paper Page 1 (Fig 1 removed), crisp title + abstract with strictly 2 title highlights -->
+  <div id="s3" class="full-scene multiply-scene">
+    <div id="doc-s3" class="paper-zoom-wrap">
+      <img src="assets/img/real/paper_p1_top.png" alt="Meta FAIR Brain Perception Decoder paper" />
+      <div id="hl-s3a" class="marker-sweep" style="left: 3.1%; width: 93.0%; top: 6.4%; height: 6.1%;"></div>
+      <div id="hl-s3b" class="marker-sweep" style="left: 3.1%; width: 71.8%; top: 12.6%; height: 6.1%;"></div>
+    </div>
+  </div>
+
+  <!-- Shot 4 (8.896 -> 12.000s): Hero scale stat (zero duplicate 63+ HOURS in caption) -->
+  <div id="s4" class="full-scene">
+    <img class="watermark-paper" src="assets/img/real/paper_p1_top.png" alt="" />
+    <div class="stat-hero">
+      <div class="stat-eyebrow">COURTOIS NEUROMOD · fMRI DATASET</div>
+      <div id="count-hrs" class="stat-big">0+</div>
+      <div class="stat-unit">HOURS PER VOLUNTEER</div>
+      <div class="stat-sub">Tuning a neural decoder on whole-cortex activity</div>
+    </div>
+  </div>
+
+  <div id="editorial-cap-wrap">
+    <div id="cap1" class="cap-line">MOVIE SCENE</div>
+    <div id="cap2" class="cap-line"><mark class="sky">RECONSTRUCTED</mark></div>
+  </div>
+
+  <script src="node_modules/gsap/dist/gsap.min.js"></script>
+  <script>
+    const CAPS = [
+      { s: 0.000, e: 2.790, l1: "MOVIE SCENE", l2: "<mark class='sky'>RECONSTRUCTED</mark>" },
+      { s: 2.790, e: 4.683, l1: "PURELY FROM", l2: "<mark class='coral'>HUMAN BRAIN SCANS</mark>" },
+      { s: 4.683, e: 6.600, l1: "META FAIR'S", l2: "<mark>NEUROSCIENCE TEAM</mark>" },
+      { s: 6.600, e: 8.896, l1: "<mark>BRAIN PERCEPTION</mark>", l2: "DECODER PAPER" },
+      { s: 8.896, e: 12.050, l1: "FOUR VOLUNTEERS", l2: "<mark class='sky'>WATCHING MOVIES IN MRI</mark>" }
+    ];
+
+    let masterTL = null;
+
+    function buildTimeline() {
+      const tl = gsap.timeline({ paused: true });
+
+      // Ambient drifting pastel glows + parallax dot grid across the full 12s
+      tl.fromTo('#glow-blush', { x: 0, y: 0, scale: 1.0 }, { x: 160, y: 120, scale: 1.12, duration: 12.0, ease: 'sine.inOut' }, 0);
+      tl.fromTo('#glow-peach', { x: 0, y: 0, scale: 1.0 }, { x: -170, y: -110, scale: 1.10, duration: 12.0, ease: 'sine.inOut' }, 0);
+      tl.fromTo('#glow-sky', { x: -40, y: 40 }, { x: 90, y: -80, duration: 12.0, ease: 'sine.inOut' }, 0);
+      tl.fromTo('#dot-grid', { x: 0, y: 0 }, { x: -24, y: -48, duration: 12.0, ease: 'none' }, 0);
+
+      // Shot 1: 0.000 -> 4.683
+      tl.set('#s1', { opacity: 1 }, 0);
+      tl.fromTo('#img-s1', { scale: 1.00, y: 0 }, { scale: 1.06, y: -14, duration: 4.683, ease: 'none' }, 0);
+      tl.to('#s1', { opacity: 0, duration: 0.16, ease: 'power2.in' }, 4.52);
+
+      // Shot 2: 4.683 -> 6.600 (960px * 1.05..1.10 = fills cleanly inside 1080px without side text cutoff!)
+      tl.set('#s2', { opacity: 0 }, 4.60);
+      tl.to('#s2', { opacity: 1, duration: 0.18, ease: 'power2.out' }, 4.683);
+      tl.fromTo('#doc-s2', { scale: 1.03, y: 24 }, { scale: 1.09, y: -10, duration: 1.92, ease: 'power1.out' }, 4.683);
+      tl.to('#hl-s2', { scaleX: 1, duration: 0.55, ease: 'power2.out' }, 4.92);
+      tl.to('#s2', { opacity: 0, duration: 0.16, ease: 'power2.in' }, 6.44);
+
+      // Shot 3: 6.600 -> 8.896 (970px * 1.00..1.06 = full title + abstract clean inside 1080px!)
+      tl.set('#s3', { opacity: 0 }, 6.52);
+      tl.to('#s3', { opacity: 1, duration: 0.18, ease: 'power2.out' }, 6.60);
+      tl.fromTo('#doc-s3', { scale: 0.99, y: 18 }, { scale: 1.05, y: -10, duration: 2.30, ease: 'none' }, 6.60);
+      tl.to('#hl-s3a', { scaleX: 1, duration: 0.45, ease: 'power2.out' }, 6.82);
+      tl.to('#hl-s3b', { scaleX: 1, duration: 0.45, ease: 'power2.out' }, 7.16);
+      tl.to('#s3', { opacity: 0, duration: 0.16, ease: 'power2.in' }, 8.74);
+
+      // Shot 4: 8.896 -> 12.000
+      tl.set('#s4', { opacity: 0 }, 8.82);
+      tl.to('#s4', { opacity: 1, duration: 0.20, ease: 'power2.out' }, 8.896);
+      tl.fromTo('.stat-hero', { y: 24 }, { y: 0, duration: 0.40, ease: 'power3.out' }, 8.896);
+
+      return tl;
+    }
+
+    function updateCaptionsAndCounters(t) {
+      let cur = CAPS[0];
+      for (let i = 0; i < CAPS.length; i++) {
+        if (t >= CAPS[i].s && t < CAPS[i].e) { cur = CAPS[i]; break; }
+      }
+      if (t >= CAPS[CAPS.length - 1].s) cur = CAPS[CAPS.length - 1];
+      document.getElementById('cap1').innerHTML = cur.l1;
+      document.getElementById('cap2').innerHTML = cur.l2;
+
+      const cntEl = document.getElementById('count-hrs');
+      if (cntEl) {
+        const p = Math.min(1, Math.max(0, (t - 8.95) / 2.15));
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = Math.round(eased * 63);
+        cntEl.textContent = val + '+';
+      }
+    }
+
+    window.renderAt = function(t) {
+      if (masterTL) masterTL.seek(t, false);
+      updateCaptionsAndCounters(t);
+      return true;
+    };
+
+    window.addEventListener('load', () => {
+      masterTL = buildTimeline();
+      window.renderAt(0);
+      window.__sceneReady = true;
+    });
+  </script>
+</body>
+</html>

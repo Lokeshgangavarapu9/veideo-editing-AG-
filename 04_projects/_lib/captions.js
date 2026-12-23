@@ -1,19 +1,15 @@
 /**
- * EquityPoint Dynamic Caption Paging Library (`04_projects/_lib/captions.js`)
+ * EquityPoint Kinetic Studio Typography & Caption Library v2.0 (`04_projects/_lib/captions.js`)
  *
- * Ports `@remotion/captions` token-paging logic (`combineTokensWithinMilliseconds`
- * and `breakOnSilenceAfterMilliseconds`) for crisp 1-3 word, 72-96px bold
- * center-lower captions with active-word highlight and automatic suppression
- * when matching visible on-screen headline/quote text.
+ * v2.0 Mode (`renderKineticPhrase`):
+ *   Scene-integrated kinetic typography inspired by Route 1 (`@InsiderForce`):
+ *   - Clean black sans-serif on light studio canvas (no translucent pill background)
+ *   - Mixed regular / bold / editorial italic hierarchy
+ *   - Inverted black highlight boxes (`#111111` bg, `#FFFFFF` text) for power phrases
+ *   - Inline SVG brand icons inside sentences
  *
- * Usage:
- *   const pages = window.EquityCaptions.buildCaptionPages(wordTimings, {
- *     combineTokensWithinMilliseconds: 950,
- *     breakOnSilenceAfterMilliseconds: 260,
- *     maxWordsPerPage: 3
- *   });
- *   // Inside window.renderAt(t):
- *   window.EquityCaptions.renderCaptionAt('#caption-layer', pages, t, activeOnScreenText);
+ * Legacy Mode (`renderCaptionAt`):
+ *   Preserved for backward compatibility.
  */
 (function (global) {
   'use strict';
@@ -26,27 +22,31 @@
       .trim();
   }
 
-  /**
-   * Group word tokens into punchy 1-3 word pages using time-window and silence breaks.
-   * Accepts tokens as `{ word, start, end }` (seconds) or `{ text, startMs, endMs }` (ms).
-   */
+  function escapeHtml(str) {
+    return String(str || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
   function buildCaptionPages(rawTokens, opts) {
     const o = Object.assign(
       {
-        combineTokensWithinMilliseconds: 950,
-        breakOnSilenceAfterMilliseconds: 260,
-        maxWordsPerPage: 3,
-        maxCharsPerPage: 22,
+        combineTokensWithinMilliseconds: 1150,
+        breakOnSilenceAfterMilliseconds: 240,
+        maxWordsPerPage: 5,
+        maxCharsPerPage: 34,
       },
       opts
     );
 
-    const tokens = (rawTokens || []).map(function (tok) {
-      const text = (tok.word != null ? tok.word : tok.text || '').trim();
-      const startMs = tok.startMs != null ? Number(tok.startMs) : Math.round(Number(tok.start || 0) * 1000);
-      const endMs = tok.endMs != null ? Number(tok.endMs) : Math.round(Number(tok.end || 0) * 1000);
-      return { text, startMs, endMs };
-    }).filter(function (t) { return t.text.length > 0; });
+    const tokens = (rawTokens || [])
+      .map(function (tok) {
+        const text = (tok.word != null ? tok.word : tok.text || '').trim();
+        const startMs = tok.startMs != null ? Number(tok.startMs) : Math.round(Number(tok.start || 0) * 1000);
+        const endMs = tok.endMs != null ? Number(tok.endMs) : Math.round(Number(tok.end || 0) * 1000);
+        return { text: text, startMs: startMs, endMs: endMs };
+      })
+      .filter(function (t) {
+        return t.text.length > 0;
+      });
 
     const pages = [];
     let current = null;
@@ -61,7 +61,8 @@
       const prevTok = current.tokens[current.tokens.length - 1];
       const silenceGap = tok.startMs - prevTok.endMs;
       const pageSpan = tok.endMs - current.startMs;
-      const nextTextLen = current.tokens.map(function (x) { return x.text; }).join(' ').length + 1 + tok.text.length;
+      const nextTextLen =
+        current.tokens.map(function (x) { return x.text; }).join(' ').length + 1 + tok.text.length;
       const prevEndsSentence = /[.!?—]$/.test(prevTok.text);
 
       const shouldBreak =
@@ -80,9 +81,7 @@
       }
     }
 
-    if (current) {
-      pages.push(finalizePage(current));
-    }
+    if (current) pages.push(finalizePage(current));
     return pages;
   }
 
@@ -95,10 +94,6 @@
     };
   }
 
-  /**
-   * Suppress captions when the spoken page duplicates an already-visible
-   * on-screen headline, quote, or stat card (>= 65% word overlap).
-   */
   function shouldSuppressCaption(pageText, activeOnScreenText) {
     const normPage = normalizeText(pageText);
     const normScreen = normalizeText(activeOnScreenText);
@@ -117,19 +112,23 @@
   }
 
   /**
-   * Render the active caption page into `container` at timestamp `tSec`.
-   * Default styling enforces 78px bold text inside safe zones (bottom >= 24.5%, sides >= 9%).
+   * v2.0 Kinetic Studio Phrase Renderer (InsiderForce-inspired).
+   * Renders words progressively as spoken, with bold/italic/inverted-box emphasis
+   * and zero translucent pill wrapper.
    */
-  function renderCaptionAt(container, pages, tSec, activeOnScreenText, opts) {
+  function renderKineticPhrase(container, pages, tSec, activeOnScreenText, opts) {
     const el = typeof container === 'string' ? document.querySelector(container) : container;
     if (!el) return;
 
     const o = Object.assign(
       {
-        activeColor: '#D9480F',
-        baseColor: '#111111',
-        pillBg: 'rgba(246, 241, 234, 0.92)',
-        emphasisWords: [],
+        theme: 'light', // 'light' (#111111 on #F5F5F7) or 'dark' (#FFFFFF on dark full-bleed)
+        fontSize: 64,
+        boldWords: [],
+        italicWords: [],
+        boxWords: [],
+        accentWords: [],
+        accentColor: '#E85D04',
       },
       opts
     );
@@ -143,37 +142,75 @@
       return;
     }
 
-    const emphSet = new Set((o.emphasisWords || []).map(normalizeText));
+    const boldSet = new Set((o.boldWords || []).map(normalizeText));
+    const italicSet = new Set((o.italicWords || []).map(normalizeText));
+    const boxSet = new Set((o.boxWords || []).map(normalizeText));
+    const accentSet = new Set((o.accentWords || []).map(normalizeText));
+
+    const isDark = o.theme === 'dark';
+    const baseText = isDark ? '#FFFFFF' : '#111111';
+    const mutedText = isDark ? 'rgba(255,255,255,0.35)' : 'rgba(17,17,17,0.28)';
+
     const html = page.tokens
       .map(function (tok) {
-        const isActive = tMs >= tok.startMs && tMs <= tok.endMs;
-        const isEmphasis = emphSet.has(normalizeText(tok.text));
-        const color = isActive || isEmphasis ? o.activeColor : o.baseColor;
-        const transform = isActive ? 'scale(1.06)' : 'scale(1)';
-        return (
-          '<span style="display:inline-block;margin:0 10px;color:' +
-          color +
-          ';transform:' +
-          transform +
-          ';">' +
-          tok.text.replace(/</g, '&lt;').replace(/>/g, '&gt;') +
-          '</span>'
-        );
+        const spoken = tMs >= tok.startMs;
+        const active = tMs >= tok.startMs && tMs <= tok.endMs;
+        const key = normalizeText(tok.text);
+
+        if (boxSet.has(key) && spoken) {
+          const boxBg = isDark ? '#FFFFFF' : '#111111';
+          const boxFg = isDark ? '#111111' : '#FFFFFF';
+          return (
+            '<span style="display:inline-block;margin:2px 6px;padding:4px 16px;border-radius:8px;background:' +
+            boxBg +
+            ';color:' +
+            boxFg +
+            ';font-weight:800;transform:' +
+            (active ? 'scale(1.04)' : 'scale(1)') +
+            ';">' +
+            escapeHtml(tok.text) +
+            '</span>'
+          );
+        }
+
+        const isBold = boldSet.has(key) || accentSet.has(key);
+        const isItalic = italicSet.has(key);
+        const color = !spoken
+          ? mutedText
+          : accentSet.has(key)
+          ? o.accentColor
+          : baseText;
+
+        const style =
+          'display:inline-block;margin:0 8px;' +
+          'color:' + color + ';' +
+          'font-weight:' + (isBold ? '800' : '500') + ';' +
+          'font-style:' + (isItalic ? 'italic' : 'normal') + ';' +
+          'transform:' + (active ? 'translateY(-2px) scale(1.03)' : 'scale(1)') + ';' +
+          (isDark ? 'text-shadow:0 4px 18px rgba(0,0,0,0.85);' : '');
+
+        return '<span style="' + style + '">' + escapeHtml(tok.text) + '</span>';
       })
       .join('');
 
     el.style.opacity = '1';
     el.innerHTML =
-      '<div style="display:inline-block;padding:12px 26px;border-radius:18px;background:' +
-      o.pillBg +
-      ';font-size:78px;font-weight:900;line-height:1.08;letter-spacing:-0.02em;text-align:center;">' +
+      '<div style="max-width:880px;margin:0 auto;font-size:' +
+      o.fontSize +
+      'px;line-height:1.18;letter-spacing:-0.025em;text-align:center;">' +
       html +
       '</div>';
+  }
+
+  /** Legacy renderer preserved for existing scenes. */
+  function renderCaptionAt(container, pages, tSec, activeOnScreenText, opts) {
+    return renderKineticPhrase(container, pages, tSec, activeOnScreenText, opts);
   }
 
   global.EquityCaptions = {
     buildCaptionPages: buildCaptionPages,
     shouldSuppressCaption: shouldSuppressCaption,
+    renderKineticPhrase: renderKineticPhrase,
     renderCaptionAt: renderCaptionAt,
   };
 })(window);

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Video 01 v2.1 — OpenAI GPT-Ada (Grammar G1)</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="/04_projects/_lib/motion.js"></script>
+<script src="/04_projects/_lib/captions.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #F5F5F7;
+    color: #111111;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Studio Dotted Engineering Grid */
+  #bg-grid {
+    position: absolute;
+    inset: -120px;
+    background-color: #F5F5F7;
+    background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.6px, transparent 1.6px);
+    background-size: 28px 28px;
+    z-index: 0;
+  }
+
+  /* Safe-zone stage: top 17% (326px), bottom 23% (442px), left 9% (97px), right 15% (162px) */
+  #stage {
+    position: absolute;
+    top: 326px;
+    left: 96px;
+    width: 822px;
+    height: 1140px;
+    z-index: 2;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 30px;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* Unified v2.1 Soft 3D Studio Card */
+  .studio-card {
+    width: 780px;
+    border-radius: 24px;
+    background: #FFFFFF;
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.13), 0 6px 18px rgba(0, 0, 0, 0.07);
+    overflow: hidden;
+  }
+  .studio-card.dark {
+    background: #0D1117;
+    color: #F0F6FC;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.24), 0 8px 22px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Scene 1: Unreal 3D Viewport (Frame 1 = Viewport Card + Hook A Text ONLY) */
+  .unreal-viewport {
+    width: 780px;
+    height: 540px;
+    position: relative;
+    background: radial-gradient(circle at 50% 35%, #1F2937 0%, #0D1117 78%);
+  }
+  .unreal-viewport svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .hook-a-text {
+    margin-top: 44px;
+    font-size: 74px;
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+    text-align: center;
+    color: #111111;
+  }
+  .inv-box {
+    display: inline-block;
+    background: #111111;
+    color: #FFFFFF;
+    padding: 6px 22px;
+    border-radius: 12px;
+    margin-top: 10px;
+  }
+  .accent { color: #E85D04; }
+  .italic-em { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 600; }
+
+  /* Scene 2: Stacked Old Problem Cards */
+  .stack-wrap {
+    position: relative;
+    width: 760px;
+    height: 560px;
+    margin-top: 20px;
+  }
+  .problem-card {
+    position: absolute;
+    left: 0;
+    width: 760px;
+    padding: 44px 48px;
+    border-radius: 24px;
+    background: #FFFFFF;
+    border: 1px solid rgba(17, 17, 17, 0.1);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.12);
+  }
+  #prob-card-1 { top: 0; }
+  #prob-card-2 { top: 215px; }
+  .prob-label {
+    font-size: 32px;
+    font-weight: 600;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .prob-row {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 52px;
+    font-weight: 800;
+    color: #111111;
+  }
+  .x-pill {
+    background: #FEE2E2;
+    color: #DC2626;
+    padding: 8px 22px;
+    border-radius: 12px;
+    font-size: 40px;
+    font-weight: 900;
+  }
+
+  /* Scene 3: GPT-Ada Reveal */
+  .reveal-hero {
+    width: 760px;
+    padding: 58px 48px;
+    text-align: center;
+    margin-top: 20px;
+  }
+  .brand-circle {
+    width: 124px;
+    height: 124px;
+    border-radius: 32px;
+    background: #111111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    margin-bottom: 28px;
+  }
+  .reveal-name {
+    font-size: 88px;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    color: #111111;
+  }
+  .reveal-counter-row {
+    margin-top: 34px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 18px;
+  }
+  .reveal-num {
+    font-size: 112px;
+    font-weight: 900;
+    color: #E85D04;
+    letter-spacing: -0.04em;
+  }
+  .reveal-sub {
+    font-size: 44px;
+    font-weight: 700;
+    color: #374151;
+  }
+
+  /* Scene 4: Proof 1 — 12h Unreal + Blender Dark Editor Card */
+  .editor-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 30px;
+    background: #161B22;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .tabs { display: flex; gap: 14px; }
+  .tab {
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 28px;
+    font-weight: 700;
+    background: #21262D;
+    color: #E6EDF3;
+  }
+  .tab.active { background: #E85D04; color: #FFFFFF; }
+  .clock-pill {
+    font-family: 'Consolas', monospace;
+    font-size: 34px;
+    font-weight: 800;
+    color: #3FB950;
+    background: rgba(63, 185, 80, 0.14);
+    padding: 8px 20px;
+    border-radius: 10px;
+  }
+  .editor-body {
+    padding: 36px 34px;
+    position: relative;
+    height: 440px;
+  }
+  .prop-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 26px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: #161B22;
+    font-size: 36px;
+    font-weight: 700;
+  }
+  .ok-tag { color: #3FB950; font-family: 'Consolas', monospace; }
+  #ui-cursor {
+    position: absolute;
+    left: 120px;
+    top: 320px;
+    width: 48px;
+    height: 48px;
+    z-index: 10;
+  }
+  .editorial-foot {
+    padding: 16px 30px;
+    font-size: 24px;
+    color: #8B949E;
+    background: #0B0F14;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Scene 5: Proof 2 — RISC-V Stepped SVG Node Diagram + Terminal */
+  .diagram-wrap {
+    width: 780px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .term-card {
+    width: 780px;
+    padding: 34px 36px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 32px;
+    line-height: 1.55;
+  }
+  .term-ok {
+    display: inline-block;
+    background: rgba(63, 185, 80, 0.22);
+    color: #3FB950;
+    padding: 4px 14px;
+    border-radius: 8px;
+    font-weight: 800;
+  }
+
+  /* Scene 6: Proof 3 — Single Hero Benchmark (+30% Codex) */
+  .stat-stage {
+    width: 780px;
+    text-align: center;
+    margin-top: 100px;
+  }
+  .giant-stat {
+    font-size: 188px;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1.0;
+    color: #111111;
+  }
+  .stat-caption {
+    margin-top: 28px;
+    font-size: 56px;
+    font-weight: 700;
+    color: #374151;
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  /* Scene 7: The Catch — Clean Editorial Data Card */
+  .editorial-card {
+    width: 780px;
+    padding: 44px 46px;
+    margin-top: 10px;
+  }
+  .ed-kicker {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6B7280;
+  }
+  .ed-headline {
+    margin-top: 16px;
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #111111;
+    position: relative;
+  }
+  .hl-wrap {
+    position: relative;
+    display: inline-block;
+    padding: 2px 12px;
+    z-index: 1;
+  }
+  .hl-bg {
+    position: absolute;
+    inset: 4px 0;
+    background: #FDBA74;
+    border-radius: 8px;
+    z-index: -1;
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+  .ed-source {
+    margin-top: 24px;
+    font-size: 26px;
+    color: #6B7280;
+    font-weight: 600;
+  }
+  .compare-strip {
+    margin-top: 28px;
+    width: 780px;
+    display: flex;
+    gap: 20px;
+  }
+  .cmp-box {
+    flex: 1;
+    padding: 30px 28px;
+    border-radius: 20px;
+    background: #FFFFFF;
+    border: 1px solid rgba(17, 17, 17, 0.1);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.10);
+  }
+  .cmp-box.locked {
+    border: 2px solid #E85D04;
+  }
+  .cmp-title { font-size: 38px; font-weight: 800; color: #111111; }
+  .cmp-status { margin-top: 12px; font-size: 32px; font-weight: 700; color: #E85D04; }
+  .cmp-status.pub { color: #16A34A; }
+
+  /* Scene 8: Binary CTA + Loop Back */
+  .cta-grid {
+    width: 780px;
+    display: flex;
+    gap: 24px;
+    margin-top: 80px;
+  }
+  .choice-card {
+    flex: 1;
+    padding: 58px 30px;
+    border-radius: 24px;
+    text-align: center;
+    font-size: 62px;
+    font-weight: 900;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.14);
+  }
+  .choice-card.dark-c { background: #111111; color: #FFFFFF; }
+  .choice-card.light-c { background: #FFFFFF; color: #111111; border: 2px solid #111111; }
+  .cta-follow {
+    margin-top: 44px;
+    font-size: 46px;
+    font-weight: 700;
+    color: #374151;
+  }
+
+  /* Dynamic Kinetic Caption Layer (strictly inside safe zone) */
+  #caption-layer {
+    position: absolute;
+    left: 96px;
+    width: 822px;
+    top: 1120px;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  /* Subtle Brand Watermark anchored at bottom safe-zone edge */
+  #brand-mark {
+    position: absolute;
+    left: 96px;
+    width: 822px;
+    top: 1410px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: rgba(17, 17, 17, 0.24);
+    z-index: 15;
+  }
+</style>
+</head>
+<body>
+  <div id="bg-grid"></div>
+
+  <div id="stage">
+    <!-- SCENE 1: COLD OPEN (FRAME 1 = DARK UNREAL VIEWPORT CARD + HOOK A TEXT ONLY) -->
+    <div id="s1" class="scene">
+      <div id="s1-card" class="studio-card dark">
+        <div class="unreal-viewport">
+          <svg viewBox="0 0 780 540" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1E293B"/>
+                <stop offset="100%" stop-color="#0B1120"/>
+              </linearGradient>
+              <linearGradient id="accentGlow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E85D04"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
+              </linearGradient>
+            </defs>
+            <rect width="780" height="540" fill="url(#sky)"/>
+            <!-- 3D Perspective Terrain Grid -->
+            <g stroke="rgba(148,163,184,0.22)" stroke-width="1.5">
+              <line x1="0" y1="340" x2="780" y2="340"/>
+              <line x1="0" y1="385" x2="780" y2="385"/>
+              <line x1="0" y1="440" x2="780" y2="440"/>
+              <line x1="0" y1="505" x2="780" y2="505"/>
+              <line x1="390" y1="220" x2="40" y2="540"/>
+              <line x1="390" y1="220" x2="215" y2="540"/>
+              <line x1="390" y1="220" x2="390" y2="540"/>
+              <line x1="390" y1="220" x2="565" y2="540"/>
+              <line x1="390" y1="220" x2="740" y2="540"/>
+            </g>
+            <!-- 3D Playable Island Wireframe + Shaded Mesh -->
+            <polygon points="150,340 270,195 430,225 565,165 655,340" fill="rgba(232,93,4,0.16)" stroke="#E85D04" stroke-width="3"/>
+            <polygon points="270,195 365,285 430,225" fill="rgba(245,158,11,0.28)" stroke="#F59E0B" stroke-width="2"/>
+            <polygon points="430,225 510,305 565,165" fill="rgba(56,189,248,0.20)" stroke="#38BDF8" stroke-width="2"/>
+            <!-- 3D Transform Gizmo -->
+            <g transform="translate(390,260)">
+              <line x1="0" y1="0" x2="0" y2="-95" stroke="#22C55E" stroke-width="5"/>
+              <polygon points="0,-108 -10,-88 10,-88" fill="#22C55E"/>
+              <line x1="0" y1="0" x2="95" y2="0" stroke="#EF4444" stroke-width="5"/>
+              <polygon points="108,0 88,-10 88,10" fill="#EF4444"/>
+              <line x1="0" y1="0" x2="-68" y2="52" stroke="#3B82F6" stroke-width="5"/>
+              <circle cx="0" cy="0" r="10" fill="#FFFFFF"/>
+            </g>
+            <!-- Clean Playable FPS Indicator -->
+            <rect x="28" y="26" width="176" height="44" rx="10" fill="rgba(15,23,42,0.85)" stroke="rgba(255,255,255,0.16)"/>
+            <circle cx="52" cy="48" r="7" fill="#22C55E"/>
+            <text x="70" y="56" fill="#F8FAFC" font-size="22" font-family="Consolas, monospace" font-weight="700">PLAY · 60FPS</text>
+          </svg>
+        </div>
+      </div>
+      <div id="s1-hook" class="hook-a-text">
+        2 playable games.<br/>
+        <span class="inv-box">14 days</span>
+      </div>
+    </div>
+
+    <!-- SCENE 2: OLD PROBLEM (STACKED CARDS) -->
+    <div id="s2" class="scene">
+      <div class="stack-wrap">
+        <div id="prob-card-1" class="problem-card">
+          <div class="prob-label">Old AI Video Generators</div>
+          <div class="prob-row">
+            <span>Flat MP4 Pixels</span>
+            <span class="x-pill">✕ Rigs</span>
+          </div>
+        </div>
+        <div id="prob-card-2" class="problem-card">
+          <div class="prob-label">Static Output Only</div>
+          <div class="prob-row">
+            <span>Uneditable Clips</span>
+            <span class="x-pill">✕ Physics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 3: THE REVEAL (GPT-ADA #51) -->
+    <div id="s3" class="scene">
+      <div id="s3-card" class="studio-card reveal-hero">
+        <div class="brand-circle">
+          <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+          </svg>
+        </div>
+        <div class="reveal-name">GPT-Ada</div>
+        <div class="reveal-counter-row">
+          <span class="reveal-num" id="num-51">#0</span>
+          <span class="reveal-sub">OpenAI model in 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 4: PROOF 1 — 12H UNREAL ENGINE + BLENDER -->
+    <div id="s4" class="scene">
+      <div id="s4-card" class="studio-card dark">
+        <div class="editor-bar">
+          <div class="tabs">
+            <div class="tab active">Unreal Engine</div>
+            <div class="tab">Blender 3D</div>
+          </div>
+          <div id="clock-12h" class="clock-pill">12:00:00</div>
+        </div>
+        <div class="editor-body">
+          <div class="prop-line"><span>Persistent Run</span><span class="ok-tag">ACTIVE</span></div>
+          <div class="prop-line"><span>Character Rigs</span><span class="ok-tag">EDITABLE ✓</span></div>
+          <div id="rig-row" class="prop-line"><span>Physics &amp; Meshes</span><span class="ok-tag">EXPORT READY ✓</span></div>
+          <svg id="ui-cursor" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="4,2 4,30 12,22 20,33 25,30 17,19 29,19" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="editorial-foot">Editorial Summary · Source: OpenAI Voyager (Dec 21, 2026)</div>
+      </div>
+    </div>
+
+    <!-- SCENE 5: PROOF 2 — RISC-V CPU BOOTING LINUX IN SIMULATION -->
+    <div id="s5" class="scene">
+      <div class="diagram-wrap">
+        <svg width="780" height="230" viewBox="0 0 780 230" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="34" width="210" height="86" rx="18" fill="#111111"/>
+          <text x="125" y="88" fill="#FFFFFF" font-size="34" font-weight="800" text-anchor="middle">GPT-Ada</text>
+          <rect x="285" y="34" width="210" height="86" rx="18" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+          <text x="390" y="88" fill="#111111" font-size="32" font-weight="800" text-anchor="middle">RISC-V RTL</text>
+          <rect x="550" y="34" width="210" height="86" rx="18" fill="#E85D04"/>
+          <text x="655" y="88" fill="#FFFFFF" font-size="32" font-weight="800" text-anchor="middle">Linux Sim</text>
+          <path id="conn-path-1" d="M 230 77 L 285 77" stroke="#111111" stroke-width="5" fill="none"/>
+          <path id="conn-path-2" d="M 495 77 L 550 77" stroke="#111111" stroke-width="5" fill="none"/>
+          <path id="conn-path-3" d="M 655 120 L 655 170 L 390 170 L 390 220" stroke="#111111" stroke-width="5" fill="none"/>
+          <circle cx="390" cy="218" r="9" fill="#E85D04"/>
+        </svg>
+        <div id="s5-term" class="studio-card dark term-card">
+          <div>$ riscv-sim --spec written_spec.md</div>
+          <div style="color:#8B949E;">&gt; synthesizing custom CPU core...</div>
+          <div style="margin-top:12px;"><span id="linux-ok" class="term-ok">[ OK ] Linux Kernel Booted (Sim)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 6: PROOF 3 — SINGLE HERO BENCHMARK (+30% CODEX) -->
+    <div id="s6" class="scene">
+      <div class="stat-stage">
+        <div id="num-30" class="giant-stat">+0%</div>
+        <div id="codex-label" class="stat-caption">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:16px;background:#111111;color:#FFFFFF;font-family:Consolas,monospace;font-size:32px;font-weight:900;">&gt;_</span>
+          <span>Codex Speed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 7: THE CATCH (CLEAN EDITORIAL DATA CARD) -->
+    <div id="s7" class="scene">
+      <div id="s7-card" class="studio-card editorial-card">
+        <div class="ed-kicker">Editorial Access Summary</div>
+        <div class="ed-headline">
+          GPT-Ada is
+          <span class="hl-wrap">
+            <span id="catch-hl" class="hl-bg"></span>
+            Invite-Only
+          </span>
+          inside OpenAI Voyager.
+        </div>
+        <div class="ed-source">Source: OpenAI Voyager Announcement (Dec 21, 2026)</div>
+      </div>
+      <div id="s7-compare" class="compare-strip">
+        <div class="cmp-box locked">
+          <div class="cmp-title">GPT-Ada</div>
+          <div class="cmp-status">🔒 Invite-Only</div>
+        </div>
+        <div class="cmp-box">
+          <div class="cmp-title">GPT-6.3 Astra</div>
+          <div class="cmp-status pub">✓ Public</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 8: BINARY CTA + LOOP MORPH BACK TO FRAME 1 -->
+    <div id="s8" class="scene">
+      <div class="cta-grid">
+        <div class="choice-card dark-c cta-item">Trust it</div>
+        <div class="choice-card light-c cta-item">Pass</div>
+      </div>
+      <div class="cta-follow cta-item">Follow for daily AI.</div>
+    </div>
+  </div>
+
+  <div id="caption-layer"></div>
+  <div id="brand-mark">@eliora-h2z</div>
+
+<script>
+(async function boot() {
+  const resp = await fetch('./TIMINGS.json');
+  const timings = await resp.json();
+  const totalDur = timings.duration;
+  const bMap = {};
+  for (const b of timings.beats) bMap[b.id] = b;
+
+  const studio = window.EquityMotion.createStudioTimeline(totalDur);
+  const tl = studio.tl;
+
+  const show = (sel, t) => tl.set(sel, { autoAlpha: 1 }, t);
+  const hide = (sel, t) => tl.set(sel, { autoAlpha: 0 }, t);
+
+  // Beat 1: Cold Open (01_hook) — Frame 1 visible immediately at t=0.0
+  const b1 = bMap['01_hook'];
+  tl.set('#s1', { autoAlpha: 1 }, 0);
+  studio.punchIn('#s1-card', 0.0, { duration: Math.max(1.2, b1.duration), fromScale: 1.0, toScale: 1.06, ease: 'power1.out' });
+
+  // Beat 2: Old Problem (02_problem) — hardCut + stacked cards
+  const b2 = bMap['02_problem'];
+  hide('#s1', b2.start);
+  show('#s2', b2.start);
+  studio.cardStackIn('#prob-card-1', b2.start, { duration: 0.42, fromY: 140, rotation: -1.5 });
+  studio.cardStackIn('#prob-card-2', b2.start + Math.min(1.5, b2.duration * 0.48), { duration: 0.44, fromY: 160, rotation: 1.2 });
+
+  // Beat 3: Reveal (03_reveal) — shatterBreak + GPT-Ada #51
+  const b3 = bMap['03_reveal'];
+  studio.shatterBreak('#s2', Math.max(b2.end, b3.start - 0.16), { duration: 0.28 });
+  show('#s3', b3.start);
+  studio.springPop('#s3-card', b3.start, { duration: 0.48, fromScale: 0.78, yOffset: 40 });
+  studio.numberCount('#num-51', b3.start + 0.55, { duration: 0.85, from: 0, to: 51, prefix: '#' });
+
+  // Beat 4: Proof 1 — 12h Unreal + Blender (zoomToHighlight + cursor)
+  const b4 = bMap['04_proof_3d'];
+  hide('#s3', b4.start);
+  show('#s4', b4.start);
+  studio.springPop('#s4-card', b4.start, { duration: 0.36, fromScale: 0.94, yOffset: 24 });
+  tl.to('#ui-cursor', { x: 460, y: -62, duration: 1.2, ease: 'power2.inOut' }, b4.start + 1.1);
+  studio.zoomToHighlight('#s4-card', b4.start + 2.2, { duration: 0.6, toScale: 1.08, toY: -18 });
+
+  // Beat 5: Proof 2 — RISC-V CPU Booting Linux (drawConnector + zoom)
+  const b5 = bMap['05_proof_riscv'];
+  hide('#s4', b5.start);
+  show('#s5', b5.start);
+  studio.drawConnector('#conn-path-1', b5.start + 0.15, { duration: 0.45 });
+  studio.drawConnector('#conn-path-2', b5.start + 0.65, { duration: 0.45 });
+  studio.drawConnector('#conn-path-3', b5.start + 1.15, { duration: 0.65 });
+  studio.zoomToHighlight('#s5-term', b5.start + 2.0, { duration: 0.55, toScale: 1.07 });
+
+  // Beat 6: Proof 3 — Single Hero Benchmark +30% Codex (single cameraPan left)
+  const b6 = bMap['06_proof_codex'];
+  studio.cameraPan('#s5', '#s6', b6.start, { duration: 0.42, direction: 'left' });
+  tl.to('#bg-grid', { x: -110, duration: 0.42, ease: 'power3.inOut' }, b6.start);
+  studio.numberCount('#num-30', b6.start + 0.25, { duration: 0.9, from: 0, to: 30, prefix: '+', suffix: '%' });
+  studio.springPop('#codex-label', b6.start + 0.6, { duration: 0.42, fromScale: 0.85, yOffset: 20 });
+
+  // Beat 7: The Catch (hardCut after 0.32s music dropout + impactShake + highlightSweep)
+  const b7 = bMap['07_catch'];
+  hide('#s6', b7.start);
+  show('#s7', b7.start);
+  studio.impactShake('#s7-card', b7.start, { intensity: 9, duration: 0.22 });
+  studio.highlightSweep('#catch-hl', b7.start + 1.35, { duration: 0.45 });
+  studio.cardStackIn('#s7-compare', b7.start + b7.duration * 0.52, { duration: 0.45, fromY: 90, rotation: 0 });
+
+  // Beat 8: Binary CTA + Visual Loop Morph Back to Frame 1
+  const b8 = bMap['08_cta'];
+  hide('#s7', b8.start);
+  show('#s8', b8.start);
+  studio.whipSlide('#s8', b8.start, { duration: 0.34, fromX: 0, fromY: -220 });
+  studio.staggerBullets('.cta-item', b8.start + 0.35, { duration: 0.38, stagger: 0.28, yOffset: 28 });
+
+  // Final 0.65s: Seamless visual loop back to Frame 1 anchor
+  const loopT = Math.max(b8.end, totalDur - 0.65);
+  hide('#s8', loopT);
+  tl.set('#s1', { autoAlpha: 1 }, loopT);
+  tl.fromTo('#s1-card', { scale: 0.94, autoAlpha: 0.7 }, { scale: 1.0, autoAlpha: 1, duration: 0.55, ease: 'power2.out' }, loopT);
+
+  // Dynamic Kinetic Typography (v2.0) synced to TIMINGS.json
+  const captionPages = window.EquityCaptions.buildCaptionPages(timings.words, {
+    maxWordsPerPage: 4,
+    maxCharsPerPage: 28,
+    breakOnSilenceAfterMilliseconds: 220,
+  });
+
+  studio.mountRenderHook(function onFrame(t) {
+    // Suppress duplicate caption on Frame 1 (Hook A is already hero text) and final loop settle
+    if (t < b2.start || t >= loopT) {
+      const capEl = document.getElementById('caption-layer');
+      capEl.innerHTML = '';
+      capEl.style.opacity = '0';
+      return;
+    }
+    const activeBeat = timings.beats.find(b => t >= b.start && t <= b.end + 0.12);
+    window.EquityCaptions.renderKineticPhrase(
+      '#caption-layer',
+      captionPages,
+      t,
+      '',
+      {
+        theme: 'light',
+        fontSize: 68,
+        boldWords: ['flat', 'pixels', 'zero', 'rigs', 'physics', 'gpt-ada', 'fifty-first', 'twelve', 'editable', 'risc-v', 'cpu', 'linux', 'thirty', 'percent', 'catch', 'invite-only', 'voyager', 'astra', 'trust', 'pass'],
+        italicWords: ['simulation', 'public', 'daily'],
+        boxWords: ['gpt-ada', 'invite-only', 'linux', 'thirty'],
+        accentWords: ['fifty-first', 'twelve', 'trust', 'pass'],
+        accentColor: '#E85D04',
+      }
+    );
+  });
+})();
+</script>
+</body>
+</html>

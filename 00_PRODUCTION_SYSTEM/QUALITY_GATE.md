@@ -1,25 +1,22 @@
-# Quality Gate (Hard Checks Before Export)
+# Quality Gate v2.1 (Evidence-Only Hard Checks — Zero Self-PASS)
 
-Run this gate against `00_PRODUCTION_SYSTEM/MASTER_PRODUCTION_STANDARD.md` and the per-video approved `BRIEF.md` before finalizing any export in `05_exports/`.
+Run against `00_PRODUCTION_SYSTEM/MASTER_PRODUCTION_STANDARD.md` (v2.1) and `EVIDENCE_QC_AND_BUDGET.md`. Every item starts as `PENDING_EVIDENCE` and flips to `PASS` **only when concrete render/measurement proof is attached**.
 
-## 1. Story, Evidence & Rights Checks
-- [ ] Approved Gate 1 research packet exists in `02_references/research/`; all claims and source URLs match it.
-- [ ] **Hook Visual Promise (`0:00–0:02`):** Opens on the most visually surprising, unmistakably relevant subject, action, or contradiction—not a generic title card or unrelated clip.
-- [ ] **Beat-to-Proof Fit:** Every visual proves or advances the exact line being spoken (no decorative detours or back-to-back identical charts without new story turns).
-- [ ] **Rights & Source Hygiene:** Every external asset has a logged `rights_status` (`press_kit_permitted`, `open_license_mit_cc`, `original_capture`, `permission_verified`, or `editorial_screenshot_fallback`), credited in `SHORT_INFO.md`. **Zero** third-party commentary YouTuber faces, voices, or clips.
-- [ ] **Selective AI Restraint:** Photorealistic AI visuals are `0–3` max and used only where no real visual exists and the beat genuinely needs one.
-- [ ] **1-Second Mobile Readability:** Screenshots/diagrams highlight one clear fact (`>= 36–48px` on `1080×1920`, crisp dark `#111111` ink, `mix-blend-mode: multiply` highlights, `>= 40px` word-edge margin).
-- [ ] **Payoff Ending:** Lands a genuine implication or sharp question, not a hollow summary card.
+## 1. Pre-Build Story, Merge Gate & Rights Checks (Gate 1)
+- [ ] **Merge Gate Completed:** Route 2 topic demand + Route 1 visual grammar (`G1 / G2 / G3`) + `FACELESS_RULES.md` R1–R12 + active `experiments.json` single variable logged.
+- [ ] **20-Video Anti-Sameness Audit:** Title, hook structure, visual grammar, transition set, music track, and CTA verified distinct against last 20 planned/published videos.
+- [ ] **Max 3 Proofs (`40–44s`):** Strictly `<= 3` proofs total (or 2 proofs + 1 single benchmark). Zero feature-list bloat.
+- [ ] **Frame 1 Cleanliness:** Focal visual + Hook text ONLY (zero duplicate top tag or card header).
+- [ ] **Claim & Rights Ledger Complete:** Every claim/number has primary Source URL, date, exact allowed wording, proof asset, and confidence (`No source = remove claim`). Music, SFX, font, logo, and screenshot rights logged + YouTube AI disclosure set. Recreated UI does not imitate an official alert/notice.
 
-## 2. Motion, Captions, Voice & Audio Checks
-- [ ] **Brand Framing & Zero Blank Text-Card Walls:** Warm editorial palette (`#F6F1EA` / `#F3ECE4`), zero pink haze over video, zero flat `#FFFFFF` flashes, zero small `980×800px` floating boxes, zero raw Three.js primitives, and **zero multi-second plain-cream text-only walls** (use graphical visual intros like maps/switches, real official YouTube demo backdrops, and colorful brand/app logo popups synced word-by-word whenever naming apps/brands).
-- [ ] **Motivated Motion (`_lib/motion.js`):** Seekable GSAP timeline; camera moves (push, pan, track, ramp) follow the focal subject and settle cleanly; direct cuts and intentional stillness are allowed—no artificial effect spam.
-- [ ] **Dynamic `72–96px` Captions (`_lib/captions.js`) & Safe Zones:** Word/phrase-synced 1–3 word captions stay inside `top >= 18.5%`, `bottom >= 24.5%`, `sides >= 9%`, with zero overlap at peak scale, zero duplication of visible hero titles, and stay active all the way through the closing CTA line.
-- [ ] **Bold Voice Performance (Elora):** Full voiceover listened to and verified for loud, forward, confident presence (`2.5–4 kHz` vocal presence EQ + `-22` to `-25 dB` BGM ducking under speech), natural per-line `speed` (`0.98–1.12`) & `emphasis`, and clean pronunciation.
-- [ ] **Intentional Sound Mix:** Sleek modern BGM (BANNED: `duru-ai-ep2-music.mp3`, `duru-reacts.mp3`), selective purposeful SFX (`sfx: null` allowed; `>= 80 ms` spacing; sync-offset aligned), `~ -14.0 LUFS` integrated, `<= -0.9 dBTP`, and audible dynamic contrast (`LRA >= 2.5 LU` recommended).
+## 2. Draft Visual, Typography & Motion Evidence (Gate 2)
+- [ ] **5-Point Contact Sheet (`0s, 1s, 3s, midpoint, final`) Attached:** Zero clipped cards, zero leftover cropped source text, zero 50/50 beige split-screen dead zones, zero looped clips, final frame loops cleanly to Frame 1.
+- [ ] **Safe-Zone Overlay Attached:** Red YouTube Shorts UI mask (`top 16%`, `bottom 22%`, `right 14%`, `left 8%`) shows `0` text/card overlap.
+- [ ] **`390px` Phone-Size Caption Preview Attached:** Kinetic typography (`_lib/captions.js` v2.0, `>= 68px` on 1080w canvas, zero pill clutter) is effortlessly readable at mobile width.
+- [ ] **Varied Transitions & 1.5–2.5s Cadence (`_lib/motion.js` v2.0):** Mixed grammar-matched transitions (never `cameraPan left` every beat); `qa_gate.py --draft` confirms `0` black frames, `0` freezes, `first_1s_mean_diff >= 1.0`, `longest_low_motion_run_s <= 2.5s`.
 
-## 3. Whole-Video Proxy, Numeric QA Gate & Technical Delivery Checks
-- [ ] **Numeric QA Gate (`qa_gate.py`) PASS:** `python 00_PRODUCTION_SYSTEM/qa_gate.py <video.mp4>` returns `PASS` in `qa_gate.json` (`0` black frames, `0` freezes, `near_static_pct <= 20%`, `low_motion_pct <= 45%`, `longest_low_motion_run_s <= 2.5s`, `first_1s_mean_diff >= 1.0`, `LUFS` & `dBTP` in range).
-- [ ] **Pre-Render `--draft` Proxy Inspected:** Whole-video low-res proxy (`render_video.py --draft`) watched at normal speed + dense contact sheet (`1–2s` intervals + every scene boundary + final `1.5s` payoff frame of every video clip) verified before final render.
-- [ ] **Final MP4 Inspected:** Exact final MP4 verified for `1080×1920` (Shorts) / `1920×1080` (Long), `60 fps` (or `30 fps` documentary), `yuv420p` TV range + explicit BT.709 tags, `AAC 48 kHz` stereo, and `qa_gate.json` PASS.
-- [ ] **Export Bundle & Storage Hygiene:** `05_exports/shorts/YYYY-MM-DD/` contains `<slug>.mp4`, `thumbnail.png` (`>= 40px` word-edge margins), and `SHORT_INFO.md`; temp clips deleted and `auto_cleanup.py --keep 5` + `04_projects/` pruned to 5 (`< 10 GB` total).
+## 3. Measured Audio, Sync & Storage Evidence (Gate 2 & Export)
+- [ ] **Isolated Voice & Music LUFS Attached:** `voice.wav` (`-14.5` to `-13.5 LUFS`), `bgm_ducked.wav` (`-36` to `-39 LUFS`, `22–25 dB` below voice), final mix (`-14.0 ± 0.5 LUFS`, `LRA >= 2.5 LU`, True Peak `<= -1.0 dBTP`).
+- [ ] **Pause & Dropout `silencedetect` Attached:** Verified `>= 0.25s` voice pause before Reveal and `>= 0.30s` hard music dropout before Catch (zero digital clicks).
+- [ ] **Caption Sync & Phone Intelligibility Attached:** Max word sync drift `<= 50 ms`; `250 Hz–6 kHz` phone-speaker check confirms crisp, unmasked Elora voice.
+- [ ] **Render & Storage Budget Verified:** Draft `<= 45s` & `<= 8 MB`; Final 60fps BT.709 MP4 `<= 180s` & `<= 40 MB`; `assets/ <= 120 MB`; `auto_cleanup.py --keep 5` keeps workspace strictly `< 10 GB`.

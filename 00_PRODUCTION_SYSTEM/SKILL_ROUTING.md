@@ -1,31 +1,14 @@
-# Skill Routing and Efficient Tool Policy
+# Skill Routing & Tool Policy v2.1 (Closed-Loop Studio)
 
-## Use the existing lightweight stack
+| Loop Stage / Need | Use | Do NOT Add / Do NOT Do |
+| :--- | :--- | :--- |
+| **Stage 0: Analytics & 20-Video Audit** | `youtube-analytics-agent` (`py -3.11`), `07_youtube_analytics/data/videos.json`, `experiments.json` | Guessing performance or repeating the last video's grammar/hook |
+| **Stage 1–2: Dual-Route Research** | `research` (`ROUTE_1_VISUAL_QUALITY.md` + `ROUTE_2_AI_CONTENT_NEWS.md` strictly isolated during research) | Mixing visual-craft refs with AI-news demand refs before the Merge Gate |
+| **Stage 3: Merge Gate & Storyboard** | `gate-reviewer-agent` (Gate 1) + User `APPROVE` | Building `segments.json` or `index.html` before Merge Gate + Claim/Rights Ledger + `APPROVE` |
+| **Stage 4a: Unified Motion & Audio Build** | `video-studio-director`, `04_projects/_lib/motion.js` (v2.0), `captions.js` (v2.0), `music` (`tts_kokoro.py`), `ffmpeg-skill` | 50/50 beige split-screens, raw Three.js primitives, scraped clips with edge text, banned BGM tracks |
+| **Stage 4b: Evidence-Only Draft QC** | `gate-reviewer-agent` (Gate 2) + `qa_gate.py --draft` + `EVIDENCE_QC_AND_BUDGET.md` | Self-marking `PASS` without contact sheet, safe-zone mask, 390px preview, and measured LUFS |
+| **Stage 5–6: Critic & Post-Publish Loop** | `reel-critic-agent`, `learn`, `youtube-analytics-agent` (`--register`) | Ending at export without logging all 13 experiment fields into `experiments.json` |
 
-| Need | Use | Do not add |
-|---|---|---|
-| Project orchestration | `video-studio-director` | A second orchestration framework |
-| Reference DNA & research | `reference-dna-extractor`, `research`, `watch`, `ffmpeg-skill` | Full-channel downloads or ML analysis models |
-| Autonomous Gate 1 & 2 Review | `gate-reviewer-agent` | Manual user wait loops (unless user says `"manual gates"`) |
-| Real media preparation | `media-use`, `ffmpeg-skill`, permitted source capture (`3–6` official demo clips, `15–25s` total) | Generated stand-ins or third-party commentary YouTuber clips |
-| Editorial animation | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, HTML/CSS/GSAP | Raw Three.js primitives for reported/creator reels |
-| Motion planning | `shot-director` | Random camera motions |
-| Sound | `music` plus existing local BGM/SFX (`-14` to `-19 dB` synced crisp SFX) | New audio models or large music packs |
-| Post-export QA & Learning | `reel-critic-agent`, `webapp-testing`, `ffmpeg-skill`, `learn` | Self-grading / render-and-hope workflows |
-
-## External project policy
-
-The workspace does not clone or install repositories by default. Study external projects only when they solve a demonstrated problem:
-
-- [FFmpeg](https://github.com/FFmpeg/FFmpeg) remains the export, inspection and metadata tool.
-- [Motion Canvas](https://github.com/motion-canvas/motion-canvas) is a useful reference for voice-synchronised 2D motion graphics, but is not required here.
-- [Remotion](https://github.com/remotion-dev/remotion) is a programmatic-video option, but must not be added unless the current HyperFrames pipeline cannot meet a specific requirement; it adds a React/Node dependency surface.
-
-Before any new tool: document the problem, estimated installed size, licence, and removal plan. Reject it if it requires a local LLM/model, duplicates an installed capability, or risks the 10 GB limit.
-
-## Storage budget
-
-- Keep the workspace below 10 GB.
-- Keep only five final short bundles and five final long-form bundles unless the user asks otherwise.
-- Delete temporary clip slices, decoded frame sequences, test renders and browser caches after a verified final export.
-- Never install local LLMs, Whisper, ONNX stem separation, Blender asset packs, or bulk reference libraries.
+## Storage & Tooling Guardrails
+- Keep total workspace strictly **`< 10 GB`** (`auto_cleanup.py --keep 5`; per-project `assets/ <= 120 MB`; draft `<= 8 MB`; final Short `<= 40 MB`).
+- Never install local LLMs, Whisper, ONNX stem separation, Blender packs, or bulk channel downloads.

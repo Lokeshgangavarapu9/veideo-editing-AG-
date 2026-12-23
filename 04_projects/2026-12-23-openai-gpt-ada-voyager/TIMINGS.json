@@ -1,0 +1,862 @@
+{
+  "duration": 54.061,
+  "beats": [
+    {
+      "id": "01_hook",
+      "start": 0.15,
+      "end": 6.313,
+      "duration": 6.163,
+      "pause_after": 0.1,
+      "text": "OpenAI just dropped a secret AI that built two playable Unreal Engine games in two weeks.",
+      "emphasis": [
+        "secret",
+        "two",
+        "playable",
+        "Unreal",
+        "Engine"
+      ],
+      "on_screen_text": "",
+      "camera": "punchIn",
+      "music_state": "bed_normal"
+    },
+    {
+      "id": "02_voyager_51",
+      "start": 6.413,
+      "end": 12.737,
+      "duration": 6.324,
+      "pause_after": 0.14,
+      "text": "It's called GPT-Ada\u2014OpenAI's fifty-first model this year\u2014and it doesn't just fake pixels.",
+      "emphasis": [
+        "GPT-Ada",
+        "fifty-first",
+        "fake",
+        "pixels"
+      ],
+      "on_screen_text": "51 MODELS IN 2026",
+      "camera": "numberCount",
+      "music_state": "bed_ducked"
+    },
+    {
+      "id": "03_editable_3d",
+      "start": 12.877,
+      "end": 20.491,
+      "duration": 7.614,
+      "pause_after": 0.28,
+      "text": "It opens Unreal Engine and Blender for twelve straight hours, handing you editable 3D worlds with real rigs and physics.",
+      "emphasis": [
+        "Unreal",
+        "Engine",
+        "Blender",
+        "twelve",
+        "editable",
+        "3D"
+      ],
+      "on_screen_text": "",
+      "camera": "cursorFollowPan",
+      "music_state": "bed_ducked"
+    },
+    {
+      "id": "04_hardware_robot",
+      "start": 20.771,
+      "end": 32.002,
+      "duration": 11.231,
+      "pause_after": 0.14,
+      "text": "And it goes beyond games. GPT-Ada designed a RISC-V CPU that booted Linux in simulation\u2014and trained a robot to play all fifty-nine piano notes in twenty minutes.",
+      "emphasis": [
+        "RISC-V",
+        "CPU",
+        "Linux",
+        "fifty-nine",
+        "twenty",
+        "minutes"
+      ],
+      "on_screen_text": "",
+      "camera": "impactShake",
+      "music_state": "silence_drop"
+    },
+    {
+      "id": "05_codex_physics",
+      "start": 32.142,
+      "end": 39.713,
+      "duration": 7.571,
+      "pause_after": 0.14,
+      "text": "It boosted Codex speed by thirty percent, hit ninety-one percent on MirrorCode, and helped physicists model quantum particles.",
+      "emphasis": [
+        "Codex",
+        "thirty",
+        "percent",
+        "ninety-one",
+        "MirrorCode",
+        "quantum"
+      ],
+      "on_screen_text": "+30% CODEX \u00b7 91% MIRRORCODE",
+      "camera": "highlightSweep",
+      "music_state": "bed_ducked"
+    },
+    {
+      "id": "06_catch_cta",
+      "start": 39.853,
+      "end": 53.231,
+      "duration": 13.377,
+      "pause_after": 0.18,
+      "text": "The catch? You can't use it yet. GPT-Ada is invite-only inside OpenAI Voyager\u2014while everyone else stays on GPT-6.3 Astra. Would you trust an AI to ship your next game or chip?",
+      "emphasis": [
+        "catch",
+        "can't",
+        "use",
+        "invite-only",
+        "Voyager",
+        "trust"
+      ],
+      "on_screen_text": "INVITE-ONLY: OPENAI VOYAGER",
+      "camera": "punchIn",
+      "music_state": "riser_build"
+    }
+  ],
+  "words": [
+    {
+      "word": "OpenAI",
+      "start": 0.206,
+      "end": 0.833,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "just",
+      "start": 0.833,
+      "end": 1.091,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "dropped",
+      "start": 1.091,
+      "end": 1.582,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "a",
+      "start": 1.582,
+      "end": 1.767,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "secret",
+      "start": 1.767,
+      "end": 2.234,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "AI",
+      "start": 2.234,
+      "end": 2.443,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "that",
+      "start": 2.443,
+      "end": 2.701,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "built",
+      "start": 2.701,
+      "end": 2.982,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "two",
+      "start": 2.982,
+      "end": 3.216,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "playable",
+      "start": 3.216,
+      "end": 3.731,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "Unreal",
+      "start": 3.731,
+      "end": 4.198,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "Engine",
+      "start": 4.198,
+      "end": 4.826,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "games",
+      "start": 4.826,
+      "end": 5.268,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "in",
+      "start": 5.268,
+      "end": 5.478,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "two",
+      "start": 5.478,
+      "end": 5.711,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "weeks.",
+      "start": 5.711,
+      "end": 6.049,
+      "beat_id": "01_hook"
+    },
+    {
+      "word": "It's",
+      "start": 6.453,
+      "end": 6.719,
+      "beat_id": "02_voyager_51"
+    },
+    {
+      "word": "called",
+      "start": 6.719,
+      "end": 7.249,
+      "beat_id": "02_voyager_51"
+    },
+    {
+      "word": "GPT-Ada\u2014OpenAI's",
+      "start": 7.249,
+      "end": 8.337,
+      "beat_id": "02_voyager_51"
+    },
+    {
+      "word": "fifty-first",
+      "start": 8.337,
+      "end": 9.161,
+      "beat_id": "02_voyager_51"
+    },
+    {
+      "word": "model",
+      "start": 9.161,
+      "end": 9.664,
+      "beat_id": "02_voyager_51"
+    },
+    {
+      "word": "this",
+      "start": 9.664,
+      "end": 9.956,
+      "beat_id": "02_voyager_51"
+    },
+    {
+      "word": "year\u2014and",
+      "start": 9.956,
+      "end": 10.514,
+      "beat_id": "02_voyager_51"
+    },
+    {
+      "word": "it",
+      "start": 10.514,
+      "end": 10.752,
+      "beat_id": "02_voyager_51"
+    },
+    {
+      "word": "doesn't",
+      "start": 10.752,
+      "end": 11.099,
+      "beat_id": "02_voyager_51"
+    },
+    {
+      "word": "just",
+      "start": 11.099,
+      "end": 11.392,
+      "beat_id": "02_voyager_51"
+    },
+    {
+      "word": "fake",
+      "start": 11.392,
+      "end": 11.868,
+      "beat_id": "02_voyager_51"
+    },
+    {
+      "word": "pixels.",
+      "start": 11.868,
+      "end": 12.462,
+      "beat_id": "02_voyager_51"
+    },
+    {
+      "word": "It",
+      "start": 12.925,
+      "end": 13.129,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "opens",
+      "start": 13.129,
+      "end": 13.562,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "Unreal",
+      "start": 13.562,
+      "end": 14.018,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "Engine",
+      "start": 14.018,
+      "end": 14.632,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "and",
+      "start": 14.632,
+      "end": 14.86,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "Blender",
+      "start": 14.86,
+      "end": 15.34,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "for",
+      "start": 15.34,
+      "end": 15.568,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "twelve",
+      "start": 15.568,
+      "end": 16.024,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "straight",
+      "start": 16.024,
+      "end": 16.37,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "hours,",
+      "start": 16.37,
+      "end": 16.674,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "handing",
+      "start": 16.674,
+      "end": 17.154,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "you",
+      "start": 17.154,
+      "end": 17.382,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "editable",
+      "start": 17.382,
+      "end": 18.2,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "3D",
+      "start": 18.2,
+      "end": 18.405,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "worlds",
+      "start": 18.405,
+      "end": 18.704,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "with",
+      "start": 18.704,
+      "end": 18.955,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "real",
+      "start": 18.955,
+      "end": 19.207,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "rigs",
+      "start": 19.207,
+      "end": 19.459,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "and",
+      "start": 19.459,
+      "end": 19.687,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "physics.",
+      "start": 19.687,
+      "end": 20.222,
+      "beat_id": "03_editable_3d"
+    },
+    {
+      "word": "And",
+      "start": 20.843,
+      "end": 21.079,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "it",
+      "start": 21.079,
+      "end": 21.291,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "goes",
+      "start": 21.291,
+      "end": 21.551,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "beyond",
+      "start": 21.551,
+      "end": 21.859,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "games.",
+      "start": 21.859,
+      "end": 22.363,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "GPT-Ada",
+      "start": 22.363,
+      "end": 22.835,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "designed",
+      "start": 22.835,
+      "end": 23.518,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "a",
+      "start": 23.518,
+      "end": 23.705,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "RISC-V",
+      "start": 23.705,
+      "end": 23.989,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "CPU",
+      "start": 23.989,
+      "end": 24.225,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "that",
+      "start": 24.225,
+      "end": 24.485,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "booted",
+      "start": 24.485,
+      "end": 24.956,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "Linux",
+      "start": 24.956,
+      "end": 25.403,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "in",
+      "start": 25.403,
+      "end": 25.615,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "simulation\u2014and",
+      "start": 25.615,
+      "end": 26.744,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "trained",
+      "start": 26.744,
+      "end": 27.24,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "a",
+      "start": 27.24,
+      "end": 27.427,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "robot",
+      "start": 27.427,
+      "end": 27.874,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "to",
+      "start": 27.874,
+      "end": 28.086,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "play",
+      "start": 28.086,
+      "end": 28.346,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "all",
+      "start": 28.346,
+      "end": 28.581,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "fifty-nine",
+      "start": 28.581,
+      "end": 29.451,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "piano",
+      "start": 29.451,
+      "end": 29.898,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "notes",
+      "start": 29.898,
+      "end": 30.345,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "in",
+      "start": 30.345,
+      "end": 30.557,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "twenty",
+      "start": 30.557,
+      "end": 31.028,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "minutes.",
+      "start": 31.028,
+      "end": 31.743,
+      "beat_id": "04_hardware_robot"
+    },
+    {
+      "word": "It",
+      "start": 32.177,
+      "end": 32.357,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "boosted",
+      "start": 32.357,
+      "end": 32.78,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "Codex",
+      "start": 32.78,
+      "end": 33.161,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "speed",
+      "start": 33.161,
+      "end": 33.403,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "by",
+      "start": 33.403,
+      "end": 33.583,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "thirty",
+      "start": 33.583,
+      "end": 33.985,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "percent,",
+      "start": 33.985,
+      "end": 34.433,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "hit",
+      "start": 34.433,
+      "end": 34.634,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "ninety-one",
+      "start": 34.634,
+      "end": 35.375,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "percent",
+      "start": 35.375,
+      "end": 35.798,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "on",
+      "start": 35.798,
+      "end": 35.978,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "MirrorCode,",
+      "start": 35.978,
+      "end": 36.765,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "and",
+      "start": 36.765,
+      "end": 36.966,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "helped",
+      "start": 36.966,
+      "end": 37.368,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "physicists",
+      "start": 37.368,
+      "end": 37.992,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "model",
+      "start": 37.992,
+      "end": 38.373,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "quantum",
+      "start": 38.373,
+      "end": 38.796,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "particles.",
+      "start": 38.796,
+      "end": 39.447,
+      "beat_id": "05_codex_physics"
+    },
+    {
+      "word": "The",
+      "start": 39.9,
+      "end": 40.168,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "catch?",
+      "start": 40.168,
+      "end": 40.555,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "You",
+      "start": 40.555,
+      "end": 40.823,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "can't",
+      "start": 40.823,
+      "end": 41.118,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "use",
+      "start": 41.118,
+      "end": 41.57,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "it",
+      "start": 41.57,
+      "end": 41.81,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "yet.",
+      "start": 41.81,
+      "end": 42.142,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "GPT-Ada",
+      "start": 42.142,
+      "end": 42.677,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "is",
+      "start": 42.677,
+      "end": 42.917,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "invite-only",
+      "start": 42.917,
+      "end": 43.932,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "inside",
+      "start": 43.932,
+      "end": 44.651,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "OpenAI",
+      "start": 44.651,
+      "end": 45.371,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "Voyager\u2014while",
+      "start": 45.371,
+      "end": 46.441,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "everyone",
+      "start": 46.441,
+      "end": 47.4,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "else",
+      "start": 47.4,
+      "end": 47.88,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "stays",
+      "start": 47.88,
+      "end": 48.203,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "on",
+      "start": 48.203,
+      "end": 48.443,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "GPT-6.3",
+      "start": 48.443,
+      "end": 48.766,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "Astra.",
+      "start": 48.766,
+      "end": 49.337,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "Would",
+      "start": 49.337,
+      "end": 49.66,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "you",
+      "start": 49.66,
+      "end": 49.928,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "trust",
+      "start": 49.928,
+      "end": 50.251,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "an",
+      "start": 50.251,
+      "end": 50.491,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "AI",
+      "start": 50.491,
+      "end": 50.73,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "to",
+      "start": 50.73,
+      "end": 50.97,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "ship",
+      "start": 50.97,
+      "end": 51.266,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "your",
+      "start": 51.266,
+      "end": 51.561,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "next",
+      "start": 51.561,
+      "end": 51.856,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "game",
+      "start": 51.856,
+      "end": 52.336,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "or",
+      "start": 52.336,
+      "end": 52.576,
+      "beat_id": "06_catch_cta"
+    },
+    {
+      "word": "chip?",
+      "start": 52.576,
+      "end": 52.935,
+      "beat_id": "06_catch_cta"
+    }
+  ]
+}

@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """
-Phase 1 Own-Channel YouTube Analytics Runner (Elora / @eliora-h2z)
+Own-Channel YouTube Analytics Runner (Phases 1 & 3 — Elora / @eliora-h2z)
 
 Features:
 - Separate OAuth token file (token_analytics.json) outside the git repo so upload login is never overwritten.
-- Strictly read-only scopes: youtube.readonly + yt-analytics.readonly (no monetary scope in Phase 1).
-- Registers uploaded video_id + qa_gate.json fingerprint + hook_variant into data/videos.json.
-- Automatic pending-checkpoint runner (72h / 7d / 28d) for Stage 0 pre-flight.
-- Fetches Data API v3 counters + Analytics API v2 core metrics + automated 100-bucket Audience Retention
-  curve (elapsedVideoTimeRatio -> audienceWatchRatio, relativeRetentionPerformance) + traffic sources.
-- Never prints secret values, never uses engagedViews/views as Viewed-vs-Swiped-Away, and never guesses
-  Studio-only metrics.
+- Strictly read-only scopes: youtube.readonly + yt-analytics.readonly (optional yt-analytics-monetary.readonly
+  ONLY when monetary_enabled=true in config/settings.json after YPP approval).
+- --sync-channel: imports already-published Shorts (<= 180s) from @eliora-h2z uploads playlist into data/videos.json
+  without overwriting existing qa_gate, hook_variant, experiment tags, or completed_checkpoints.
+- --register: registers a newly uploaded video_id with qa_gate.json fingerprint, hook_variant, and Phase 3 experiment tag.
+- --check-pending: fetches any due 72h / 7d / 28d snapshots + automated 100-bucket Audience Retention curves
+  (elapsedVideoTimeRatio -> audienceWatchRatio, relativeRetentionPerformance) + traffic sources (+ optional YPP revenue).
+- Never prints secret values, never uses engagedViews/views as Viewed-vs-Swiped-Away, and never guesses Studio-only metrics.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -28,6 +30,24 @@ ANALYTICS_DIR = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ANALYTICS_DIR / "config" / "settings.json"
 VIDEOS_PATH = ANALYTICS_DIR / "data" / "videos.json"
 DB_PATH = ANALYTICS_DIR / "data" / "analytics.db"
+
+ISO_DURATION_RE = re.compile(
+    r"^PT(?:(?P<h>\d+)H)?(?:(?P<m>\d+)M)?(?:(?P<s>\d+)S)?$"
+)
+
+
+def parse_iso_duration_seconds(duration_str: str) -> Optional[int]:
+    if not duration_str:
+        return None
+    m = ISO_DURATION_RE.match(duration_str.strip())
+    if not m:
+        return None
+    return int(m.group("h") or 0) * 3600 + int(m.group("m") or 0) * 60 + int(m.group("s") or 0)
+
+
+def slugify(text: str) -> str:
+    s = re.sub(r"[^a-zA-Z0-9]+", "-", (text or "").lower()).strip("-")
+    return s[:48] or "short"
 
 
 def load_settings() -> Dict[str, Any]:
@@ -40,6 +60,18 @@ def resolve_secret_paths(settings: Dict[str, Any]) -> tuple[Path, Path]:
     client_secret = secrets_dir / settings["client_secret_file"]
     token_file = secrets_dir / settings["token_file"]
     return client_secret, token_file
+
+
+def get_active_scopes(settings: Dict[str, Any]) -> List[str]:
+    scopes = list(settings["scopes"])
+    if settings.get("monetary_enabled"):
+        m_scope = settings.get(
+            "monetary_scope",
+            "https://www.googleapis.com/auth/yt-analytics-monetary.readonly",
+        )
+        if m_scope not in scopes:
+            scopes.append(m_scope)
+    return scopes
 
 
 def init_db() -> sqlite3.Connection:
@@ -88,6 +120,17 @@ def init_db() -> sqlite3.Connection:
             estimated_minutes_watched REAL,
             PRIMARY KEY (video_id, checkpoint, source_type)
         );
+
+        CREATE TABLE IF NOT EXISTS monetary_snapshots (
+            video_id TEXT NOT NULL,
+            checkpoint TEXT NOT NULL,
+            fetched_at TEXT NOT NULL,
+            estimated_revenue REAL,
+            estimated_ad_revenue REAL,
+            cpm REAL,
+            playback_based_cpm REAL,
+            PRIMARY KEY (video_id, checkpoint)
+        );
         """
     )
     conn.commit()
@@ -113,7 +156,8 @@ def get_credentials(settings: Dict[str, Any], interactive: bool = False):
     from google.oauth2.credentials import Credentials
     from google_auth_oauthlib.flow import InstalledAppFlow
 
-    scopes = list(settings["scopes"])
+    py_cmd = settings.get("python_cmd", "py -3.11")
+    scopes = get_active_scopes(settings)
     client_secret, token_file = resolve_secret_paths(settings)
     creds = None
 
@@ -128,7 +172,7 @@ def get_credentials(settings: Dict[str, Any], interactive: bool = False):
             print(
                 f"ERROR: Token refresh failed ({exc}). "
                 "If your Google Cloud OAuth app is in Testing mode, refresh tokens expire every 7 days. "
-                "Run `python 07_youtube_analytics/scripts/own_report.py --auth` to re-authorize.",
+                f"Run `{py_cmd} 07_youtube_analytics/scripts/own_report.py --auth` to re-authorize.",
                 file=sys.stderr,
             )
             creds = None
@@ -137,7 +181,7 @@ def get_credentials(settings: Dict[str, Any], interactive: bool = False):
         if not interactive:
             raise RuntimeError(
                 f"Missing or expired analytics token at {token_file.name}. "
-                "Run `python 07_youtube_analytics/scripts/own_report.py --auth` first."
+                f"Run `{py_cmd} 07_youtube_analytics/scripts/own_report.py --auth` first."
             )
         if not client_secret.exists():
             raise FileNotFoundError(
@@ -158,6 +202,7 @@ def fetch_video_snapshot(
     video_id: str,
     published_date: str,
     checkpoint: str,
+    monetary_enabled: bool = False,
 ) -> Dict[str, Any]:
     from googleapiclient.discovery import build
 
@@ -248,6 +293,28 @@ def fetch_video_snapshot(
     except Exception as exc:
         print(f"WARN: Traffic sources unavailable for {video_id} ({exc})", file=sys.stderr)
 
+    # 5. Optional Phase 3 YPP Monetary Metrics (strictly gated on monetary_enabled=true)
+    monetary_map: Optional[Dict[str, Any]] = None
+    if monetary_enabled:
+        try:
+            mon_resp = (
+                yt_analytics.reports()
+                .query(
+                    ids="channel==MINE",
+                    startDate=start_date,
+                    endDate=today,
+                    metrics="estimatedRevenue,estimatedAdRevenue,cpm,playbackBasedCpm",
+                    filters=f"video=={video_id}",
+                )
+                .execute()
+            )
+            m_headers = [h["name"] for h in mon_resp.get("columnHeaders", [])]
+            m_rows = mon_resp.get("rows", [])
+            if m_rows:
+                monetary_map = dict(zip(m_headers, m_rows[0]))
+        except Exception as exc:
+            print(f"WARN: Monetary metrics unavailable for {video_id} ({exc})", file=sys.stderr)
+
     return {
         "video_id": video_id,
         "checkpoint": checkpoint,
@@ -260,6 +327,7 @@ def fetch_video_snapshot(
         "core": core_map,
         "retention_rows": retention_rows,
         "traffic_rows": traffic_rows,
+        "monetary": monetary_map,
     }
 
 
@@ -318,7 +386,96 @@ def save_snapshot(conn: sqlite3.Connection, snap: Dict[str, Any]) -> None:
             (snap["video_id"], snap["checkpoint"], src, views, mins),
         )
 
+    if snap.get("monetary"):
+        m = snap["monetary"]
+        conn.execute(
+            """
+            INSERT OR REPLACE INTO monetary_snapshots (
+                video_id, checkpoint, fetched_at,
+                estimated_revenue, estimated_ad_revenue, cpm, playback_based_cpm
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                snap["video_id"],
+                snap["checkpoint"],
+                snap["fetched_at"],
+                m.get("estimatedRevenue"),
+                m.get("estimatedAdRevenue"),
+                m.get("cpm"),
+                m.get("playbackBasedCpm"),
+            ),
+        )
+
     conn.commit()
+
+
+def cmd_sync_channel(settings: Dict[str, Any]) -> None:
+    """Import already-published Shorts (<= max_short_duration_seconds) from @eliora-h2z uploads playlist."""
+    from googleapiclient.discovery import build
+
+    max_dur = int(settings.get("phase2_benchmarks", {}).get("max_short_duration_seconds", 180))
+    creds = get_credentials(settings, interactive=False)
+    yt_data = build("youtube", "v3", credentials=creds)
+
+    ch_resp = yt_data.channels().list(part="contentDetails", mine=True).execute()
+    ch_items = ch_resp.get("items", [])
+    if not ch_items:
+        print("SYNC_CHANNEL: No channel found for authenticated account.")
+        return
+
+    uploads_id = ch_items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    pl_resp = (
+        yt_data.playlistItems()
+        .list(part="contentDetails", playlistId=uploads_id, maxResults=50)
+        .execute()
+    )
+    vids = [
+        it["contentDetails"]["videoId"]
+        for it in pl_resp.get("items", [])
+        if it.get("contentDetails", {}).get("videoId")
+    ]
+    if not vids:
+        print("SYNC_CHANNEL: 0 uploads found on channel.")
+        return
+
+    det_resp = (
+        yt_data.videos()
+        .list(part="snippet,contentDetails,status", id=",".join(vids))
+        .execute()
+    )
+
+    reg = load_videos()
+    existing_ids = {v["video_id"] for v in reg["videos"]}
+    added = 0
+    for item in det_resp.get("items", []):
+        vid = item["id"]
+        if vid in existing_ids:
+            continue
+        dur_s = parse_iso_duration_seconds(item.get("contentDetails", {}).get("duration", ""))
+        if dur_s is None or dur_s == 0 or dur_s > max_dur:
+            continue
+        snippet = item.get("snippet", {})
+        pub_at = snippet.get("publishedAt") or dt.datetime.now(dt.timezone.utc).isoformat()
+        title = snippet.get("title", vid)
+        entry = {
+            "video_id": vid,
+            "slug": f"{pub_at[:10]}-{slugify(title)}",
+            "title": title,
+            "published_at": pub_at,
+            "duration_seconds": dur_s,
+            "privacy_status": item.get("status", {}).get("privacyStatus", "unknown"),
+            "hook_variant": "untagged",
+            "editorial_mode": "unspecified",
+            "experiment_id": None,
+            "experiment_variant": None,
+            "qa_gate": None,
+            "completed_checkpoints": [],
+        }
+        reg["videos"].append(entry)
+        added += 1
+
+    save_videos(reg)
+    print(f"SYNC_CHANNEL: Added {added} existing Short(s) (total registered={len(reg['videos'])}).")
 
 
 def cmd_register(args: argparse.Namespace) -> None:
@@ -333,21 +490,32 @@ def cmd_register(args: argparse.Namespace) -> None:
         else:
             print(f"WARN: qa_gate.json not found at {qa_path}; registering without QA fingerprint.", file=sys.stderr)
 
-    published_at = args.published_at or dt.datetime.now(dt.timezone.utc).isoformat()
+    existing = next((v for v in reg["videos"] if v["video_id"] == args.video_id), None)
+    published_at = (
+        args.published_at
+        or (existing.get("published_at") if existing else None)
+        or dt.datetime.now(dt.timezone.utc).isoformat()
+    )
     entry = {
         "video_id": args.video_id,
         "slug": args.slug,
-        "title": args.title or args.slug,
+        "title": args.title or (existing.get("title") if existing else args.slug),
         "published_at": published_at,
         "hook_variant": args.hook,
-        "editorial_mode": args.mode or "unspecified",
-        "qa_gate": qa_summary,
-        "completed_checkpoints": [],
+        "editorial_mode": args.mode or (existing.get("editorial_mode") if existing else "unspecified"),
+        "experiment_id": args.experiment_id or (existing.get("experiment_id") if existing else None),
+        "experiment_variant": args.variant or (existing.get("experiment_variant") if existing else None),
+        "qa_gate": qa_summary if qa_summary is not None else (existing.get("qa_gate") if existing else None),
+        "completed_checkpoints": existing.get("completed_checkpoints", []) if existing else [],
     }
     reg["videos"] = [v for v in reg["videos"] if v["video_id"] != args.video_id]
     reg["videos"].append(entry)
     save_videos(reg)
-    print(f"REGISTERED: {args.video_id} ({args.slug}, hook={args.hook}, published_at={published_at})")
+    print(
+        f"REGISTERED: {args.video_id} ({args.slug}, hook={args.hook}, "
+        f"exp={entry['experiment_id'] or 'none'}:{entry['experiment_variant'] or 'none'}, "
+        f"published_at={published_at})"
+    )
 
 
 def cmd_status(settings: Dict[str, Any]) -> None:
@@ -362,10 +530,10 @@ def cmd_status(settings: Dict[str, Any]) -> None:
         except PermissionError:
             return "EXTERNAL_PROTECTED (run in local terminal)"
 
-    print(f"Channel Handle   : {settings['channel_handle']}")
+    print(f"Channel Handle   : {settings['channel_handle']} (Phase {settings.get('phase', 3)})")
     print(f"Client Secret    : {safe_path_state(client_secret, 'MISSING')} ({client_secret.name})")
     print(f"Analytics Token  : {safe_path_state(token_file, 'NOT_AUTHORIZED_YET')} ({token_file.name})")
-    print(f"Monetary Scope   : {'ENABLED' if settings.get('monetary_enabled') else 'DISABLED (Phase 1)'}")
+    print(f"Monetary Scope   : {'ENABLED' if settings.get('monetary_enabled') else 'DISABLED (until YPP approved)'}")
     print(f"Registered Videos: {len(reg['videos'])}")
 
     pending_count = 0
@@ -375,7 +543,10 @@ def cmd_status(settings: Dict[str, Any]) -> None:
         done = set(v.get("completed_checkpoints", []))
         due = [cp for cp, hrs in checkpoints.items() if age_h >= hrs and cp not in done]
         pending_count += len(due)
-        print(f"  - {v['video_id']} | {v['slug']} | age={age_h:.1f}h | done={sorted(done)} | due={due}")
+        print(
+            f"  - {v['video_id']} | {v['slug']} | hook={v.get('hook_variant', '?')} "
+            f"| age={age_h:.1f}h | done={sorted(done)} | due={due}"
+        )
     print(f"Pending Reports  : {pending_count}")
 
 
@@ -384,6 +555,7 @@ def cmd_check_pending(settings: Dict[str, Any]) -> None:
     reg = load_videos()
     now = dt.datetime.now(dt.timezone.utc)
     checkpoints = settings["checkpoints_hours"]
+    monetary_enabled = bool(settings.get("monetary_enabled", False))
 
     due_jobs: List[tuple[Dict[str, Any], str]] = []
     for v in reg["videos"]:
@@ -401,7 +573,9 @@ def cmd_check_pending(settings: Dict[str, Any]) -> None:
     creds = get_credentials(settings, interactive=False)
     for v, cp in due_jobs:
         print(f"Fetching {v['video_id']} ({v['slug']}) checkpoint={cp} ...")
-        snap = fetch_video_snapshot(creds, v["video_id"], v["published_at"], cp)
+        snap = fetch_video_snapshot(
+            creds, v["video_id"], v["published_at"], cp, monetary_enabled=monetary_enabled
+        )
         save_snapshot(conn, snap)
         v.setdefault("completed_checkpoints", []).append(cp)
         print(
@@ -414,17 +588,20 @@ def cmd_check_pending(settings: Dict[str, Any]) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Phase 1 Own-Channel YouTube Analytics Runner")
+    parser = argparse.ArgumentParser(description="Phases 1 & 3 Own-Channel YouTube Analytics Runner")
     parser.add_argument("--init-db", action="store_true", help="Initialize SQLite analytics.db")
     parser.add_argument("--auth", action="store_true", help="Run OAuth flow and save separate token_analytics.json")
     parser.add_argument("--status", action="store_true", help="Show OAuth readiness, videos, and pending checkpoints")
+    parser.add_argument("--sync-channel", action="store_true", help="Import existing Shorts from @eliora-h2z uploads playlist")
     parser.add_argument("--check-pending", action="store_true", help="Fetch any due 72h/7d/28d checkpoints")
-    parser.add_argument("--register", action="store_true", help="Register an uploaded video_id with QA metadata")
+    parser.add_argument("--register", action="store_true", help="Register an uploaded video_id with QA & experiment metadata")
     parser.add_argument("--video-id", help="YouTube video ID")
     parser.add_argument("--slug", help="Local project slug")
     parser.add_argument("--title", help="Video title")
     parser.add_argument("--hook", default="A", help="Chosen Hook Lab variant (A/B/C)")
     parser.add_argument("--mode", help="Primary editorial mode")
+    parser.add_argument("--experiment-id", help="Optional Phase 3 experiment ID (e.g. exp-001-hook-style)")
+    parser.add_argument("--variant", help="Optional Phase 3 experiment variant label")
     parser.add_argument("--qa-json", help="Path to qa_gate.json")
     parser.add_argument("--published-at", help="ISO-8601 UTC publish timestamp")
     parser.add_argument("--checkpoint", help="Manual checkpoint label for single-video fetch")
@@ -439,6 +616,8 @@ def main() -> None:
         get_credentials(settings, interactive=True)
     elif args.status:
         cmd_status(settings)
+    elif args.sync_channel:
+        cmd_sync_channel(settings)
     elif args.register:
         if not args.video_id or not args.slug:
             parser.error("--register requires --video-id and --slug")
@@ -451,7 +630,13 @@ def main() -> None:
         match = next((v for v in reg["videos"] if v["video_id"] == args.video_id), None)
         pub_date = match["published_at"] if match else dt.date.today().isoformat()
         creds = get_credentials(settings, interactive=False)
-        snap = fetch_video_snapshot(creds, args.video_id, pub_date, args.checkpoint)
+        snap = fetch_video_snapshot(
+            creds,
+            args.video_id,
+            pub_date,
+            args.checkpoint,
+            monetary_enabled=bool(settings.get("monetary_enabled", False)),
+        )
         save_snapshot(conn, snap)
         print(f"SAVED manual snapshot for {args.video_id} ({args.checkpoint}).")
     else:

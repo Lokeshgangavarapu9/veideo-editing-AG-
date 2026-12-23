@@ -1,0 +1,15 @@
+{
+  "$schema_note": "Commit this tiny JSON file in 04_projects/<slug>/assets/clips/CLIPS.json so ignored 60fps frame sequences can be rebuilt on any clean clone via `python 00_PRODUCTION_SYSTEM/rebuild_clips.py`.",
+  "clips": [
+    {
+      "id": "example_demo_clip",
+      "source_url": "",
+      "start": "00:00:05",
+      "end": "00:00:11",
+      "fps": 60,
+      "crop": null,
+      "rights_status": "press_kit_permitted",
+      "notes": "Populate source_url with the verified primary source URL or leave clips: [] if the reel uses only screenshots/diagrams."
+    }
+  ]
+}

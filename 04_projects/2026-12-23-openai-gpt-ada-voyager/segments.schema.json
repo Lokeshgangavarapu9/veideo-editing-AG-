@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EquityPoint Reel Segments Schema (Voice Prosody + Motion + Audio + Caption Deduplication)",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["id", "text"],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique ordered beat ID (e.g. '01_hook', '02_proof')."
+      },
+      "text": {
+        "type": "string",
+        "description": "Exact spoken narration for Elora (Kokoro-82M ONNX)."
+      },
+      "speed": {
+        "type": "number",
+        "minimum": 0.92,
+        "maximum": 1.15,
+        "default": 1.05,
+        "description": "Per-line speaking rate (0.98-1.12 recommended for prosody variation; faster on hook/list, slightly slower on twist/payoff)."
+      },
+      "emphasis": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Key words in this beat to accent visually (caption active-word highlight / springPop) and pause cleanly around."
+      },
+      "pause_after_ms": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 600,
+        "default": 120,
+        "description": "Intentional trailing pause after this beat (trim silence only at segment edges, never mid-phrase)."
+      },
+      "camera": {
+        "type": "string",
+        "enum": [
+          "punchIn",
+          "whipSlide",
+          "springPop",
+          "numberCount",
+          "cursorFollowPan",
+          "parallaxDrift",
+          "impactShake",
+          "highlightSweep",
+          "directCut"
+        ],
+        "description": "Primary motion primitive from 04_projects/_lib/motion.js."
+      },
+      "transitionOut": {
+        "type": "string",
+        "enum": ["cut", "whipSlide", "flashThroughPaper", "punchOut", "none"],
+        "default": "cut"
+      },
+      "music_state": {
+        "type": "string",
+        "enum": ["dry_vo", "bed_normal", "bed_ducked", "silence_drop", "riser_build"],
+        "default": "bed_normal"
+      },
+      "sfx": {
+        "type": ["string", "null"],
+        "description": "Optional SFX key from 02_references/audio_library/sfx/sfx_index.json, or null for quiet beats."
+      },
+      "on_screen_text": {
+        "type": "string",
+        "description": "Visible headline/quote on screen during this beat so _lib/captions.js can suppress duplicate captions."
+      },
+      "suppress_caption_if_duplicate": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  }
+}

@@ -1,106 +1,81 @@
-# AI Video Studio — Elora's Self-Improving Production Loop (Google Antigravity)
+# AI Video Studio v2.1 — Elora's Closed-Loop Production System (`@eliora-h2z`)
 
-> **MANDATORY FIRST READ:** Whenever Antigravity opens this workspace or receives *any* user message (even a 1–2 line idea or a YouTube link), act as **Lead Video Director** and execute the **6-Stage Closed Loop** below.
+> **MANDATORY FIRST READ FOR ANTIGRAVITY:** Whenever you open this workspace or receive *any* user prompt (even a 1-line command like `"build a reel about X"`), act as **Lead Video Director** and execute the **v2.1 Fail-Closed Self-Improving Loop** below automatically for **every** video—never just one.
 >
-> **Single Source of Truth (Rule Precedence):** `00_PRODUCTION_SYSTEM/MASTER_PRODUCTION_STANDARD.md` → per-video approved `BRIEF.md` → `00_PRODUCTION_SYSTEM/QUALITY_GATE.md` → `.agents/skills/*`. Do not duplicate conflicting numeric quotas across files.
+> **Single Source of Truth (Rule Precedence):**
+> `00_PRODUCTION_SYSTEM/MASTER_PRODUCTION_STANDARD.md` (v2.1) → `01_channel_brand/FACELESS_RULES.md` → `00_PRODUCTION_SYSTEM/EVIDENCE_QC_AND_BUDGET.md` → `00_PRODUCTION_SYSTEM/APPROVAL_GATES.md` → `.agents/skills/*`.
 
 ---
 
-## Core Channel Standards (Always Active)
-- **Editorial First (No Checklist Theater):** Optimize for hook curiosity, clear story progression, verified proof, and viewer emotion—not forced shot quotas or effect counts. Pick **one primary editorial mode per video** (`live-product-demo`, `documentary-editorial`, `kinetic-data-explainer`, `creator-led-commentary`, or `cinematic-conceptual`).
-- **Host Persona & Directed Voice (Elora):** Female **Kokoro-82M (ONNX)** (`af_heart` / `af_bella` / `af_nova`) via `py -3.11 .agents/skills/music/scripts/tts_kokoro.py`. Direct emphasis, pauses, and pronunciation per sentence; audition 2–3 candidates for the first 5 seconds and listen to the full VO before locking `word_timings.json`.
-- **Brand Visual Identity (`#F6F1EA`):** Warm editorial paper (`#F6F1EA` / `#F3ECE4`), charcoal ink (`#1F1B18`), flexible Mode A / B / C framing chosen per beat (never force A→B→A→C on every topic), 1-second mobile readability (`390–430px` `3×` DPR + `multiply` highlights or clean labelled diagrams). **Permanent Bans:** pink haze over video, flat `#FFFFFF` flashes, pitch-black HUDs, small `980×800px` floating boxes, raw Three.js primitives, and third-party commentary YouTuber clips.
-- **Adaptive Real-First Media + Rights Ledger:** Clip count is **story-dependent (`0–6`, no universal minimum)**. Log explicit `rights_status` for every external asset (never assume short muted YouTube clips are automatically safe). Use photorealistic AI fallbacks strictly `0–3` max only where no real visual exists and a beat genuinely needs one (`typography_or_data` is a first-class choice).
-- **Motivated Motion & Intentional Sound:** Direct cuts, J/L cuts, stillness, and `sfx: null` are valid. Every camera move tracks a focal subject and settles cleanly. Use sleek modern BGM (`02_references/AUDIO_CLIPS_REFERENCE.md`; **BANNED:** `duru-ai-ep2-music.mp3`, `duru-reacts.mp3`) and selective crisp SFX only where they add focus or momentum (`~ -14.0 LUFS`, `<= -1.0 dBTP`).
-- **Storage Cap (< 10 GB):** Delete temp clips after QA, run `auto_cleanup.py --keep 5` after every export, and keep `04_projects/` pruned to 5 folders.
+## Core v2.1 Studio Standards (Active on Every Future Video)
+1. **Two Isolated Research Routes → One Production Merge Gate:**
+   - **Route 1 (`02_references/ROUTE_1_VISUAL_QUALITY.md`):** Visual quality, 2.5D motion, kinetic typography, camera, and audio craft ONLY (`@InsiderForce`, `@Fireship`, `@ColdFusion` with long-form transfer limits).
+   - **Route 2 (`02_references/ROUTE_2_AI_CONTENT_NEWS.md`):** High-view / fast-growing AI news demand, hooks, and business discipline ONLY (`Shorts = Discovery` at `~$0.02–$0.20` est. RPM; serious revenue = long-form, affiliates, sponsors, or digital products).
+   - **Merge Gate:** Isolated during research; merged at **one explicit Pre-Storyboard Merge Gate** before any build.
+2. **3 Rotating Visual Grammars (Anti-Sameness — Zero Repeated Templates):**
+   - Rotate across **G1 (`Light Studio Card Stage`)**, **G2 (`Full-Screen Proof UI`)**, and **G3 (`Dark Terminal & Diagram Stage`)** with distinct transition sets (never `cameraPan left` every beat; never 50/50 beige split-screens). Audit title, hook, grammar, music, and CTA against the **last 20 planned/published videos**.
+3. **Max 3 Proofs (`40–44s`) & One Graphic Idea Per Screen:**
+   - Arc: `Cold Open Result → Old Problem → Reveal → Max 3 Proofs (or 2 Proofs + 1 Single Benchmark) → The Catch → Binary 2-Word Question + Visual Loop`. Frame 1 = focal visual + Hook text ONLY (zero duplicate tags/headers).
+4. **Claim, Rights & AI Disclosure Ledger:**
+   - Every number/claim requires primary Source URL + Date + Exact Allowed Wording + Proof Asset + Confidence (`No source = remove claim`). Log music, SFX, font, logo, and screenshot rights + YouTube AI disclosure. Recreated UI must never impersonate an official alert/notice.
+5. **Evidence-Only QC (Zero Self-PASS):**
+   - Never mark a check `PASS` before rendering. Draft Gate 2 requires a **5-point contact sheet (`0s, 1s, 3s, midpoint, final`) with safe-zone overlay**, **`390px` phone-size caption preview**, **measured voice LUFS + music LUFS under voice + true peak + silence-drop verification**, **caption sync drift (`<= 50 ms`)**, and **render/storage budget check (`< 10 GB` cap)**.
+6. **Closed Post-Publish Learning Loop:**
+   - Every video tests **one major variable** in `07_youtube_analytics/data/experiments.json` (`hook_type`, `first_frame_type`, `visual_grammar`, `music_track`, `cta_type`, `views`, `stayed_to_watch_pct`, `avg_view_duration_s`, `shares`, `saves`, `comments`, `subscribers_gained`) and feeds directly back into Stage 0 of the next video.
 
 ---
 
-## The 3-Agent 6-Stage Production Loop
+## The v2.1 Closed-Loop Production Tree (00 → 07 → 00)
 
 ```text
-[User Prompt: Topic, Link, or Video #]
+[User Prompt: "build a reel about X"]
        │
        ▼
-Stage 0: Preflight & Mistake Memory Check (README + MASTER_PRODUCTION_STANDARD + LEARNING_MEMORY)
+Stage 0: Preflight & Loop Intake
+  ├── Read: MASTER_PRODUCTION_STANDARD (v2.1) + LEARNING_MEMORY + FACELESS_RULES
+  ├── Read: 07_youtube_analytics/reports/next_video.md + data/experiments.json (1 variable to test)
+  └── Audit: Last 20 titles/hooks/grammars in data/videos.json + CONTENT_SCHEDULE.md
        │
        ▼
-Stage 1–2: Selective Reference Craft Notes + Token-Efficient Primary-Source Research (MCPs)
+Stage 1–2: Isolated Dual-Route Research (`.agents/skills/research/SKILL.md`)
+  ├── Route 2 (AI News Demand): Verify topic demand + primary sources (3–5 authoritative URLs)
+  └── Route 1 (Visual Craft): Select next rotating Visual Grammar (G1 / G2 / G3) + transition set
        │
        ▼
-Stage 3: Story Arc + Beat Contracts + Claim & Rights Ledgers (02_references/research/<slug>/README.md)
-       │
-       ├──▶ [AGENT 2: gate-reviewer-agent — GATE 1 (Story, Proof, Rights, Past Defects)]
-       │       ├── APPROVE ────────────────────┐
-       │       └── REJECT (max 2 auto-fixes) ──┘ (escalate if blocked twice or "manual gates")
-       ▼
-Stage 4a: Unified Full-Timeline Build + Directed Elora VO + Whole-Video Low-Res Proxy + Dense 1–2s Contact Sheet
-       │
-       ├──▶ [AGENT 2: gate-reviewer-agent — GATE 2 (FAIL-CLOSED Whole-Proxy & Boundary Check)]
-       │       ├── APPROVE ────────────────────┐
-       │       └── REJECT (max 2 auto-fixes) ──┘
-       ▼
-Stage 4b: Single Final 60fps Render (BT.709, -14 LUFS) → Watch Exact Final MP4 → Export Bundle & Cleanup (--keep 5)
+Stage 3: Merge Gate + Storyboard + Claim/Rights Ledger (`02_references/research/<slug>/README.md`)
+  ├── Pre-Storyboard Merge Gate Table (Route 2 + Route 1 + R1–R12 + Experiment Variable)
+  ├── Revised Storyboard (40–44s, max 3 proofs, Frame 1 = 1 graphic idea)
+  ├── Claim Ledger + Rights & AI Disclosure Ledger
+  └──▶ [GATE 1: gate-reviewer-agent + User APPROVE] (STOP before building segments/index.html)
        │
        ▼
-Stage 5–6: [AGENT 3: reel-critic-agent] Evidence-Based Audit (Material Issues Only — No Forced Defect Quota)
-           └──▶ Promotes validated repeatable root causes to LEARNING_MEMORY.md ──▶ Loops to Stage 0
-```
-*(Tip: Say `"manual gates"` anytime to pause for your sign-off at Gate 1 or Gate 2; final creative release always belongs to you.)*
-
----
-
-### Stage 0 — Preflight & Mistake Memory Check
-Read these authority files first:
-1. This `README.md`
-2. `00_PRODUCTION_SYSTEM/MASTER_PRODUCTION_STANDARD.md` *(Single Source of Truth)*
-3. `01_channel_brand/LEARNING_MEMORY.md` *(1-page core principles + `## Active Regression Checks`)*
-4. `00_PRODUCTION_SYSTEM/APPROVAL_GATES.md` & `QUALITY_GATE.md`
-5. `02_references/AUDIO_CLIPS_REFERENCE.md` & `02_references/links.txt` (`@VarunMayya/shorts`, `@vaibhavsisinty/shorts`, `@manavgolecha/shorts`)
-
-### Stage 1–2 — Selective Reference Craft & Token-Efficient Primary Research (`research` skill)
-- Study reference benchmarks selectively for **hook mechanics, story turns, proof timing, visual variety, voice presence, and sound contrast** (never surface-cloning or sampling every channel on every video).
-- Use connected MCPs (`youtube`, `chrome-devtools`, `wikipedia`, `reddit`) with **3–5 authoritative primary sources**, logging conclusions, URLs, timestamps, and `rights_status` into `02_references/research/<YYYY-MM-DD>-<slug>/README.md` (`600–1,200` words, zero raw page dumps).
-
-### Stage 3 — Story Beat Contracts (**GATE 1 — `gate-reviewer-agent`**)
-- Write the full packet from `RESEARCH_PACKET_TEMPLATE.md`: one primary editorial mode, **3-Variant Hook Lab** (`A` real visual / `B` big number / `C` contradiction, picking 1 winner), directed Elora script, Claim Ledger, Asset & Rights Ledger, and Beat Contracts naming a motion primitive from `04_projects/_lib/motion.js`.
-- Submit ONLY `LEARNING_MEMORY.md` + the research packet to `.agents/skills/gate-reviewer-agent/SKILL.md` (Gate 1).
-
-### Stage 4 — Unified Build, `--draft` Proxy + Numeric `qa_gate.py` (**GATE 2 — FAIL-CLOSED**) & Final Render
-1. Create `04_projects/<YYYY-MM-DD>-<slug>/BRIEF.md` and `segments.json` (following `04_projects/_template/segments.schema.json` with per-line `speed` `0.98–1.12` and `emphasis`). Audition 2–3 Elora takes on the first 5s and lock `word_timings.json`.
-2. Build ONE unified `index.html` (`1080×1920`) using `04_projects/_lib/motion.js` (seekable GSAP master timeline) and `04_projects/_lib/captions.js` (`72–96px` 1–3 word captions with duplicate-headline suppression). Visually verify the **final `1.5s` payoff frames** of every embedded clip and `>= 40px` word-edge margins.
-3. Render a fast **whole-video `--draft` proxy** (`python render_video.py --draft` → `540×960`, 30 fps) + **dense `1–2s` contact sheet**, then run `python 00_PRODUCTION_SYSTEM/qa_gate.py draft_proxy.mp4 --draft`. Submit to `gate-reviewer-agent` (Gate 2 — **fails closed** if `qa_gate.json` fails or only sparse keyframes are provided).
-4. Upon Gate 2 `APPROVE`, render the single lossless 60 fps final MP4 (`python render_video.py --out ...`, `yuv420p` TV + BT.709, `-14.0 LUFS`, `<= -0.9 dBTP`), run `python 00_PRODUCTION_SYSTEM/qa_gate.py <final.mp4>`, **watch the exact final MP4**, export to `05_exports/shorts/YYYY-MM-DD/`, and run `auto_cleanup.py --keep 5` + prune `04_projects/` to 5.
-
-### Stage 5–6 — Numeric & Pairwise Critic (`reel-critic-agent`)
-- Spawn `.agents/skills/reel-critic-agent/SKILL.md` with `qa_gate.json` + `06_learn_audits/BASELINE.md` (or `02_references/benchmark_metrics.json`) to evaluate pairwise on **hook, pacing, motion, and clarity**.
-- Output **the single biggest weakness + one concrete change** (no forced 3-mistake quota; `"No material defect found"` is valid), save to `06_learn_audits/<YYYY-MM-DD>-<slug>-audit.md`, and keep `LEARNING_MEMORY.md` to 1 crisp page (`<= 10` principles).
-
----
-
-## Folder Architecture (00 → 06 Physical Loop)
-
-```text
-├── README.md                     # MASTER LOOP (Read first)
-├── 00_PRODUCTION_SYSTEM/         # MASTER_PRODUCTION_STANDARD, studio_config.json, qa_gate.py, measure_benchmarks.py, check_setup.py
-├── 01_channel_brand/             # CHANNEL_BLUEPRINT.md, LEARNING_MEMORY.md (1-page), LESSONS_LEARNED.md, CONTENT_SCHEDULE.md
-├── 02_references/                # links.txt (3 channels), AUDIO_CLIPS_REFERENCE.md, research/, audio_library/, tts_models/kokoro/
-├── 03_style_bibles/              # creator-ai-hybrid.md (flexible framing toolkit), etc.
-├── 04_projects/                  # _lib/ (motion.js, captions.js), _template/ (portable render_video.py --draft, segments.schema.json), active builds (<= 5)
-├── 05_exports/                   # Final publish-ready bundles (shorts/YYYY-MM-DD/ and videos/YYYY-MM-DD/)
-├── 06_learn_audits/              # BASELINE.md + post-export audits -> validated LEARNING_MEMORY.md updates
-└── .agents/skills/               # Active studio skills (7 unused threejs-* & nested dev skills archived in .agents/skills_archive/)
+Stage 4a: Build & Draft Evidence Package (`video-studio-director`)
+  ├── Directed Elora VO (`af_heart`, staccato clauses, 0.25s Reveal pause, 0.30s Catch music drop)
+  ├── Unified `index.html` (`_lib/motion.js` v2.0 + `_lib/captions.js` v2.0)
+  ├── Render `draft_proxy.mp4` + 5-point safe-zone contact sheet + 390px phone caption preview
+  └── Run `qa_gate.py --draft` + isolated voice/music LUFS + silencedetect + sync drift
+       │
+       ├──▶ [GATE 2: gate-reviewer-agent — EVIDENCE-ONLY, NO SELF-PASS]
+       │       ├── APPROVE (with evidence attached) ──┐
+       │       └── REJECT (max 2 auto-fixes) ─────────┘
+       ▼
+Stage 4b: Single Final 60fps BT.709 Export → `05_exports/shorts/YYYY-MM-DD/` → `auto_cleanup.py --keep 5`
+       │
+       ▼
+Stage 5–6: Critic Audit (`reel-critic-agent` + `learn`) + Post-Publish Analytics (`youtube-analytics-agent`)
+  ├── Manual YouTube Studio upload → `py -3.11 own_report.py --register`
+  ├── Log all 13 post-publish fields in `07_youtube_analytics/data/experiments.json`
+  └── Promote validated root causes to `LEARNING_MEMORY.md` ──▶ LOOPS BACK TO STAGE 0 FOR NEXT VIDEO
 ```
 
 ---
 
-## Clean-Clone Setup & Excluded Local Assets
-
-Large binary assets are intentionally excluded from Git via `.gitignore` (`02_references/tts_models/`, `02_references/audio_library/`, `02_references/clips/`, `05_exports/**/*.mp4`). On any fresh clone, validate all tools and local assets **before** starting a video:
-
-```powershell
-python 00_PRODUCTION_SYSTEM/check_setup.py
-```
-
-- **Asset & Dependency Manifest:** `00_PRODUCTION_SYSTEM/ASSET_MANIFEST.json` lists every required CLI tool (`ffmpeg`, `ffprobe`, `node`, optional `yt-dlp`), Python package (`playwright` + Chromium, `Pillow`, `numpy`), and excluded local binary (`kokoro-v1.0.fp16.onnx`, `voices-v1.0.bin`, approved BGM beds, `sfx_index.json`, and `sfx/` WAVs) with exact paths, sizes, licenses, and provisioning instructions.
-- **Fail-Closed Behavior:** `check_setup.py` exits non-zero if any required tool or local asset is missing so the studio never silently substitutes low-quality voices, banned BGM tracks, or placeholder visuals.
+## Physical Folder Map (00 → 07)
+- `00_PRODUCTION_SYSTEM/` — `MASTER_PRODUCTION_STANDARD.md` (v2.1), `EVIDENCE_QC_AND_BUDGET.md`, `REBUILD_PRIORITY_MATRIX.md`, `APPROVAL_GATES.md`, `QUALITY_GATE.md`, `SKILL_ROUTING.md`, `qa_gate.py`, `check_setup.py`
+- `01_channel_brand/` — `CHANNEL_BLUEPRINT.md`, `FACELESS_RULES.md`, `LEARNING_MEMORY.md`, `LESSONS_LEARNED.md`, `CONTENT_SCHEDULE.md`
+- `02_references/` — `ROUTE_1_VISUAL_QUALITY.md`, `ROUTE_2_AI_CONTENT_NEWS.md`, `links.txt`, `AUDIO_CLIPS_REFERENCE.md`, `research/`, `audio_library/`, `tts_models/`
+- `04_projects/` — `_lib/motion.js` (v2.0), `_lib/captions.js` (v2.0), `_template/`, active builds (`<= 5`, `assets/ <= 120 MB`)
+- `05_exports/` — Publish-ready dated bundles (`shorts/YYYY-MM-DD/`, `videos/YYYY-MM-DD/`, rolling 5 max)
+- `06_learn_audits/` — Timestamped post-export critic audits
+- `07_youtube_analytics/` — `data/videos.json`, `data/experiments.json` (v2.0), `reports/next_video.md`, `scripts/` (`py -3.11`)
+- `.agents/skills/` — Synchronized v2.1 Antigravity skills (`video-studio-director`, `research`, `gate-reviewer-agent`, `reel-critic-agent`, `learn`, `youtube-analytics-agent`)

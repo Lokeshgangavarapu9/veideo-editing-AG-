@@ -1,0 +1,108 @@
+{
+  "video": "C:\\Users\\LOKESH\\17-12-1016\\equitypoint-reels\\04_projects\\2026-12-23-openai-gpt-ada-voyager\\draft_proxy.mp4",
+  "mode": "draft",
+  "verdict": "PASS",
+  "streams": {
+    "width": 540,
+    "height": 960,
+    "fps": 30.0,
+    "duration_s": 54.067,
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "color_range": "tv",
+    "has_audio": true,
+    "size_mb": 9.32
+  },
+  "black_and_freeze": {
+    "black_events": 0,
+    "black_timestamps_s": [],
+    "freeze_events": 0,
+    "freeze_timestamps_s": [],
+    "freeze_durations_s": []
+  },
+  "motion": {
+    "sampled_frames": 541,
+    "mean_diff": 8.657,
+    "near_static_pct": 1.48,
+    "low_motion_pct": 24.44,
+    "longest_low_motion_run_s": 1.0,
+    "first_1s_mean_diff": 11.399,
+    "first_2s_mean_diff": 12.065
+  },
+  "audio": {
+    "integrated_lufs": -14.0,
+    "lra_lu": 2.6,
+    "true_peak_dbtp": -1.0
+  },
+  "checks": [
+    {
+      "check": "resolution",
+      "status": "PASS",
+      "actual": "540x960",
+      "expected": "540x960"
+    },
+    {
+      "check": "frame_rate",
+      "status": "PASS",
+      "actual": 30.0,
+      "expected": "30 fps"
+    },
+    {
+      "check": "pix_fmt",
+      "status": "PASS",
+      "actual": "yuv420p",
+      "expected": "yuv420p"
+    },
+    {
+      "check": "black_frames",
+      "status": "PASS",
+      "actual": 0,
+      "expected": "<= 0"
+    },
+    {
+      "check": "freeze_frames",
+      "status": "PASS",
+      "actual": 0,
+      "expected": "<= 0"
+    },
+    {
+      "check": "near_static_pct",
+      "status": "PASS",
+      "actual": "1.48%",
+      "expected": "<= 20.0%"
+    },
+    {
+      "check": "low_motion_pct",
+      "status": "PASS",
+      "actual": "24.44%",
+      "expected": "<= 45.0%"
+    },
+    {
+      "check": "longest_low_motion_run_s",
+      "status": "PASS",
+      "actual": "1.0s",
+      "expected": "<= 2.5s"
+    },
+    {
+      "check": "hook_first_1s_motion",
+      "status": "PASS",
+      "actual": 11.399,
+      "expected": ">= 1.0"
+    },
+    {
+      "check": "loudness_lufs",
+      "status": "PASS",
+      "actual": -14.0,
+      "expected": "[-15.5, -13.0] LUFS"
+    },
+    {
+      "check": "true_peak_dbtp",
+      "status": "PASS",
+      "actual": -1.0,
+      "expected": "<= -0.9 dBTP"
+    }
+  ],
+  "warnings": []
+}

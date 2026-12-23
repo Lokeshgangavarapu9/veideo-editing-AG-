@@ -1,0 +1,82 @@
+[
+  {
+    "id": "01_hook",
+    "text": "Two playable Unreal games. Built in fourteen days.",
+    "speed": 1.06,
+    "pause_after_ms": 140,
+    "emphasis": ["Two", "playable", "fourteen", "days"],
+    "on_screen_text": "2 playable games. 14 days.",
+    "camera": "punchIn",
+    "music_state": "bed_normal"
+  },
+  {
+    "id": "02_problem",
+    "text": "Old AI only fakes flat pixels. Zero editable rigs. Zero real physics.",
+    "speed": 1.05,
+    "pause_after_ms": 270,
+    "emphasis": ["flat", "pixels", "Zero", "rigs", "physics"],
+    "on_screen_text": "Old AI fakes flat pixels.",
+    "camera": "cardStackIn",
+    "music_state": "riser_build"
+  },
+  {
+    "id": "03_reveal",
+    "text": "Meet GPT-Ada. OpenAI's fifty-first model this year.",
+    "speed": 1.04,
+    "pause_after_ms": 160,
+    "emphasis": ["GPT-Ada", "fifty-first"],
+    "on_screen_text": "Meet GPT-Ada #51 in 2026",
+    "camera": "shatterBreak",
+    "music_state": "bed_normal"
+  },
+  {
+    "id": "04_proof_3d",
+    "text": "It runs Unreal Engine and Blender for twelve straight hours—building editable 3D worlds.",
+    "speed": 1.05,
+    "pause_after_ms": 150,
+    "emphasis": ["Unreal", "Blender", "twelve", "editable"],
+    "on_screen_text": "12 straight hours Unreal Blender",
+    "camera": "zoomToHighlight",
+    "music_state": "bed_normal"
+  },
+  {
+    "id": "05_proof_riscv",
+    "text": "Beyond games, it designed a RISC-V CPU that booted Linux in simulation.",
+    "speed": 1.04,
+    "pause_after_ms": 150,
+    "emphasis": ["RISC-V", "CPU", "Linux", "simulation"],
+    "on_screen_text": "RISC-V CPU Booted Linux",
+    "camera": "drawConnector",
+    "music_state": "bed_normal"
+  },
+  {
+    "id": "06_proof_codex",
+    "text": "And it boosted Codex speed by over thirty percent.",
+    "speed": 1.04,
+    "pause_after_ms": 330,
+    "emphasis": ["Codex", "thirty", "percent"],
+    "on_screen_text": "+30% faster Codex",
+    "camera": "numberCount",
+    "music_state": "silence_drop"
+  },
+  {
+    "id": "07_catch",
+    "text": "The catch? You can't use it yet. GPT-Ada is invite-only inside OpenAI Voyager—while everyone else stays on GPT-6.3 Astra.",
+    "speed": 1.02,
+    "pause_after_ms": 180,
+    "emphasis": ["catch", "can't", "invite-only", "Voyager", "Astra"],
+    "on_screen_text": "The catch? Invite-Only Voyager",
+    "camera": "impactShake",
+    "music_state": "bed_muted"
+  },
+  {
+    "id": "08_cta",
+    "text": "Editable 3D worlds and working chips—locked behind an invite. Would you trust it or pass? Follow for daily AI.",
+    "speed": 1.03,
+    "pause_after_ms": 120,
+    "emphasis": ["locked", "trust", "pass", "Follow"],
+    "on_screen_text": "Trust it or Pass? Follow for daily AI.",
+    "camera": "staggerBullets",
+    "music_state": "end_sting"
+  }
+]

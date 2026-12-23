@@ -1,0 +1,57 @@
+{
+  "schema_version": "2.0",
+  "rules": {
+    "one_major_variable_per_video": true,
+    "min_engaged_views_for_signal": 100
+  },
+  "experiments": [
+    {
+      "id": "exp-001-hook-style",
+      "status": "active",
+      "variable": "hook_variant",
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "hypothesis": "Visual-first result hook (A) vs bold-number hook (B) vs contradiction hook (C) — test which holds viewers past 3s and lifts Average % Viewed.",
+      "created_at": "2026-12-23T00:00:00+00:00",
+      "required_post_publish_fields": [
+        "hook_type",
+        "first_frame_type",
+        "visual_grammar",
+        "music_track",
+        "cta_type",
+        "one_variable_changed",
+        "views",
+        "stayed_to_watch_pct",
+        "avg_view_duration_s",
+        "shares",
+        "saves",
+        "comments",
+        "subscribers_gained"
+      ],
+      "assignments": {
+        "2026-12-23-openai-gpt-ada-voyager": {
+          "status": "planned_pending_approve",
+          "variant": "A",
+          "hook_type": "result_cold_open_visual_first",
+          "first_frame_type": "dark_unreal_viewport_card_plus_hook_A",
+          "visual_grammar": "G1_light_studio_card_stage",
+          "music_track": "modern_low_end_pulse_v2_tbd",
+          "cta_type": "binary_2_word_question_loop",
+          "one_variable_changed": "hook_variant=A (baseline v2.1 G1)",
+          "metrics": {
+            "views": null,
+            "stayed_to_watch_pct": null,
+            "avg_view_duration_s": null,
+            "shares": null,
+            "saves": null,
+            "comments": null,
+            "subscribers_gained": null
+          }
+        }
+      }
+    }
+  ]
+}

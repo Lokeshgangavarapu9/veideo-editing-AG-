@@ -17,16 +17,61 @@
     color: #111111;
     font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
+    perspective: 1400px;
   }
 
-  /* Studio Dotted Engineering Grid */
+  /* Continuous-Drift Studio Dotted Engineering Grid */
   #bg-grid {
     position: absolute;
-    inset: -120px;
+    inset: -260px;
     background-color: #F5F5F7;
-    background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.6px, transparent 1.6px);
-    background-size: 28px 28px;
+    background-image: radial-gradient(rgba(17, 17, 17, 0.24) 2.2px, transparent 2.2px);
+    background-size: 26px 26px;
     z-index: 0;
+    will-change: transform;
+  }
+
+  /* Subtle Gliding Studio Ambient Light Orbs (keeps bright clean editorial look + continuous motion energy) */
+  .studio-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 1;
+    pointer-events: none;
+    will-change: transform;
+  }
+  #orb-warm {
+    width: 680px;
+    height: 680px;
+    background: radial-gradient(circle, rgba(232, 93, 4, 0.22) 0%, rgba(232, 93, 4, 0.0) 70%);
+    left: -120px;
+    top: 220px;
+  }
+  #orb-cool {
+    width: 640px;
+    height: 640px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.20) 0%, rgba(56, 189, 248, 0.0) 70%);
+    right: -120px;
+    bottom: 340px;
+  }
+
+  /* Sleek Progress Rail anchored at top edge of safe zone */
+  #progress-rail {
+    position: absolute;
+    top: 314px;
+    left: 96px;
+    width: 822px;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(17, 17, 17, 0.09);
+    overflow: hidden;
+    z-index: 25;
+  }
+  #progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #111111 0%, #E85D04 100%);
+    border-radius: 99px;
   }
 
   /* Safe-zone stage: top 17% (326px), bottom 23% (442px), left 9% (97px), right 15% (162px) */
@@ -37,6 +82,7 @@
     width: 822px;
     height: 1140px;
     z-index: 2;
+    transform-style: preserve-3d;
   }
 
   .scene {
@@ -46,9 +92,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding-top: 30px;
+    padding-top: 26px;
     opacity: 0;
     visibility: hidden;
+    will-change: transform, opacity;
   }
 
   /* Unified v2.1 Soft 3D Studio Card */
@@ -59,6 +106,7 @@
     border: 1px solid rgba(17, 17, 17, 0.08);
     box-shadow: 0 28px 64px rgba(0, 0, 0, 0.13), 0 6px 18px rgba(0, 0, 0, 0.07);
     overflow: hidden;
+    will-change: transform;
   }
   .studio-card.dark {
     background: #0D1117;
@@ -73,14 +121,24 @@
     height: 540px;
     position: relative;
     background: radial-gradient(circle at 50% 35%, #1F2937 0%, #0D1117 78%);
+    overflow: hidden;
   }
   .unreal-viewport svg {
     width: 100%;
     height: 100%;
     display: block;
   }
+  #vp-scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, transparent, rgba(232, 93, 4, 0.85), rgba(245, 158, 11, 0.95), transparent);
+    box-shadow: 0 0 24px rgba(232, 93, 4, 0.7);
+    top: 0;
+  }
   .hook-a-text {
-    margin-top: 44px;
+    margin-top: 42px;
     font-size: 74px;
     font-weight: 800;
     line-height: 1.16;
@@ -96,8 +154,6 @@
     border-radius: 12px;
     margin-top: 10px;
   }
-  .accent { color: #E85D04; }
-  .italic-em { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 600; }
 
   /* Scene 2: Stacked Old Problem Cards */
   .stack-wrap {
@@ -115,9 +171,10 @@
     background: #FFFFFF;
     border: 1px solid rgba(17, 17, 17, 0.1);
     box-shadow: 0 24px 56px rgba(0, 0, 0, 0.12);
+    will-change: transform;
   }
   #prob-card-1 { top: 0; }
-  #prob-card-2 { top: 215px; }
+  #prob-card-2 { top: 225px; }
   .prob-label {
     font-size: 32px;
     font-weight: 600;
@@ -149,10 +206,11 @@
     padding: 58px 48px;
     text-align: center;
     margin-top: 20px;
+    position: relative;
   }
   .brand-circle {
-    width: 124px;
-    height: 124px;
+    width: 128px;
+    height: 128px;
     border-radius: 32px;
     background: #111111;
     display: inline-flex;
@@ -215,9 +273,9 @@
     border-radius: 10px;
   }
   .editor-body {
-    padding: 36px 34px;
+    padding: 32px 34px;
     position: relative;
-    height: 440px;
+    height: 455px;
   }
   .prop-line {
     display: flex;
@@ -229,8 +287,22 @@
     background: #161B22;
     font-size: 36px;
     font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.06);
   }
   .ok-tag { color: #3FB950; font-family: 'Consolas', monospace; }
+  .sim-bar-wrap {
+    margin-top: 22px;
+    height: 16px;
+    border-radius: 99px;
+    background: #21262D;
+    overflow: hidden;
+  }
+  #sim-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #E85D04, #F59E0B, #3FB950);
+    border-radius: 99px;
+  }
   #ui-cursor {
     position: absolute;
     left: 120px;
@@ -257,9 +329,9 @@
   }
   .term-card {
     width: 780px;
-    padding: 34px 36px;
+    padding: 32px 36px;
     font-family: 'Consolas', 'Courier New', monospace;
-    font-size: 32px;
+    font-size: 31px;
     line-height: 1.55;
   }
   .term-ok {
@@ -275,10 +347,11 @@
   .stat-stage {
     width: 780px;
     text-align: center;
-    margin-top: 100px;
+    margin-top: 70px;
+    position: relative;
   }
   .giant-stat {
-    font-size: 188px;
+    font-size: 192px;
     font-weight: 900;
     letter-spacing: -0.05em;
     line-height: 1.0;
@@ -293,12 +366,27 @@
     align-items: center;
     gap: 18px;
   }
+  .speed-meter {
+    margin: 42px auto 0;
+    width: 640px;
+    height: 22px;
+    border-radius: 99px;
+    background: rgba(17, 17, 17, 0.10);
+    overflow: hidden;
+  }
+  #speed-meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #111111 0%, #E85D04 100%);
+    border-radius: 99px;
+  }
 
   /* Scene 7: The Catch — Clean Editorial Data Card */
   .editorial-card {
     width: 780px;
     padding: 44px 46px;
     margin-top: 10px;
+    position: relative;
   }
   .ed-kicker {
     font-size: 28px;
@@ -349,9 +437,19 @@
     background: #FFFFFF;
     border: 1px solid rgba(17, 17, 17, 0.1);
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.10);
+    position: relative;
+    overflow: hidden;
   }
   .cmp-box.locked {
     border: 2px solid #E85D04;
+  }
+  #locked-sheen {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 90px;
+    background: linear-gradient(105deg, transparent, rgba(232, 93, 4, 0.18), transparent);
+    left: -120px;
   }
   .cmp-title { font-size: 38px; font-weight: 800; color: #111111; }
   .cmp-status { margin-top: 12px; font-size: 32px; font-weight: 700; color: #E85D04; }
@@ -372,6 +470,7 @@
     font-size: 62px;
     font-weight: 900;
     box-shadow: 0 24px 56px rgba(0, 0, 0, 0.14);
+    will-change: transform;
   }
   .choice-card.dark-c { background: #111111; color: #FFFFFF; }
   .choice-card.light-c { background: #FFFFFF; color: #111111; border: 2px solid #111111; }
@@ -406,13 +505,16 @@
     font-size: 30px;
     font-weight: 700;
     letter-spacing: 0.04em;
-    color: rgba(17, 17, 17, 0.24);
+    color: rgba(17, 17, 17, 0.26);
     z-index: 15;
   }
 </style>
 </head>
 <body>
   <div id="bg-grid"></div>
+  <div id="orb-warm" class="studio-orb"></div>
+  <div id="orb-cool" class="studio-orb"></div>
+  <div id="progress-rail"><div id="progress-fill"></div></div>
 
   <div id="stage">
     <!-- SCENE 1: COLD OPEN (FRAME 1 = DARK UNREAL VIEWPORT CARD + HOOK A TEXT ONLY) -->
@@ -425,30 +527,30 @@
                 <stop offset="0%" stop-color="#1E293B"/>
                 <stop offset="100%" stop-color="#0B1120"/>
               </linearGradient>
-              <linearGradient id="accentGlow" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#E85D04"/>
-                <stop offset="100%" stop-color="#F59E0B"/>
-              </linearGradient>
             </defs>
             <rect width="780" height="540" fill="url(#sky)"/>
-            <!-- 3D Perspective Terrain Grid -->
-            <g stroke="rgba(148,163,184,0.22)" stroke-width="1.5">
-              <line x1="0" y1="340" x2="780" y2="340"/>
-              <line x1="0" y1="385" x2="780" y2="385"/>
-              <line x1="0" y1="440" x2="780" y2="440"/>
-              <line x1="0" y1="505" x2="780" y2="505"/>
-              <line x1="390" y1="220" x2="40" y2="540"/>
-              <line x1="390" y1="220" x2="215" y2="540"/>
-              <line x1="390" y1="220" x2="390" y2="540"/>
-              <line x1="390" y1="220" x2="565" y2="540"/>
-              <line x1="390" y1="220" x2="740" y2="540"/>
+            <!-- Scrolling 3D Perspective Terrain Grid -->
+            <g id="vp-grid-h" stroke="rgba(148,163,184,0.30)" stroke-width="1.8">
+              <line id="gh-1" x1="0" y1="330" x2="780" y2="330"/>
+              <line id="gh-2" x1="0" y1="375" x2="780" y2="375"/>
+              <line id="gh-3" x1="0" y1="430" x2="780" y2="430"/>
+              <line id="gh-4" x1="0" y1="495" x2="780" y2="495"/>
             </g>
-            <!-- 3D Playable Island Wireframe + Shaded Mesh -->
-            <polygon points="150,340 270,195 430,225 565,165 655,340" fill="rgba(232,93,4,0.16)" stroke="#E85D04" stroke-width="3"/>
-            <polygon points="270,195 365,285 430,225" fill="rgba(245,158,11,0.28)" stroke="#F59E0B" stroke-width="2"/>
-            <polygon points="430,225 510,305 565,165" fill="rgba(56,189,248,0.20)" stroke="#38BDF8" stroke-width="2"/>
-            <!-- 3D Transform Gizmo -->
-            <g transform="translate(390,260)">
+            <g stroke="rgba(148,163,184,0.26)" stroke-width="1.5">
+              <line x1="390" y1="210" x2="30" y2="540"/>
+              <line x1="390" y1="210" x2="210" y2="540"/>
+              <line x1="390" y1="210" x2="390" y2="540"/>
+              <line x1="390" y1="210" x2="570" y2="540"/>
+              <line x1="390" y1="210" x2="750" y2="540"/>
+            </g>
+            <!-- Animated 3D Playable Island Wireframe + Shaded Mesh -->
+            <g id="vp-mesh" transform="translate(390,260)">
+              <polygon points="-240,80 -120,-65 40,-35 175,-95 265,80" fill="rgba(232,93,4,0.22)" stroke="#E85D04" stroke-width="3.5"/>
+              <polygon points="-120,-65 -25,25 40,-35" fill="rgba(245,158,11,0.34)" stroke="#F59E0B" stroke-width="2.5"/>
+              <polygon points="40,-35 120,45 175,-95" fill="rgba(56,189,248,0.28)" stroke="#38BDF8" stroke-width="2.5"/>
+            </g>
+            <!-- Animated 3D Transform Gizmo -->
+            <g id="vp-gizmo" transform="translate(390,260)">
               <line x1="0" y1="0" x2="0" y2="-95" stroke="#22C55E" stroke-width="5"/>
               <polygon points="0,-108 -10,-88 10,-88" fill="#22C55E"/>
               <line x1="0" y1="0" x2="95" y2="0" stroke="#EF4444" stroke-width="5"/>
@@ -456,11 +558,12 @@
               <line x1="0" y1="0" x2="-68" y2="52" stroke="#3B82F6" stroke-width="5"/>
               <circle cx="0" cy="0" r="10" fill="#FFFFFF"/>
             </g>
-            <!-- Clean Playable FPS Indicator -->
-            <rect x="28" y="26" width="176" height="44" rx="10" fill="rgba(15,23,42,0.85)" stroke="rgba(255,255,255,0.16)"/>
-            <circle cx="52" cy="48" r="7" fill="#22C55E"/>
-            <text x="70" y="56" fill="#F8FAFC" font-size="22" font-family="Consolas, monospace" font-weight="700">PLAY · 60FPS</text>
+            <!-- Live Playable FPS Indicator -->
+            <rect x="28" y="26" width="210" height="44" rx="10" fill="rgba(15,23,42,0.88)" stroke="rgba(255,255,255,0.18)"/>
+            <circle id="vp-rec-dot" cx="52" cy="48" r="7" fill="#22C55E"/>
+            <text id="vp-fps-txt" x="70" y="56" fill="#F8FAFC" font-size="22" font-family="Consolas, monospace" font-weight="700">PLAY · 60FPS</text>
           </svg>
+          <div id="vp-scanline"></div>
         </div>
       </div>
       <div id="s1-hook" class="hook-a-text">
@@ -493,7 +596,7 @@
     <div id="s3" class="scene">
       <div id="s3-card" class="studio-card reveal-hero">
         <div class="brand-circle">
-          <svg width="68" height="68" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2">
+          <svg id="brand-spinner" width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2">
             <circle cx="12" cy="12" r="9"/>
             <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
           </svg>
@@ -514,12 +617,13 @@
             <div class="tab active">Unreal Engine</div>
             <div class="tab">Blender 3D</div>
           </div>
-          <div id="clock-12h" class="clock-pill">12:00:00</div>
+          <div id="clock-12h" class="clock-pill">00:00:00</div>
         </div>
         <div class="editor-body">
           <div class="prop-line"><span>Persistent Run</span><span class="ok-tag">ACTIVE</span></div>
           <div class="prop-line"><span>Character Rigs</span><span class="ok-tag">EDITABLE ✓</span></div>
           <div id="rig-row" class="prop-line"><span>Physics &amp; Meshes</span><span class="ok-tag">EXPORT READY ✓</span></div>
+          <div class="sim-bar-wrap"><div id="sim-bar-fill"></div></div>
           <svg id="ui-cursor" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
             <polygon points="4,2 4,30 12,22 20,33 25,30 17,19 29,19" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
           </svg>
@@ -541,12 +645,14 @@
           <path id="conn-path-1" d="M 230 77 L 285 77" stroke="#111111" stroke-width="5" fill="none"/>
           <path id="conn-path-2" d="M 495 77 L 550 77" stroke="#111111" stroke-width="5" fill="none"/>
           <path id="conn-path-3" d="M 655 120 L 655 170 L 390 170 L 390 220" stroke="#111111" stroke-width="5" fill="none"/>
-          <circle cx="390" cy="218" r="9" fill="#E85D04"/>
+          <circle id="pkt-1" cx="230" cy="77" r="9" fill="#E85D04"/>
+          <circle id="pkt-2" cx="495" cy="77" r="9" fill="#E85D04"/>
+          <circle id="pkt-3" cx="390" cy="218" r="9" fill="#E85D04"/>
         </svg>
         <div id="s5-term" class="studio-card dark term-card">
           <div>$ riscv-sim --spec written_spec.md</div>
-          <div style="color:#8B949E;">&gt; synthesizing custom CPU core...</div>
-          <div style="margin-top:12px;"><span id="linux-ok" class="term-ok">[ OK ] Linux Kernel Booted (Sim)</span></div>
+          <div id="term-log" style="color:#8B949E;">&gt; synthesizing custom CPU core...</div>
+          <div style="margin-top:12px;"><span id="linux-ok" class="term-ok">[ OK ] Linux Kernel Booted (Sim)</span><span id="term-cursor">_</span></div>
         </div>
       </div>
     </div>
@@ -559,6 +665,7 @@
           <span style="display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:16px;background:#111111;color:#FFFFFF;font-family:Consolas,monospace;font-size:32px;font-weight:900;">&gt;_</span>
           <span>Codex Speed</span>
         </div>
+        <div class="speed-meter"><div id="speed-meter-fill"></div></div>
       </div>
     </div>
 
@@ -578,6 +685,7 @@
       </div>
       <div id="s7-compare" class="compare-strip">
         <div class="cmp-box locked">
+          <div id="locked-sheen"></div>
           <div class="cmp-title">GPT-Ada</div>
           <div class="cmp-status">🔒 Invite-Only</div>
         </div>
@@ -591,8 +699,8 @@
     <!-- SCENE 8: BINARY CTA + LOOP MORPH BACK TO FRAME 1 -->
     <div id="s8" class="scene">
       <div class="cta-grid">
-        <div class="choice-card dark-c cta-item">Trust it</div>
-        <div class="choice-card light-c cta-item">Pass</div>
+        <div id="cta-trust" class="choice-card dark-c cta-item">Trust it</div>
+        <div id="cta-pass" class="choice-card light-c cta-item">Pass</div>
       </div>
       <div class="cta-follow cta-item">Follow for daily AI.</div>
     </div>
@@ -615,69 +723,73 @@
   const show = (sel, t) => tl.set(sel, { autoAlpha: 1 }, t);
   const hide = (sel, t) => tl.set(sel, { autoAlpha: 0 }, t);
 
-  // Beat 1: Cold Open (01_hook) — Frame 1 visible immediately at t=0.0
+  // Beat 1: Cold Open (01_hook) — Frame 1 visible at t=0.0 with snappy 2.5D push for strong first-1s motion
   const b1 = bMap['01_hook'];
   tl.set('#s1', { autoAlpha: 1 }, 0);
-  studio.punchIn('#s1-card', 0.0, { duration: Math.max(1.2, b1.duration), fromScale: 1.0, toScale: 1.06, ease: 'power1.out' });
+  tl.fromTo('#s1-card', { scale: 0.86, y: 48, rotationX: 8 }, { scale: 1.04, y: 0, rotationX: 0, duration: 0.72, ease: 'power3.out' }, 0.0);
+  tl.fromTo('#s1-hook', { y: 44, scale: 0.90 }, { y: 0, scale: 1.02, duration: 0.62, ease: 'back.out(1.4)' }, 0.05);
+  tl.to('#s1-card', { scale: 1.08, y: -12, duration: Math.max(1.0, b1.duration - 0.72), ease: 'none' }, 0.72);
 
   // Beat 2: Old Problem (02_problem) — hardCut + stacked cards
   const b2 = bMap['02_problem'];
   hide('#s1', b2.start);
   show('#s2', b2.start);
-  studio.cardStackIn('#prob-card-1', b2.start, { duration: 0.42, fromY: 140, rotation: -1.5 });
-  studio.cardStackIn('#prob-card-2', b2.start + Math.min(1.5, b2.duration * 0.48), { duration: 0.44, fromY: 160, rotation: 1.2 });
+  studio.cardStackIn('#prob-card-1', b2.start, { duration: 0.44, fromY: 160, rotation: -1.8 });
+  studio.cardStackIn('#prob-card-2', b2.start + Math.min(1.4, b2.duration * 0.42), { duration: 0.46, fromY: 180, rotation: 1.4 });
 
   // Beat 3: Reveal (03_reveal) — shatterBreak + GPT-Ada #51
   const b3 = bMap['03_reveal'];
   studio.shatterBreak('#s2', Math.max(b2.end, b3.start - 0.16), { duration: 0.28 });
   show('#s3', b3.start);
-  studio.springPop('#s3-card', b3.start, { duration: 0.48, fromScale: 0.78, yOffset: 40 });
-  studio.numberCount('#num-51', b3.start + 0.55, { duration: 0.85, from: 0, to: 51, prefix: '#' });
+  studio.springPop('#s3-card', b3.start, { duration: 0.48, fromScale: 0.76, yOffset: 48 });
+  studio.numberCount('#num-51', b3.start + 0.45, { duration: 0.95, from: 0, to: 51, prefix: '#' });
+  tl.to('#s3-card', { scale: 1.06, duration: Math.max(1.0, b3.duration - 0.5), ease: 'none' }, b3.start + 0.5);
 
   // Beat 4: Proof 1 — 12h Unreal + Blender (zoomToHighlight + cursor)
   const b4 = bMap['04_proof_3d'];
   hide('#s3', b4.start);
   show('#s4', b4.start);
-  studio.springPop('#s4-card', b4.start, { duration: 0.36, fromScale: 0.94, yOffset: 24 });
-  tl.to('#ui-cursor', { x: 460, y: -62, duration: 1.2, ease: 'power2.inOut' }, b4.start + 1.1);
-  studio.zoomToHighlight('#s4-card', b4.start + 2.2, { duration: 0.6, toScale: 1.08, toY: -18 });
+  studio.springPop('#s4-card', b4.start, { duration: 0.38, fromScale: 0.92, yOffset: 30 });
+  tl.to('#ui-cursor', { x: 465, y: -64, duration: 1.35, ease: 'power2.inOut' }, b4.start + 0.9);
+  studio.zoomToHighlight('#s4-card', b4.start + 2.1, { duration: 0.65, toScale: 1.08, toY: -18 });
 
   // Beat 5: Proof 2 — RISC-V CPU Booting Linux (drawConnector + zoom)
   const b5 = bMap['05_proof_riscv'];
   hide('#s4', b5.start);
   show('#s5', b5.start);
-  studio.drawConnector('#conn-path-1', b5.start + 0.15, { duration: 0.45 });
-  studio.drawConnector('#conn-path-2', b5.start + 0.65, { duration: 0.45 });
-  studio.drawConnector('#conn-path-3', b5.start + 1.15, { duration: 0.65 });
-  studio.zoomToHighlight('#s5-term', b5.start + 2.0, { duration: 0.55, toScale: 1.07 });
+  studio.drawConnector('#conn-path-1', b5.start + 0.12, { duration: 0.45 });
+  studio.drawConnector('#conn-path-2', b5.start + 0.60, { duration: 0.45 });
+  studio.drawConnector('#conn-path-3', b5.start + 1.08, { duration: 0.65 });
+  studio.zoomToHighlight('#s5-term', b5.start + 1.9, { duration: 0.6, toScale: 1.07 });
 
   // Beat 6: Proof 3 — Single Hero Benchmark +30% Codex (single cameraPan left)
   const b6 = bMap['06_proof_codex'];
   studio.cameraPan('#s5', '#s6', b6.start, { duration: 0.42, direction: 'left' });
-  tl.to('#bg-grid', { x: -110, duration: 0.42, ease: 'power3.inOut' }, b6.start);
-  studio.numberCount('#num-30', b6.start + 0.25, { duration: 0.9, from: 0, to: 30, prefix: '+', suffix: '%' });
-  studio.springPop('#codex-label', b6.start + 0.6, { duration: 0.42, fromScale: 0.85, yOffset: 20 });
+  studio.numberCount('#num-30', b6.start + 0.22, { duration: 0.95, from: 0, to: 30, prefix: '+', suffix: '%' });
+  studio.springPop('#codex-label', b6.start + 0.55, { duration: 0.42, fromScale: 0.85, yOffset: 24 });
+  tl.to('#speed-meter-fill', { width: '86%', duration: Math.max(1.2, b6.duration - 0.35), ease: 'power2.out' }, b6.start + 0.25);
 
-  // Beat 7: The Catch (hardCut after 0.32s music dropout + impactShake + highlightSweep)
+  // Beat 7: The Catch (hardCut after 0.336s music dropout + impactShake + highlightSweep)
   const b7 = bMap['07_catch'];
   hide('#s6', b7.start);
   show('#s7', b7.start);
-  studio.impactShake('#s7-card', b7.start, { intensity: 9, duration: 0.22 });
-  studio.highlightSweep('#catch-hl', b7.start + 1.35, { duration: 0.45 });
-  studio.cardStackIn('#s7-compare', b7.start + b7.duration * 0.52, { duration: 0.45, fromY: 90, rotation: 0 });
+  studio.impactShake('#s7-card', b7.start, { intensity: 11, duration: 0.24 });
+  studio.highlightSweep('#catch-hl', b7.start + 1.35, { duration: 0.50 });
+  studio.cardStackIn('#s7-compare', b7.start + b7.duration * 0.48, { duration: 0.48, fromY: 110, rotation: 0 });
+  tl.to('#s7-card', { y: -16, scale: 1.03, duration: b7.duration, ease: 'none' }, b7.start + 0.25);
 
   // Beat 8: Binary CTA + Visual Loop Morph Back to Frame 1
   const b8 = bMap['08_cta'];
   hide('#s7', b8.start);
   show('#s8', b8.start);
-  studio.whipSlide('#s8', b8.start, { duration: 0.34, fromX: 0, fromY: -220 });
-  studio.staggerBullets('.cta-item', b8.start + 0.35, { duration: 0.38, stagger: 0.28, yOffset: 28 });
+  studio.whipSlide('#s8', b8.start, { duration: 0.36, fromX: 0, fromY: -220 });
+  studio.staggerBullets('.cta-item', b8.start + 0.30, { duration: 0.40, stagger: 0.26, yOffset: 32 });
 
   // Final 0.65s: Seamless visual loop back to Frame 1 anchor
   const loopT = Math.max(b8.end, totalDur - 0.65);
   hide('#s8', loopT);
   tl.set('#s1', { autoAlpha: 1 }, loopT);
-  tl.fromTo('#s1-card', { scale: 0.94, autoAlpha: 0.7 }, { scale: 1.0, autoAlpha: 1, duration: 0.55, ease: 'power2.out' }, loopT);
+  tl.fromTo('#s1-card', { scale: 0.90, autoAlpha: 0.72 }, { scale: 1.0, autoAlpha: 1, duration: 0.58, ease: 'power2.out' }, loopT);
 
   // Dynamic Kinetic Typography (v2.0) synced to TIMINGS.json
   const captionPages = window.EquityCaptions.buildCaptionPages(timings.words, {
@@ -686,15 +798,147 @@
     breakOnSilenceAfterMilliseconds: 220,
   });
 
+  // Cached DOM handles for deterministic per-frame continuous motion
+  const bgGrid = document.getElementById('bg-grid');
+  const orbWarm = document.getElementById('orb-warm');
+  const orbCool = document.getElementById('orb-cool');
+  const progressFill = document.getElementById('progress-fill');
+  const vpScan = document.getElementById('vp-scanline');
+  const vpMesh = document.getElementById('vp-mesh');
+  const vpGizmo = document.getElementById('vp-gizmo');
+  const vpFpsTxt = document.getElementById('vp-fps-txt');
+  const vpRecDot = document.getElementById('vp-rec-dot');
+  const ghLines = [1, 2, 3, 4].map(i => document.getElementById(`gh-${i}`));
+  const prob1 = document.getElementById('prob-card-1');
+  const prob2 = document.getElementById('prob-card-2');
+  const brandSpinner = document.getElementById('brand-spinner');
+  const clockEl = document.getElementById('clock-12h');
+  const simBarFill = document.getElementById('sim-bar-fill');
+  const pkt1 = document.getElementById('pkt-1');
+  const pkt2 = document.getElementById('pkt-2');
+  const pkt3 = document.getElementById('pkt-3');
+  const termLog = document.getElementById('term-log');
+  const termCursor = document.getElementById('term-cursor');
+  const lockedSheen = document.getElementById('locked-sheen');
+  const ctaTrust = document.getElementById('cta-trust');
+  const ctaPass = document.getElementById('cta-pass');
+
+  const bootLogs = [
+    '> synthesizing custom CPU core...',
+    '> verifying RV64IMAC pipeline...',
+    '> mounting virtual initramfs...',
+    '> booting Linux 6.12 kernel...',
+  ];
+
   studio.mountRenderHook(function onFrame(t) {
-    // Suppress duplicate caption on Frame 1 (Hook A is already hero text) and final loop settle
+    // 1. Continuous studio grid parallax + ambient light orb glide (eliminates freeze/static frames)
+    const gx = -(t * 62) % 26;
+    const gy = -(t * 36) % 26;
+    bgGrid.style.transform = `translate3d(${gx.toFixed(2)}px, ${gy.toFixed(2)}px, 0)`;
+
+    const ox1 = Math.sin(t * 0.95) * 210 + 140;
+    const oy1 = Math.cos(t * 0.72) * 180;
+    orbWarm.style.transform = `translate3d(${ox1.toFixed(1)}px, ${oy1.toFixed(1)}px, 0)`;
+
+    const ox2 = Math.cos(t * 0.85) * 195 - 120;
+    const oy2 = Math.sin(t * 0.68) * 210;
+    orbCool.style.transform = `translate3d(${ox2.toFixed(1)}px, ${oy2.toFixed(1)}px, 0)`;
+
+    // 2. Top progress rail
+    progressFill.style.width = `${Math.min(100, (t / totalDur) * 100).toFixed(2)}%`;
+
+    // 3. Scene 1 (Unreal 3D viewport continuous camera/grid/scanline/mesh motion)
+    if (t < b2.start || t >= loopT) {
+      const scanY = ((t * 380) % 540);
+      vpScan.style.transform = `translate3d(0, ${scanY.toFixed(1)}px, 0)`;
+      const meshScaleX = 1.0 + 0.08 * Math.sin(t * 2.6);
+      const meshY = 260 + Math.sin(t * 3.1) * 14;
+      vpMesh.setAttribute('transform', `translate(390,${meshY.toFixed(1)}) scale(${meshScaleX.toFixed(3)},1)`);
+      vpGizmo.setAttribute('transform', `translate(390,${meshY.toFixed(1)}) rotate(${(Math.sin(t * 2.8) * 18).toFixed(1)})`);
+      const frameNum = Math.floor(t * 60);
+      vpFpsTxt.textContent = `PLAY · 60FPS #${String(frameNum).padStart(3, '0')}`;
+      vpRecDot.setAttribute('opacity', (0.45 + 0.55 * Math.abs(Math.sin(t * 5.0))).toFixed(2));
+      ghLines.forEach((ln, idx) => {
+        const phase = ((t * 0.85 + idx * 0.25) % 1.0);
+        const yPos = 290 + phase * phase * 240;
+        ln.setAttribute('y1', yPos.toFixed(1));
+        ln.setAttribute('y2', yPos.toFixed(1));
+      });
+    }
+
+    // 4. Scene 2 continuous counter-phase hover
+    if (t >= b2.start && t < b3.start) {
+      const dt = t - b2.start;
+      if (dt > 0.45) {
+        prob1.style.marginTop = `${(Math.sin(dt * 3.2) * 10).toFixed(1)}px`;
+        prob2.style.marginTop = `${(Math.cos(dt * 3.0) * 10).toFixed(1)}px`;
+      }
+    }
+
+    // 5. Scene 3 continuous emblem spin
+    if (t >= b3.start && t < b4.start) {
+      brandSpinner.style.transform = `rotate(${((t - b3.start) * 72).toFixed(1)}deg)`;
+    }
+
+    // 6. Scene 4 live 12-hour simulation clock + progress bar
+    if (t >= b4.start && t < b5.start) {
+      const p = Math.max(0, Math.min(1, (t - b4.start) / Math.max(0.1, b4.duration)));
+      const simSec = Math.floor(p * 12 * 3600);
+      const hh = String(Math.floor(simSec / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((simSec % 3600) / 60)).padStart(2, '0');
+      const ss = String(simSec % 60).padStart(2, '0');
+      clockEl.textContent = `${hh}:${mm}:${ss}`;
+      simBarFill.style.width = `${(p * 100).toFixed(1)}%`;
+    }
+
+    // 7. Scene 5 live RISC-V data packets + blinking terminal cursor
+    if (t >= b5.start && t < b6.start) {
+      const dt = t - b5.start;
+      const p1 = (dt * 1.6) % 1;
+      pkt1.setAttribute('cx', (230 + p1 * 55).toFixed(1));
+      const p2 = ((dt * 1.6) + 0.35) % 1;
+      pkt2.setAttribute('cx', (495 + p2 * 55).toFixed(1));
+      const p3 = ((dt * 1.1) + 0.6) % 1;
+      if (p3 < 0.3) {
+        pkt3.setAttribute('cx', '655');
+        pkt3.setAttribute('cy', (120 + (p3 / 0.3) * 50).toFixed(1));
+      } else if (p3 < 0.75) {
+        pkt3.setAttribute('cx', (655 - ((p3 - 0.3) / 0.45) * 265).toFixed(1));
+        pkt3.setAttribute('cy', '170');
+      } else {
+        pkt3.setAttribute('cx', '390');
+        pkt3.setAttribute('cy', (170 + ((p3 - 0.75) / 0.25) * 50).toFixed(1));
+      }
+      const logIdx = Math.min(bootLogs.length - 1, Math.floor((dt / Math.max(0.1, b5.duration)) * bootLogs.length));
+      termLog.textContent = bootLogs[logIdx];
+      termCursor.style.opacity = Math.floor(dt * 4) % 2 === 0 ? '1' : '0';
+    }
+
+    // 8. Scene 7 continuous diagonal sheen across Invite-Only card
+    if (t >= b7.start && t < b8.start) {
+      const dt = t - b7.start;
+      const sx = -120 + ((dt * 240) % 520);
+      lockedSheen.style.transform = `translate3d(${sx.toFixed(1)}px, 0, 0)`;
+    }
+
+    // 9. Scene 8 alternating pulse on Trust it / Pass cards
+    if (t >= b8.start && t < loopT) {
+      const dt = t - b8.start;
+      if (dt > 0.7) {
+        const sA = 1.0 + 0.045 * Math.sin(dt * 4.2);
+        const sB = 1.0 - 0.045 * Math.sin(dt * 4.2);
+        ctaTrust.style.transform = `scale(${sA.toFixed(3)})`;
+        ctaPass.style.transform = `scale(${sB.toFixed(3)})`;
+      }
+    }
+
+    // 10. Captions: suppress on Frame 1 (Hook A is hero text) and final loop settle
     if (t < b2.start || t >= loopT) {
       const capEl = document.getElementById('caption-layer');
       capEl.innerHTML = '';
       capEl.style.opacity = '0';
       return;
     }
-    const activeBeat = timings.beats.find(b => t >= b.start && t <= b.end + 0.12);
     window.EquityCaptions.renderKineticPhrase(
       '#caption-layer',
       captionPages,

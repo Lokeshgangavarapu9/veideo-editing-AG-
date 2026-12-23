@@ -1,11 +1,21 @@
 {
-  "duration_s": 54.061,
-  "bgm": "02_references/audio_library/bgm/duru-bed-rhythm-perspective.mp3",
-  "bgm_bed_db": -23.0,
-  "silence_drop_window_s": [
-    20.491,
-    20.771
+  "schema_version": "2.1",
+  "duration_s": 47.021,
+  "bgm": "02_references/audio_library/bgm/elora-pulse-g1-studio.mp3",
+  "bgm_relative_to_voice_db": -23.5,
+  "reveal_voice_pause_s": [
+    9.216,
+    9.486
   ],
+  "catch_music_dropout_s": [
+    27.791,
+    28.151
+  ],
+  "stems": {
+    "voice": "C:\\Users\\LOKESH\\17-12-1016\\equitypoint-reels\\04_projects\\2026-12-23-openai-gpt-ada-voyager\\assets\\audio\\voice_stem.wav",
+    "bgm_ducked": "C:\\Users\\LOKESH\\17-12-1016\\equitypoint-reels\\04_projects\\2026-12-23-openai-gpt-ada-voyager\\assets\\audio\\bgm_ducked_stem.wav",
+    "master": "C:\\Users\\LOKESH\\17-12-1016\\equitypoint-reels\\04_projects\\2026-12-23-openai-gpt-ada-voyager\\assets\\audio\\master_audio.wav"
+  },
   "voice": {
     "persona": "Elora",
     "model": "kokoro-v1.0.fp16.onnx",
@@ -19,83 +29,83 @@
   "sfx_events": [
     {
       "id": "pop-large-in",
-      "hit_time_s": 0.206,
+      "hit_time_s": 0.14,
       "sync_offset_s": 0.011,
-      "start_s": 0.195,
-      "gain_db": -15.5,
-      "reason": "OpenAI logo springPop"
-    },
-    {
-      "id": "pop-medium-in",
-      "hit_time_s": 3.731,
-      "sync_offset_s": 0.011,
-      "start_s": 3.72,
-      "gain_db": -16.0,
-      "reason": "Unreal Engine logo springPop"
-    },
-    {
-      "id": "whoosh-fast-medium",
-      "hit_time_s": 6.413,
-      "sync_offset_s": 0.096,
-      "start_s": 6.317,
-      "gain_db": -16.0,
-      "reason": "Whip slide to 51 Models split"
-    },
-    {
-      "id": "pop-medium-in",
-      "hit_time_s": 14.86,
-      "sync_offset_s": 0.011,
-      "start_s": 14.849,
-      "gain_db": -16.0,
-      "reason": "Blender logo springPop"
+      "start_s": 0.129,
+      "gain_db": -16.5,
+      "reason": "Frame 1 hook card pop"
     },
     {
       "id": "click-snap-firm",
-      "hit_time_s": 17.382,
+      "hit_time_s": 5.985,
       "sync_offset_s": 0.015,
-      "start_s": 17.367,
-      "gain_db": -16.5,
-      "reason": "Editable 3D rig snap"
+      "start_s": 5.97,
+      "gain_db": -17.0,
+      "reason": "Red X rig stamp"
     },
     {
       "id": "reverse-whoosh-short-strong",
-      "hit_time_s": 20.751,
+      "hit_time_s": 9.466,
       "sync_offset_s": 0.34,
-      "start_s": 20.411,
-      "gain_db": -15.5,
-      "reason": "Riser into silence drop"
-    },
-    {
-      "id": "bass-808-short",
-      "hit_time_s": 20.851,
-      "sync_offset_s": 0.011,
-      "start_s": 20.84,
-      "gain_db": -14.5,
-      "reason": "808 drop on hardware turn"
-    },
-    {
-      "id": "pop-medium-in",
-      "hit_time_s": 24.956,
-      "sync_offset_s": 0.011,
-      "start_s": 24.945,
+      "start_s": 9.126,
       "gain_db": -16.0,
-      "reason": "Linux logo springPop"
-    },
-    {
-      "id": "writing-highlighter",
-      "hit_time_s": 33.583,
-      "sync_offset_s": 0.0,
-      "start_s": 33.583,
-      "gain_db": -16.5,
-      "reason": "Highlight sweep on +30% / 91%"
+      "reason": "Riser into Reveal"
     },
     {
       "id": "impact-medium-firm",
-      "hit_time_s": 39.903,
+      "hit_time_s": 9.526,
       "sync_offset_s": 0.012,
-      "start_s": 39.891,
+      "start_s": 9.514,
+      "gain_db": -15.5,
+      "reason": "Shatter break on GPT-Ada reveal"
+    },
+    {
+      "id": "click-snap-firm",
+      "hit_time_s": 17.881,
+      "sync_offset_s": 0.015,
+      "start_s": 17.866,
+      "gain_db": -17.0,
+      "reason": "Export Rig UI click"
+    },
+    {
+      "id": "pop-medium-in",
+      "hit_time_s": 22.762,
+      "sync_offset_s": 0.011,
+      "start_s": 22.751,
+      "gain_db": -16.5,
+      "reason": "Linux Booted terminal ping"
+    },
+    {
+      "id": "whoosh-fast-medium",
+      "hit_time_s": 24.769,
+      "sync_offset_s": 0.096,
+      "start_s": 24.673,
+      "gain_db": -17.0,
+      "reason": "Single cameraPan to +30% Codex"
+    },
+    {
+      "id": "pop-large-in",
+      "hit_time_s": 26.713,
+      "sync_offset_s": 0.011,
+      "start_s": 26.702,
+      "gain_db": -16.0,
+      "reason": "+30% hero counter land"
+    },
+    {
+      "id": "bass-808-short",
+      "hit_time_s": 28.171,
+      "sync_offset_s": 0.011,
+      "start_s": 28.16,
       "gain_db": -15.0,
-      "reason": "Catch reveal punch"
+      "reason": "Sub-bass punch after 0.30s Catch dropout"
+    },
+    {
+      "id": "writing-highlighter",
+      "hit_time_s": 31.403,
+      "sync_offset_s": 0.0,
+      "start_s": 31.403,
+      "gain_db": -17.0,
+      "reason": "Invite-Only highlight sweep"
     }
   ]
 }

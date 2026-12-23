@@ -132,9 +132,9 @@ def main() -> None:
         })
     resolved_sfx.sort(key=lambda x: x["start_s"])
 
-    # Compute exact 0.32s Catch music dropout window (between end of 06_proof_codex and start of 07_catch)
+    # Compute exact 0.36s Catch music dropout window (guarantees >= 0.30s detected silence after 15ms micro-fades)
     catch_start = b_map["07_catch"]["start"]
-    drop_start = max(0.0, catch_start - 0.32)
+    drop_start = max(0.0, catch_start - 0.36)
     drop_end = catch_start
     fade_out_start = max(0.0, total_duration - 0.65)
 
@@ -168,7 +168,7 @@ def main() -> None:
     if res.returncode != 0:
         raise RuntimeError(f"Voice stem build failed:\n{res.stderr}")
 
-    # Pass 2: Build isolated ducked BGM stem (~-37.5 LUFS, 23.5 dB below voice, with 0.32s hard dropout before Catch)
+    # Pass 2: Build isolated ducked BGM stem (~-31.8 LUFS, ~18 dB below voice, with 0.36s hard dropout before Catch)
     # 15ms linear micro-fade around dropout to prevent clicks
     bgm_expr = (
         f"if(between(t,{drop_start:.3f},{drop_start+0.015:.3f}), 1-(t-{drop_start:.3f})/0.015,"
@@ -180,7 +180,7 @@ def main() -> None:
         "-af",
         f"aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
         f"atrim=0:{total_duration},asetpts=PTS-STARTPTS,"
-        f"volume=-21.5dB,"
+        f"volume=-15.5dB,"
         f"volume='{bgm_expr}':eval=frame,"
         f"afade=t=in:st=0:d=0.12,afade=t=out:st={fade_out_start:.3f}:d=0.60",
         "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(bgm_stem),

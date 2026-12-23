@@ -27,5 +27,8 @@ _thumb_tmp.html
 .DS_Store
 Thumbs.db
 .env
+*token*.json
+client_secret*.json
+07_youtube_analytics/data/analytics.db
 Microsoft/
 New folder/

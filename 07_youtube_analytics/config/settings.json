@@ -1,0 +1,24 @@
+{
+  "phase": 1,
+  "channel_handle": "@eliora-h2z",
+  "secrets_dir_relative": "../00_PRODUCTION_SYSTEM/.youtube_secrets",
+  "client_secret_file": "client_secret.json",
+  "token_file": "token_analytics.json",
+  "scopes": [
+    "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/yt-analytics.readonly"
+  ],
+  "monetary_enabled": false,
+  "checkpoints_hours": {
+    "72h": 72,
+    "7d": 168,
+    "28d": 672
+  },
+  "thresholds": {
+    "min_engaged_views_for_signal": 100,
+    "target_avg_view_pct": 70.0,
+    "strong_avg_view_pct": 85.0,
+    "retention_cliff_drop_pct": 12.0,
+    "min_shorts_for_qa_correlation": 30
+  }
+}

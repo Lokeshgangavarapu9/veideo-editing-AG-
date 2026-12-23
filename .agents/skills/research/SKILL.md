@@ -67,18 +67,18 @@ For external tooling, skills or implementation ideas, research official GitHub r
 
 The packet must contain:
 
-- one primary editorial mode, original one-sentence thesis, and hook curiosity gap;
-- directed **Elora** script (with per-sentence prosody/pause/pronunciation notes, auditioning 2–3 hook candidates on the first 5s) + **Beat Contracts** (`spoken_line`, `viewer_takeaway`, `claim_id`, `asset_id` + `rights_status`, `visual_purpose` including `typography_or_data`, `camera_motion`, `caption_mode`, `audio_state` + `sfx` or `null`, and `transition_reason`);
-- Primary-Source Claim Ledger & Asset/Rights Ledger (3–5 authoritative sources);
-- sleek BGM + selective purposeful SFX rationale (`sfx: null` and stillness are valid);
-- fail-closed Gate 2 whole-video low-res proxy + dense `1–2s` / scene-boundary contact sheet plan;
+- one primary editorial mode, original one-sentence thesis, and **3-Variant Hook Lab** (`(A)` striking real visual, `(B)` bold number/claim, `(C)` question/contradiction) picking 1 winner with rationale and placing the strongest real visual in `0–3s`;
+- directed **Elora** script (with per-line `speed` `0.98–1.12` and `emphasis` words matching `04_projects/_template/segments.schema.json`, plus pronunciation notes) + **Beat Contracts** (`spoken_line`, `viewer_takeaway`, `claim_id`, `asset_id` + `rights_status`, `visual_purpose` including graphical visual intros, colorful brand/app logo popups, or `typography_or_data`, `motion_primitive` from `04_projects/_lib/motion.js`, `caption_mode` via `_lib/captions.js`, `audio_state` + `sfx` or `null`, and `transition_reason`);
+- Primary-Source Claim Ledger & Asset/Rights Ledger (3–5 authoritative sources + any brand/app logos needed);
+- sleek BGM + selective purposeful SFX rationale (`sfx: null` and stillness are valid; 2–3 dynamic drops/risers for `LRA >= 2.5 LU`);
+- fail-closed Gate 2 whole-video `--draft` proxy + `qa_gate.py --draft` (`qa_gate.json` PASS) + dense `1–2s` / scene-boundary contact sheet plan;
 - storage estimate and cleanup list;
 - explicit assumptions and open questions.
 
 ### 5. Submit to Autonomous Gate 1 Reviewer (`gate-reviewer-agent`)
 
 Once `02_references/research/<YYYY-MM-DD>-<slug>/README.md` is saved, **spawn `.agents/skills/gate-reviewer-agent/SKILL.md` (Gate 1)** with ONLY `01_channel_brand/LEARNING_MEMORY.md` and the new research packet:
-- If `VERDICT: APPROVE` → Proceed **automatically** to Stage 4 (create project folder, generate Elora voiceover, fetch clips, and build the unified full-length timeline + 6–8 Gate 2 keyframes) without pausing for the user.
+- If `VERDICT: APPROVE` → Proceed **automatically** to Stage 4 (create project folder, generate Elora voiceover, fetch real clips/logos/screenshots, build the unified full-length timeline using `_lib/motion.js` & `_lib/captions.js`, render `--draft` proxy + `qa_gate.py --draft` + dense `1–2s` contact sheet for Gate 2) without pausing for the user.
 - If `VERDICT: REJECT` → Fix ONLY the listed items and re-submit (max 2 auto-retries).
 - Pause for user approval ONLY if the user explicitly requested `"manual gates"` or `gate-reviewer-agent` returns `VERDICT: ESCALATE_TO_USER`.
 

@@ -111,6 +111,27 @@
       "skillPath": "skills/webapp-testing/SKILL.md",
       "source": "anthropics/skills",
       "sourceType": "github"
+    },
+    "yt-package": {
+      "commit": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
+      "computedHash": "e8218b0026cf97d5e822d2a6f136b228a626773a3525c59cb8a4d000bd63c203",
+      "skillPath": "skills/yt-package/SKILL.md",
+      "source": "Jakeschincariol/youtube-agent-skill",
+      "sourceType": "github"
+    },
+    "yt-retention": {
+      "commit": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
+      "computedHash": "86753b8ad02e72c47d35cc0d67de767d8359aa21b1a64051f9751ad2548335f5",
+      "skillPath": "skills/yt-retention/SKILL.md",
+      "source": "Jakeschincariol/youtube-agent-skill",
+      "sourceType": "github"
+    },
+    "yt-viral": {
+      "commit": "a2feb2104981a375ffd4f87ee04f4f5344ac43c6",
+      "computedHash": "7029e8397452b783348ca179e99a566459dce3aa816fbf973ef088e0843d702a",
+      "skillPath": "skills/yt-viral/SKILL.md",
+      "source": "Jakeschincariol/youtube-agent-skill",
+      "sourceType": "github"
     }
   },
   "version": 2

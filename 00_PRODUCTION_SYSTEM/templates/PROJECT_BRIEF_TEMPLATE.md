@@ -32,7 +32,7 @@
 - **BGM Choice (`02_references/audio_library/bgm/` — BANNED: `duru-ai-ep2-music.mp3` & `duru-reacts.mp3`):**
 - **Clearly Audible Paired SFX (`-14` to `-19 dB`, sync-offset aligned, `>= 80 ms` spacing):**
 
-## 5. Gate 2 — Unified Full-Timeline Keyframe Check (NO Separate 10–12s Proof Video)
-- **Unified Build Coverage (`0:00–45–50s`):** ONE continuous `index.html` checked via 6–8 keyframes (`0:00`, `0:10`, `0:20`, `0:25`, `0:35`, `0:43` + `>= 540px` highlight crops) + `AUDIO_PLAN.json` + QC summary (`freezedetect=0`).
-- **Instant Rejection Triggers:** Small floating `980×800px` boxes, pink haze over video, banned cheesy BGM, overused/fake AI visuals, desktop-width unreadable text, third-party commentary YouTuber clips, male voice, or text overlap.
+## 5. Gate 2 — Whole-Video `--draft` Proxy & Numeric QA Gate (FAIL-CLOSED)
+- **Unified Build Coverage (`0:00–45–50s`):** ONE continuous `index.html` (`_lib/motion.js`, `_lib/captions.js`) rendered via `04_projects/_template/render_video.py --draft`, checked with `python 00_PRODUCTION_SYSTEM/qa_gate.py draft_proxy.mp4 --draft` (`qa_gate.json` PASS) + dense `1–2s` & scene-boundary contact sheet (including `>= 540px` highlight crops and final `1.5s` of every embedded clip) + `AUDIO_PLAN.json`. Never submit 6–8 sparse keyframes alone.
+- **Instant Rejection Triggers:** Missing/failing `qa_gate.py --draft`, multi-second blank plain-cream text-card walls, missing brand logo popups when naming apps/brands, soft/small VO, small floating `980×800px` boxes, pink haze over video, banned cheesy BGM, overused/fake AI visuals, desktop-width unreadable text, third-party commentary YouTuber clips, male voice, or text overlap.
 - **Gate 2 Status:** `awaiting gate-reviewer-agent (Gate 2)`

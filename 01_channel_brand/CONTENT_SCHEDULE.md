@@ -5,4 +5,5 @@
 
 | # | Slug / Topic | Editorial Mode | Status | Export Path | Notes |
 |---|---|---|---|---|---|
-| 01 | *(Next topic — ready to plan)* | `TBD` | `planned` | — | Run `--outliers` or pick breaking AI news |
+| 01 | `2026-12-23-openai-gpt-ada-voyager` — OpenAI GPT-Ada (Voyager) | `live-product-demo` | `gate-1-ready` | — | Dec 21 launch: editable 3D worlds, RISC-V CPU, robot, invite-only catch |
+| 02 | `2026-12-23-claude-opus-5-6-sonnet-5-6` — Claude Opus 5.6 & Sonnet 5.6 | `kinetic-data-explainer` | `gate-1-ready` | — | Dec 21 launch: PCB-motor demo, 1/3 cost vs Astra, 2 catches + 2× holiday limits |

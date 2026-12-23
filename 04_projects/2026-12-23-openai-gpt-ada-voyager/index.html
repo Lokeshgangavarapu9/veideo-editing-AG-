@@ -97,6 +97,11 @@
     visibility: hidden;
     will-change: transform, opacity;
   }
+  /* Frame 0 (t=0.00s) MUST be immediately visible as the scroll-stop / thumbnail */
+  #s1 {
+    opacity: 1;
+    visibility: visible;
+  }
 
   /* Unified v2.1 Soft 3D Studio Card */
   .studio-card {
@@ -696,13 +701,12 @@
       </div>
     </div>
 
-    <!-- SCENE 8: BINARY CTA + LOOP MORPH BACK TO FRAME 1 -->
+    <!-- SCENE 8: BINARY CTA + LOOP MORPH BACK TO FRAME 1 (no duplicate follow text) -->
     <div id="s8" class="scene">
       <div class="cta-grid">
         <div id="cta-trust" class="choice-card dark-c cta-item">Trust it</div>
         <div id="cta-pass" class="choice-card light-c cta-item">Pass</div>
       </div>
-      <div class="cta-follow cta-item">Follow for daily AI.</div>
     </div>
   </div>
 
@@ -723,12 +727,12 @@
   const show = (sel, t) => tl.set(sel, { autoAlpha: 1 }, t);
   const hide = (sel, t) => tl.set(sel, { autoAlpha: 0 }, t);
 
-  // Beat 1: Cold Open (01_hook) — Frame 1 visible at t=0.0 with snappy 2.5D push for strong first-1s motion
+  // Beat 1: Cold Open (01_hook) — Frame 0 immediately visible & crisp at t=0.00s, then snappy 2.5D push
   const b1 = bMap['01_hook'];
-  tl.set('#s1', { autoAlpha: 1 }, 0);
-  tl.fromTo('#s1-card', { scale: 0.86, y: 48, rotationX: 8 }, { scale: 1.04, y: 0, rotationX: 0, duration: 0.72, ease: 'power3.out' }, 0.0);
-  tl.fromTo('#s1-hook', { y: 44, scale: 0.90 }, { y: 0, scale: 1.02, duration: 0.62, ease: 'back.out(1.4)' }, 0.05);
-  tl.to('#s1-card', { scale: 1.08, y: -12, duration: Math.max(1.0, b1.duration - 0.72), ease: 'none' }, 0.72);
+  tl.set('#s1', { opacity: 1, visibility: 'visible' }, 0);
+  tl.fromTo('#s1-card', { scale: 0.94, y: 18, rotationX: 5 }, { scale: 1.05, y: 0, rotationX: 0, duration: 0.68, ease: 'power3.out', immediateRender: true }, 0.0);
+  tl.fromTo('#s1-hook', { y: 16, scale: 0.95 }, { y: 0, scale: 1.02, duration: 0.58, ease: 'back.out(1.4)', immediateRender: true }, 0.0);
+  tl.to('#s1-card', { scale: 1.09, y: -14, duration: Math.max(1.0, b1.duration - 0.68), ease: 'none' }, 0.68);
 
   // Beat 2: Old Problem (02_problem) — hardCut + stacked cards
   const b2 = bMap['02_problem'];
@@ -791,8 +795,35 @@
   tl.set('#s1', { autoAlpha: 1 }, loopT);
   tl.fromTo('#s1-card', { scale: 0.90, autoAlpha: 0.72 }, { scale: 1.0, autoAlpha: 1, duration: 0.58, ease: 'power2.out' }, loopT);
 
+  // Normalize spoken number words to crisp numerals in captions (matches on-screen cards)
+  const numWordMap = {
+    'fourteen': '14',
+    'fifty-first': '51st',
+    'twelve': '12',
+    'thirty': '30',
+  };
+  const displayWords = [];
+  for (let i = 0; i < timings.words.length; i++) {
+    const w = timings.words[i];
+    const next = timings.words[i + 1];
+    const lower = w.word.toLowerCase().replace(/[^a-z-]/g, '');
+    const nextLower = next ? next.word.toLowerCase().replace(/[^a-z]/g, '') : '';
+    if (lower === 'thirty' && nextLower === 'percent') {
+      const punct = next.word.replace(/[a-zA-Z]/g, '');
+      displayWords.push({ ...w, word: '30%' + punct, end: next.end });
+      i++;
+      continue;
+    }
+    if (numWordMap[lower]) {
+      const punct = w.word.replace(/[a-zA-Z-]/g, '');
+      displayWords.push({ ...w, word: numWordMap[lower] + punct });
+    } else {
+      displayWords.push(w);
+    }
+  }
+
   // Dynamic Kinetic Typography (v2.0) synced to TIMINGS.json
-  const captionPages = window.EquityCaptions.buildCaptionPages(timings.words, {
+  const captionPages = window.EquityCaptions.buildCaptionPages(displayWords, {
     maxWordsPerPage: 4,
     maxCharsPerPage: 28,
     breakOnSilenceAfterMilliseconds: 220,
@@ -947,10 +978,10 @@
       {
         theme: 'light',
         fontSize: 68,
-        boldWords: ['flat', 'pixels', 'zero', 'rigs', 'physics', 'gpt-ada', 'fifty-first', 'twelve', 'editable', 'risc-v', 'cpu', 'linux', 'thirty', 'percent', 'catch', 'invite-only', 'voyager', 'astra', 'trust', 'pass'],
+        boldWords: ['flat', 'pixels', 'zero', 'rigs', 'physics', 'gpt-ada', '51st', '12', 'editable', 'risc-v', 'cpu', 'linux', '30%', 'catch', 'invite-only', 'voyager', 'astra', 'trust', 'pass'],
         italicWords: ['simulation', 'public', 'daily'],
-        boxWords: ['gpt-ada', 'invite-only', 'linux', 'thirty'],
-        accentWords: ['fifty-first', 'twelve', 'trust', 'pass'],
+        boxWords: ['gpt-ada', 'invite-only', 'linux', '30%'],
+        accentWords: ['51st', '12', 'trust', 'pass'],
         accentColor: '#E85D04',
       }
     );
